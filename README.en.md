@@ -4,7 +4,7 @@
 
 Market Research Pipeline is a collaboration protocol for AI agents and a local runtime, `mrp`, for market and social survey work. It connects research purpose, questionnaire and sampling design, real or explicitly simulated data, statistical analysis, classical forecasting, substantive review, and reproducible DOCX delivery in one auditable evidence chain.
 
-Current public release: **v2.1.0**, licensed under the [Apache License 2.0](LICENSE); attribution notices are in [NOTICE](NOTICE).
+Current public release: **v2.1.1**, licensed under the [Apache License 2.0](LICENSE); attribution notices are in [NOTICE](NOTICE).
 
 This page is an English overview. The detailed protocol, host guides, and most reference material are currently written in Chinese.
 
@@ -20,21 +20,21 @@ It is not an autonomous research system, a general-purpose machine-learning plat
 - **Verifiable records are not proof of good research.** Hashes, dependency checks, confirmed plans, result status, report-number provenance, and layout reports are machine-checkable. Questionnaire validity, sampling defensibility, model assumptions, causal claims, reviewer independence, and honest interpretation remain human and professional responsibilities.
 - **Confirmation is a protocol, not verified consent.** An agent may record a decision, plan confirmation, skipped unknown, accepted limitation, or release only after the user explicitly agrees. The runtime records `confirmed_by` and `confirmed_at`; it cannot verify that consent occurred. A record must never be used to justify assuming consent.
 - **The method set is bounded.** The runtime covers registered descriptive and weighted summaries, group comparisons and nonparametric tests, chi-square association, correlation, linear and logistic regression, reliability, factor analysis, clustering, and 11 classical forecasting methods. It does not offer SEM, conjoint analysis, causal identification, automatic multiplicity correction, or general machine learning. A judgmental forecast must state its values and basis and is not a statistical interval.
-- **Rendering has real dependencies and safety limits.** Python ≥ 3.11 is required. DOCX rendering and page-level layout checks additionally use Pandoc, LibreOffice, PyMuPDF, and suitable CJK fonts. Without release-validation dependencies some draft work may remain possible, but `layout-check` and `finalize` cannot pass. Run `mrp doctor` for the actual environment. Markdown is inspected before it reaches Pandoc: only allowed raster images are embedded as self-contained data, active raw content is refused or removed, hyperlinks are restricted to safe web/mail schemes, and input, image, process-output, and runtime sizes are bounded. Pandoc normally runs with `--sandbox`. If a distribution build cannot load its external `reference.docx` data under that flag, only that explicit missing-data error triggers a retry of the already-sanitized JSON syntax tree without the flag; raw Markdown is never passed to the fallback. DOCX packages are validated before LibreOffice is invoked with isolation and limits. These are application-level controls, not an operating-system sandbox, and this is not a general-purpose converter for arbitrary Markdown or DOCX.
+- **Rendering has real dependencies and safety limits.** Python ≥ 3.11 is required. DOCX rendering and page-level layout checks additionally use Pandoc, LibreOffice, PyMuPDF, and suitable CJK fonts. Without release-validation dependencies some draft work may remain possible, but `layout-check` and `finalize` cannot pass. Run `mrp doctor` for the actual environment. Markdown is inspected before it reaches Pandoc: only allowed raster images are embedded as self-contained data, active raw content is refused or removed, hyperlinks are restricted to safe web/mail schemes, and input, image, process-output, and runtime sizes are bounded. Pandoc normally runs with `--sandbox`. If a distribution build cannot load its external `reference.docx` or other DOCX data files under that flag, only the explicit `Could not find data file` diagnostic triggers a retry of the already-sanitized JSON syntax tree without the flag; raw Markdown is never passed to the fallback. DOCX packages are validated before LibreOffice is invoked with isolation and limits. These are application-level controls, not an operating-system sandbox, and this is not a general-purpose converter for arbitrary Markdown or DOCX.
 
 - **Data profiles default to less exposure, and CSV output deliberately changes some text.** Profiles from `mrp inspect` and `mrp quality` withhold raw sample values by default and keep structure, types, missingness, cardinality, and numeric summaries. Only the explicit `--include-value-previews` option writes the first few non-null values per column into the profile and command output; those values may contain PII or other sensitive data, so use the option only for authorized, trusted material and protect the resulting artifacts accordingly. CSV exports prefix text that a spreadsheet could interpret as a formula with an ASCII apostrophe `'`; numeric values retain their original value and precision. The neutralized cleaned CSV is itself the registered downstream input, so affected text keeps that leading apostrophe when reloaded for analysis or reporting. The original parent remains raw and unchanged; this is not a byte-for-byte lossless round-trip.
 - **Derived columns are not arbitrary code.** `derive` accepts only a restricted arithmetic, comparison, and boolean grammar over explicit column names, supported literals, and whitelisted operations; strings are limited to `==` and `!=` comparisons. Function calls, attribute access, indexing, chained comparisons, and other out-of-scope syntax are rejected with exit code 2 before evaluation. It is not a general expression-evaluation interface or a way around the supported method set.
 
 ## Install
 
-Public artifacts are attached to [GitHub Releases](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest): wheel `market_research_pipeline-2.1.0-py3-none-any.whl`, source archive `market_research_pipeline-2.1.0.tar.gz`, skill bundle `market-research-pipeline-2.1.0.zip`, checksums, and an SBOM. Verify the downloaded files against the published checksums.
+Public artifacts are attached to [GitHub Releases](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest): wheel `market_research_pipeline-2.1.1-py3-none-any.whl`, source archive `market_research_pipeline-2.1.1.tar.gz`, skill bundle `market-research-pipeline-2.1.1.zip`, checksums, and an SBOM. Verify the downloaded files against the published checksums.
 
 The recommended isolated CLI installation from the release wheel is:
 
 ```powershell
 python -m venv .venv-mrp
 .\.venv-mrp\Scripts\Activate.ps1        # Linux/macOS: source .venv-mrp/bin/activate
-python -m pip install "<download-directory>/market_research_pipeline-2.1.0-py3-none-any.whl[layout]"
+python -m pip install "<download-directory>/market_research_pipeline-2.1.1-py3-none-any.whl[layout]"
 mrp --version
 mrp doctor --format json
 ```
@@ -42,15 +42,15 @@ mrp doctor --format json
 Or keep the CLI in its own `pipx` environment:
 
 ```powershell
-pipx install "<download-directory>/market_research_pipeline-2.1.0-py3-none-any.whl"
+pipx install "<download-directory>/market_research_pipeline-2.1.1-py3-none-any.whl"
 pipx inject market-research-pipeline "PyMuPDF>=1.24"
 ```
 
 **License note:** the optional `[layout]` extra installs PyMuPDF, which is dual-licensed under GNU AGPL-3.0 or an Artifex commercial license, not this project's Apache-2.0. The project does not bundle or redistribute PyMuPDF; installing it and complying with its terms are your choice. See [NOTICE](NOTICE). If that optional dependency's terms are unacceptable, do not install `[layout]` or inject PyMuPDF, and use only the draft/computation features that do not require it.
 
-The official PyPI distribution name is planned to be `market-research-pipeline`. **Do not assume it is live yet**; use the release wheel until the PyPI project page is available. Once published, `pipx install "market-research-pipeline[layout]"` or installation into an activated isolated venv will be the supported index-based channels.
+The official PyPI distribution name is `market-research-pipeline`; available versions are shown on the [PyPI project page](https://pypi.org/project/market-research-pipeline/). After publication, use `pipx install "market-research-pipeline[layout]"` or install it into an activated isolated venv. You can also install the verified release wheel directly, as shown above.
 
-For host agents, download and extract the skill bundle `market-research-pipeline-2.1.0.zip`. It contains `SKILL.md`, `README.md`, `README.en.md`, `CHANGELOG.md`, `LICENSE`, `NOTICE`, `references/`, `scripts/mrp.py`, `src/mrp/`, and a `bundle-manifest.json`. It does **not** vendor third-party Python packages or system renderers. Codex and OpenCode are the documented target hosts; revalidation of those hosts on v2.1.0 is pending, and other hosts including DSH and Claude Code are unverified. See the [dependency and installation guide](docs/hosts/install-and-dependencies.md), [Codex guide](docs/hosts/codex.md), and [OpenCode guide](docs/hosts/opencode.md) for exact directories, environment setup, and limitations.
+For host agents, download and extract the skill bundle `market-research-pipeline-2.1.1.zip`. It contains `SKILL.md`, `README.md`, `README.en.md`, `CHANGELOG.md`, `LICENSE`, `NOTICE`, `references/`, `scripts/mrp.py`, `src/mrp/`, and a `bundle-manifest.json`. It does **not** vendor third-party Python packages or system renderers. Codex and OpenCode are the documented target hosts; revalidation of those hosts on v2.1.1 is pending, and other hosts including DSH and Claude Code are unverified. See the [dependency and installation guide](docs/hosts/install-and-dependencies.md), [Codex guide](docs/hosts/codex.md), and [OpenCode guide](docs/hosts/opencode.md) for exact directories, environment setup, and limitations.
 
 Contributors can install from a checkout with `python -m pip install -e ".[dev,layout]"`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 

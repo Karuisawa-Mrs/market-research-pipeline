@@ -128,6 +128,8 @@ class ReleaseWorkflowTests(unittest.TestCase):
         build_commands = "\n".join(str(step.get("run", "")) for step in _steps(self.jobs["build"]))
         self.assertIn("python -m build --sdist --wheel --outdir dist/python .", build_commands)
         self.assertIn("twine check --strict", build_commands)
+        install_step = next(step for step in _steps(self.jobs["build"]) if step.get("name") == "Install built wheel for bundle validation")
+        self.assertEqual(install_step["run"], "python -m pip install --disable-pip-version-check --no-input dist/python/*.whl")
         self.assertIn("market-research-pipeline-${VERSION}.zip", build_commands)
         self.assertIn("sha256sum python/*.whl python/*.tar.gz skill/*.zip sbom/*.cdx.json > SHA256SUMS", build_commands)
         for job_id in ("publish-testpypi", "publish-pypi", "publish-github-release"):

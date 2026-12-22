@@ -4,7 +4,7 @@ Market Research Pipeline is a lightweight, maintainer-led open-source project. T
 
 ## Maintainer and contributors
 
-**Current maintainer:** [@Karuisawa-Mrs](https://github.com/Karuisawa-Mrs) is the sole listed maintainer for the v2.1.0 public release and is the code owner in [.github/CODEOWNERS](.github/CODEOWNERS).
+**Current maintainer:** [@Karuisawa-Mrs](https://github.com/Karuisawa-Mrs) is the sole listed maintainer for the v2.1.1 public release and is the code owner in [.github/CODEOWNERS](.github/CODEOWNERS).
 
 The maintainer is responsible for the repository, releases, security coordination, licensing and attribution notices, community conduct, and final decisions on contributions. Maintainer rights include merging, declining, or reverting changes, cutting releases, and updating protected settings and release channels.
 

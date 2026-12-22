@@ -390,22 +390,29 @@ def test_pandoc_conversion_is_sandboxed_isolated_and_receives_only_rewritten_ast
     monkeypatch.setattr(pandoc_engine, "_run_bounded", spy)
     commands.render_command(project, kind="research-design", input_value=str(source))
     convert_calls = [(command, kwargs) for command, kwargs in calls if "--to=docx" in command]
-    assert len(convert_calls) == 1
-    command, kwargs = convert_calls[0]
-    assert "--sandbox" in command
-    assert "--from=json" in command
-    assert not any(item.startswith("--resource-path") for item in command)
-    assert str(source) not in command
-    assert str(drafts / "local.png") not in command
-    assert kwargs["input_text"].lstrip().startswith("{")
-    assert '"pandoc-api-version"' in kwargs["input_text"]
-    assert '"data:image/png;base64,' in kwargs["input_text"]
-    cwd = Path(kwargs["cwd"])
-    assert cwd.name.startswith("mrp-pandoc-docx-")
-    assert Path(kwargs["env"]["HOME"]) == cwd / "home"
-    assert Path(kwargs["env"]["TEMP"]) == cwd / "tmp"
-    assert kwargs["max_stdout"] == safety.MAX_PANDOC_DIAGNOSTIC_BYTES
-    assert kwargs["max_stderr"] == safety.MAX_PANDOC_DIAGNOSTIC_BYTES
+    # Official binaries normally convert once in the sandbox; distro builds whose
+    # DOCX data lives outside the binary may trigger the one documented retry.
+    assert 1 <= len(convert_calls) <= 2
+    for index, (command, kwargs) in enumerate(convert_calls):
+        assert ("--sandbox" in command) == (index == 0)
+        assert "--from=json" in command
+        assert not any(item.startswith("--resource-path") for item in command)
+        assert str(source) not in command
+        assert str(drafts / "local.png") not in command
+        assert kwargs["input_text"].lstrip().startswith("{")
+        assert '"pandoc-api-version"' in kwargs["input_text"]
+        assert '"data:image/png;base64,' in kwargs["input_text"]
+        cwd = Path(kwargs["cwd"])
+        assert cwd.name.startswith("mrp-pandoc-docx-")
+        assert Path(kwargs["env"]["HOME"]) == cwd / "home"
+        assert Path(kwargs["env"]["TEMP"]) == cwd / "tmp"
+        assert kwargs["max_stdout"] == safety.MAX_PANDOC_DIAGNOSTIC_BYTES
+        assert kwargs["max_stderr"] == safety.MAX_PANDOC_DIAGNOSTIC_BYTES
+    if len(convert_calls) == 2:
+        first_command, first_kwargs = convert_calls[0]
+        retry_command, retry_kwargs = convert_calls[1]
+        assert [x for x in first_command if x != "--sandbox"] == retry_command
+        assert first_kwargs["input_text"] == retry_kwargs["input_text"]
     parse_calls = [
         (command, kwargs)
         for command, kwargs in calls
@@ -546,6 +553,39 @@ def test_pandoc_docx_falls_back_without_sandbox_only_for_missing_reference_data(
     assert "--sandbox" not in calls[1]
     assert [part for part in calls[0] if part != "--sandbox"] == calls[1]
     assert "--from=json" in calls[1]
+    assert output.read_bytes().startswith(b"PK\x03\x04")
+
+
+@pytest.mark.parametrize(
+    "diagnostic",
+    [
+        "[ERROR] Could not find data file reference.docx\n",
+        "Could not find data file data/data/docx/[Content_Types].xml\n",
+    ],
+)
+def test_pandoc_docx_retries_only_for_missing_embedded_or_distro_data(
+    diagnostic: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "source.md"
+    source.write_text("Safe prose.\n", encoding="utf-8")
+    reference = tmp_path / "reference.docx"
+    reference.write_bytes(b"placeholder")
+    output = tmp_path / "out" / "document.docx"
+    ast = {"pandoc-api-version": [1, 23, 1], "meta": {}, "blocks": []}
+    monkeypatch.setattr(pandoc_engine, "parse_markdown_ast", lambda *args, **kwargs: ast)
+    calls: list[list[str]] = []
+
+    def fake_run(command: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+        calls.append(command)
+        if len(calls) == 1:
+            return subprocess.CompletedProcess(command, 97, stdout="", stderr=diagnostic)
+        Path(command[command.index("-o") + 1]).write_bytes(b"PK\x03\x04docx")
+        return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(pandoc_engine, "_run_bounded", fake_run)
+    pandoc_engine.run_pandoc_docx("pandoc", source, output, reference, [tmp_path], "academic", [])
+    assert len(calls) == 2
+    assert "--sandbox" in calls[0] and "--sandbox" not in calls[1]
     assert output.read_bytes().startswith(b"PK\x03\x04")
 
 

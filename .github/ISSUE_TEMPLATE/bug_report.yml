@@ -26,7 +26,7 @@ body:
     attributes:
       label: MRP version
       description: Paste the exact output of `mrp --version`, or the full commit hash if testing an unreleased checkout.
-      placeholder: "2.1.0"
+      placeholder: "2.1.1"
     validations:
       required: true
 

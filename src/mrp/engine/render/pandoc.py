@@ -380,10 +380,11 @@ def run_pandoc_docx(
     data URIs before Pandoc runs. The converter itself receives only a JSON AST
     on stdin, the trusted reference document path and its output path, under
     ``--sandbox`` in an isolated cwd/environment with bounded output and time.
-    Some distro builds keep ``reference.docx`` outside the binary and cannot
-    load it under ``--sandbox``; only for that explicit diagnostic, retry the
-    already-sanitized JSON AST without the flag. Raw untrusted Markdown is
-    never passed to the unsandboxed conversion.
+    Some distro builds keep ``reference.docx`` or other DOCX data files outside
+    the binary and cannot load them under ``--sandbox``; only for an explicit
+    missing data-file diagnostic, retry the already-sanitized JSON AST without
+    the flag. Raw untrusted Markdown is never passed to the unsandboxed
+    conversion.
     """
 
     source = Path(source)
@@ -423,7 +424,10 @@ def run_pandoc_docx(
         if (
             completed.returncode != 0
             and not staged_output.exists()
-            and "Could not find data file reference.docx" in first_stderr
+            and (
+                "Could not find data file reference.docx" in first_stderr
+                or "Could not find data file data/" in first_stderr
+            )
         ):
             command = [part for part in command if part != "--sandbox"]
             completed = _run_bounded(
