@@ -1,0 +1,7 @@
+{
+  "topic": "候选模型与选模口径",
+  "decision": "比较判断、基线、平滑、ARIMA、SARIMA 与动态回归；以滚动起点 MASE 选模并要求双区间。",
+  "rationale": "朴素基线、显式阶数、时间顺序回测和最终拟合资格均按已确认计划执行。",
+  "evidence_refs": [],
+  "supersedes": null
+}

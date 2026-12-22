@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "quality-plan-v2.schema.json",
+  "title": "v2 Data Quality Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "input", "operations", "confirmed_at"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "status": {"enum": ["draft", "proposed", "confirmed"]},
+    "plan_version": {"type": "integer", "minimum": 1},
+    "input": {"type": "string", "minLength": 1},
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type"],
+        "properties": {
+          "type": {"enum": ["drop_duplicates", "drop_missing", "impute", "range_to_missing", "reverse_score", "derive"]},
+          "columns": {"type": "array", "items": {"type": "string"}},
+          "column": {"type": "string"},
+          "strategy": {"enum": ["median", "mean", "mode", "constant"]},
+          "value": {},
+          "minimum": {"type": "number"},
+          "maximum": {"type": "number"},
+          "new_column": {"type": "string"},
+          "expression": {"type": "string"}
+        }
+      }
+    },
+    "output": {"type": "string", "minLength": 1},
+    "confirmed_at": {"type": "string", "minLength": 20}
+  }
+}

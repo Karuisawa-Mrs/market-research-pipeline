@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "report-spec-v2.schema.json",
+  "title": "v2 Report Specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "title": {"type": "string", "minLength": 1},
+    "profile": {"enum": ["academic", "professional"]},
+    "result_artifact_ids": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^AR-[0-9]+$"},
+      "uniqueItems": true
+    },
+    "table_descriptors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {"type": "string", "minLength": 1},
+          "columns": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "column_labels": {
+            "type": "object",
+            "additionalProperties": {"type": "string", "minLength": 1}
+          },
+          "note": {"type": ["string", "null"]},
+          "source": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "caption",
+          "x_label",
+          "y_label",
+          "x_unit",
+          "y_unit",
+          "denominator",
+          "source"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1},
+          "caption": {"type": "string", "minLength": 1},
+          "x_label": {"type": "string", "minLength": 1},
+          "y_label": {"type": "string", "minLength": 1},
+          "x_unit": {"type": "string"},
+          "y_unit": {"type": "string"},
+          "denominator": {"type": "integer", "minimum": 0},
+          "source": {"type": "string", "minLength": 1},
+          "figure_number": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["symbol", "definition"],
+        "properties": {
+          "symbol": {"type": "string", "minLength": 1},
+          "definition": {"type": "string", "minLength": 1},
+          "unit": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "allowed_numbers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value", "source", "reason"],
+        "properties": {
+          "value": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "require_sections": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "inference_boundary": {"type": ["string", "null"]},
+    "include_simulated_notice": {"type": "boolean"}
+  }
+}

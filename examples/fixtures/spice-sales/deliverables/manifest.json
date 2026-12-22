@@ -1,0 +1,259 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-21T19:18:41.953029+00:00",
+  "project_id": "project-fdd8cfe9",
+  "title": "香料产品月度销量预测",
+  "runtime_version": "2.0.1",
+  "release_class": "rehearsal",
+  "release_status": "finalized",
+  "tracks": {
+    "mode": "simulated_rehearsal",
+    "analysis": {
+      "dataset_input_id": "IN-001",
+      "origin": "simulated",
+      "provenance_chain": [],
+      "simulation_audit_id": "AR-001",
+      "row_marker": {
+        "column": "_data_origin",
+        "value": "simulated"
+      },
+      "checked_at": "2026-12-21T19:18:25.918402+00:00"
+    },
+    "rehearsal": {
+      "dataset_input_id": "IN-001",
+      "origin": "simulated",
+      "provenance_chain": [],
+      "simulation_audit_id": "AR-001",
+      "row_marker": {
+        "column": "_data_origin",
+        "value": "simulated"
+      },
+      "checked_at": "2026-12-21T19:18:25.918402+00:00"
+    }
+  },
+  "deliverables": [
+    {
+      "ref": "AR-005",
+      "path": "deliverables/report-simulated.docx",
+      "sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d",
+      "bytes": 29598,
+      "kind": "report_docx"
+    }
+  ],
+  "artifacts": [
+    {
+      "ref": "AR-001",
+      "kind": "simulation_audit",
+      "path": "artifacts/AR-001-fixture-simulation-audit.json",
+      "sha256": "4aa8dec3f1816bc52b54437044a10eb5f317011702c8c60a063035979268cf68",
+      "status": "succeeded",
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      }
+    },
+    {
+      "ref": "AR-002",
+      "kind": "forecast_results",
+      "path": "artifacts/AR-002-forecast_results.json",
+      "sha256": "b83692e82209b150be6633df0f9647d02e29348d91c517f2e3871398d0146c34",
+      "status": "succeeded",
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      }
+    },
+    {
+      "ref": "AR-003",
+      "kind": "report_model",
+      "path": "artifacts/AR-003-report_model.json",
+      "sha256": "c7696b556952fed48265858ed124ee15782440a081f2532695de7ab7ebfd02c7",
+      "status": "succeeded",
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      }
+    },
+    {
+      "ref": "AR-004",
+      "kind": "report_source",
+      "path": "artifacts/AR-004-report_source.md",
+      "sha256": "4b4ce90ed262bb0433067c41cda78a704632c638f513b72d3679fbb0aeb65559",
+      "status": "succeeded",
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      }
+    },
+    {
+      "ref": "AR-005",
+      "kind": "report_docx",
+      "path": "deliverables/report-simulated.docx",
+      "sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d",
+      "status": "succeeded",
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      }
+    },
+    {
+      "ref": "AR-007",
+      "kind": "layout_report",
+      "path": "artifacts/AR-007-layout_report.json",
+      "sha256": "adaa4cc827d80c2879b67dd99a6334b06e0509f95006fbc9fc20d7aef9cfb811",
+      "status": "succeeded",
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "ref": "IN-001",
+      "path": "inputs/monthly-sales.csv",
+      "sha256": "168174622ea61a0226f8ca88ab49f3b070a3c597da29c7222377b48e8f8cf1ac",
+      "origin": "simulated"
+    }
+  ],
+  "plans": [
+    {
+      "ref": "PL-001",
+      "type": "forecast",
+      "version": 1,
+      "path": "plans/PL-001-forecast-v1.json",
+      "sha256": "664d0061f57e7d2f5429d1b97f00b8b97a7fd1718a54c824890505d447677cc3",
+      "status": "confirmed"
+    }
+  ],
+  "decisions": [
+    {
+      "ref": "D-001",
+      "gate": "purpose",
+      "status": "active",
+      "confirmed_at": "2026-12-21T19:18:25.872340+00:00"
+    },
+    {
+      "ref": "D-002",
+      "gate": "design",
+      "status": "active",
+      "confirmed_at": "2026-12-21T19:18:25.884992+00:00"
+    },
+    {
+      "ref": "D-003",
+      "gate": "data",
+      "status": "active",
+      "confirmed_at": "2026-12-21T19:18:25.898182+00:00"
+    },
+    {
+      "ref": "D-004",
+      "gate": "method",
+      "status": "active",
+      "confirmed_at": "2026-12-21T19:18:25.944453+00:00"
+    },
+    {
+      "ref": "D-005",
+      "gate": "inference",
+      "status": "superseded",
+      "confirmed_at": "2026-12-21T19:18:28.322406+00:00"
+    },
+    {
+      "ref": "D-006",
+      "gate": "inference",
+      "status": "active",
+      "confirmed_at": "2026-12-21T19:18:41.847508+00:00"
+    },
+    {
+      "ref": "D-007",
+      "gate": "release",
+      "status": "active",
+      "confirmed_at": "2026-12-21T19:18:41.902813+00:00"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "RV-001",
+      "sequence": 1,
+      "outcome": "passed",
+      "status": "completed",
+      "snapshot_sha256": "13c625689dd66403495498e8e2cbb5e186a0c2589023f24167113d102f618cd0"
+    }
+  ],
+  "revisions": [],
+  "limitations": [],
+  "documents": [
+    {
+      "ref": "AR-005",
+      "kind": "report_docx",
+      "path": "deliverables/report-simulated.docx",
+      "sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d",
+      "bytes": 29598,
+      "validation": {
+        "size": 29598,
+        "media_count": 0,
+        "math_count": 0,
+        "table_count": 5,
+        "text_characters": 4754,
+        "header_characters": 7,
+        "document_xml_bytes": 106646,
+        "toc_field": false,
+        "rehearsal_marked": true,
+        "has_styles": true,
+        "defined_styles": 206,
+        "undefined_styles": [],
+        "has_footer": true,
+        "renderer": "pandoc",
+        "pandoc_version": "pandoc 3.10",
+        "profile": "academic",
+        "kind": "report",
+        "math_count_expected": 0,
+        "image_count_expected": 0,
+        "toc_requested": false,
+        "report_model_id": "AR-003",
+        "report_source_id": "AR-004",
+        "report_snapshot_sha256": "80bd51e56fdc3836e8c16c0c1c5000dbdd84004ae3990a76c6be7e75e26de000",
+        "release_class": "rehearsal",
+        "data_origin": "simulated"
+      }
+    }
+  ],
+  "layout_reports": [
+    {
+      "ref": "AR-007",
+      "path": "artifacts/AR-007-layout_report.json",
+      "sha256": "adaa4cc827d80c2879b67dd99a6334b06e0509f95006fbc9fc20d7aef9cfb811",
+      "status": "succeeded",
+      "passed": true,
+      "target_ref": "AR-005",
+      "target_sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d",
+      "tools": {
+        "libreoffice": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+        "pymupdf": "1.27.2.3"
+      }
+    }
+  ],
+  "software": {
+    "runtime_version": "2.0.1",
+    "python": "3.14.6",
+    "platform": "win32",
+    "pandoc": "pandoc 3.10"
+  }
+}

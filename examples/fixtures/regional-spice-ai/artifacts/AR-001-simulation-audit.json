@@ -1,0 +1,158 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-22T01:55:13.842261+00:00",
+  "purpose": "pipeline_rehearsal",
+  "data_origin": "simulated",
+  "release_class": "rehearsal",
+  "simulation_plan_id": "PL-003",
+  "simulation_plan": "plans/PL-003-simulation-v1.json",
+  "simulation_plan_sha256": "971d728306a663fa331ec0ca590af594ef3d732960ac2253a20f3d27898bb506",
+  "questionnaire_spec": "plans/PL-001-questionnaire-v1.json",
+  "questionnaire_sha256": "7bafd07360f4b240bd54c177dbc31cace03fa38ba99f75ce7c1eb4bc3d726d82",
+  "sampling_plan": "plans/PL-002-sampling-v1.json",
+  "sampling_sha256": "a4d6aef14ef4b7145c79722c089266923415b224f5acd60477d4587a973508c3",
+  "planned_sample_size": 200,
+  "coverage_ratio": 0.6,
+  "generated_row_count": 120,
+  "minimum_runnable_n": 100,
+  "minimum_runnable_basis": "信度、因子、回归与聚类演练至少需要 100 行模拟记录。",
+  "seed": 20260710,
+  "output": "inputs/simulated-responses.csv",
+  "output_sha256": "d1e43bae3fced46c1574c2f8806722b5313db32a26854e427fd192f230ee2855",
+  "key_distributions": [
+    {
+      "variable": "enterprise_size",
+      "values": [
+        {
+          "value": "micro",
+          "target_proportion": 0.42,
+          "actual_count": 50,
+          "actual_proportion": 0.4166666666666667
+        },
+        {
+          "value": "small",
+          "target_proportion": 0.38,
+          "actual_count": 46,
+          "actual_proportion": 0.38333333333333336
+        },
+        {
+          "value": "medium",
+          "target_proportion": 0.2,
+          "actual_count": 24,
+          "actual_proportion": 0.2
+        }
+      ]
+    },
+    {
+      "variable": "business_stage",
+      "values": [
+        {
+          "value": "processing",
+          "target_proportion": 0.48,
+          "actual_count": 57,
+          "actual_proportion": 0.475
+        },
+        {
+          "value": "trading",
+          "target_proportion": 0.34,
+          "actual_count": 41,
+          "actual_proportion": 0.3416666666666667
+        },
+        {
+          "value": "export",
+          "target_proportion": 0.18,
+          "actual_count": 22,
+          "actual_proportion": 0.18333333333333332
+        }
+      ]
+    }
+  ],
+  "construct_profiles": [
+    {
+      "name": "perceived_value",
+      "variables": [
+        "value_1",
+        "value_2",
+        "value_3"
+      ],
+      "target_correlation": 0.55,
+      "realized_mean_pairwise_correlation": 0.5697392927921591
+    },
+    {
+      "name": "ease_of_use",
+      "variables": [
+        "ease_1",
+        "ease_2",
+        "ease_3"
+      ],
+      "target_correlation": 0.5,
+      "realized_mean_pairwise_correlation": 0.4648117823704461
+    },
+    {
+      "name": "barrier_score",
+      "variables": [
+        "barrier_1",
+        "barrier_2",
+        "barrier_3"
+      ],
+      "target_correlation": 0.5,
+      "realized_mean_pairwise_correlation": 0.49003312957631073
+    }
+  ],
+  "technical_variables": [
+    {
+      "variable": "sample_weight",
+      "minimum": 0.75,
+      "maximum": 1.35,
+      "integer": false,
+      "decimals": 4
+    }
+  ],
+  "scoring": [
+    {
+      "variable": "perceived_value",
+      "method": "mean",
+      "source_variables": [
+        "value_1",
+        "value_2",
+        "value_3"
+      ],
+      "minimum_answered": 2,
+      "reverse_scored": [],
+      "nonmissing_count": 120
+    },
+    {
+      "variable": "ease_of_use",
+      "method": "mean",
+      "source_variables": [
+        "ease_1",
+        "ease_2",
+        "ease_3"
+      ],
+      "minimum_answered": 2,
+      "reverse_scored": [],
+      "nonmissing_count": 120
+    },
+    {
+      "variable": "barrier_score",
+      "method": "mean",
+      "source_variables": [
+        "barrier_1",
+        "barrier_2",
+        "barrier_3"
+      ],
+      "minimum_answered": 2,
+      "reverse_scored": [],
+      "nonmissing_count": 120
+    }
+  ],
+  "structural_missingness": {},
+  "planned_random_missingness": {},
+  "privacy_exclusions": [],
+  "privacy_assertions": [
+    "No person names, phone numbers, email addresses or real enterprise identifiers are generated.",
+    "Every row carries simulated origin and the confirmed simulation-plan hash.",
+    "The dataset is kept separate from real evidence inputs."
+  ],
+  "notice": "This project uses simulated data for pipeline rehearsal. The generated records and results must not be treated as observations about a real population or market."
+}

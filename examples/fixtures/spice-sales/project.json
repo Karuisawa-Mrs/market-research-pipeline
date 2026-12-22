@@ -1,0 +1,567 @@
+{
+  "schema_version": "2.0",
+  "project_id": "project-fdd8cfe9",
+  "title": "香料产品月度销量预测",
+  "revision": 16,
+  "runtime_version": "2.0.1",
+  "created_at": "2026-12-21T19:18:25.866833+00:00",
+  "updated_at": "2026-12-21T19:18:41.953029+00:00",
+  "mode": "forecast",
+  "mode_history": [
+    {
+      "from": null,
+      "to": "forecast",
+      "decision_id": null,
+      "at": "2026-12-21T19:18:25.866833+00:00"
+    }
+  ],
+  "audience_profile": "academic",
+  "release": {
+    "status": "finalized",
+    "release_class": "rehearsal",
+    "primary_deliverable_ids": [
+      "AR-005"
+    ],
+    "release_decision_id": "D-007",
+    "manifest_artifact_id": "AR-006",
+    "finalized_at": "2026-12-21T19:18:41.953029+00:00"
+  },
+  "tracks": {
+    "mode": "simulated_rehearsal",
+    "analysis": {
+      "dataset_input_id": "IN-001",
+      "origin": "simulated",
+      "provenance_chain": [],
+      "simulation_audit_id": "AR-001",
+      "row_marker": {
+        "column": "_data_origin",
+        "value": "simulated"
+      },
+      "checked_at": "2026-12-21T19:18:25.918402+00:00"
+    },
+    "rehearsal": {
+      "dataset_input_id": "IN-001",
+      "origin": "simulated",
+      "provenance_chain": [],
+      "simulation_audit_id": "AR-001",
+      "row_marker": {
+        "column": "_data_origin",
+        "value": "simulated"
+      },
+      "checked_at": "2026-12-21T19:18:25.918402+00:00"
+    }
+  },
+  "decisions": [
+    {
+      "id": "D-001",
+      "gate": "purpose",
+      "topic": "预测演练任务",
+      "decision": "演练未来六个月香料产品月度销量的多模型回测、选模与区间预测交付。",
+      "rationale": "固定随机种子的合成序列只验证预测流程，不形成经营预测。",
+      "evidence_refs": [],
+      "depends_on": [],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-21T19:18:25.872340+00:00",
+        "channel": "cli"
+      },
+      "status": "active",
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "D-002",
+      "gate": "design",
+      "topic": "时间序列与情景设计",
+      "decision": "以月度销量为目标，促销与节庆为外生变量，未来外生变量是显式规划情景。",
+      "rationale": "时间顺序、季节周期与外部情景均在预测前登记，避免事后挑选。",
+      "evidence_refs": [],
+      "depends_on": [
+        "D-001"
+      ],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-21T19:18:25.884992+00:00",
+        "channel": "cli"
+      },
+      "status": "active",
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "D-003",
+      "gate": "data",
+      "topic": "模拟轨与数据边界",
+      "decision": "以 fixture 审计的合成月度序列作为 rehearsal 分析轨，真实数据不得混入。",
+      "rationale": "输入逐行携带模拟标记与情景哈希，登记审计后发布类别只能为 rehearsal。",
+      "evidence_refs": [],
+      "depends_on": [
+        "D-002"
+      ],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-21T19:18:25.898182+00:00",
+        "channel": "cli"
+      },
+      "status": "active",
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "D-004",
+      "gate": "method",
+      "topic": "候选模型与选模口径",
+      "decision": "比较判断、基线、平滑、ARIMA、SARIMA 与动态回归；以滚动起点 MASE 选模并要求双区间。",
+      "rationale": "朴素基线、显式阶数、时间顺序回测和最终拟合资格均按已确认计划执行。",
+      "evidence_refs": [],
+      "depends_on": [
+        "D-003"
+      ],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-21T19:18:25.944453+00:00",
+        "channel": "cli"
+      },
+      "status": "active",
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "D-005",
+      "gate": "inference",
+      "topic": "预测推断边界",
+      "decision": "预测只适用于登记情景下的模拟演练，不外推为真实销量或经营依据。",
+      "rationale": "合成机制、外生情景和模型失败记录全部进入结果与报告，禁止因果或确定性解读。",
+      "evidence_refs": [
+        {
+          "kind": "artifact",
+          "ref": "AR-002",
+          "sha256": "b83692e82209b150be6633df0f9647d02e29348d91c517f2e3871398d0146c34"
+        }
+      ],
+      "depends_on": [
+        "D-004"
+      ],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-21T19:18:28.322406+00:00",
+        "channel": "cli"
+      },
+      "status": "superseded",
+      "supersedes": null,
+      "superseded_by": "D-006"
+    },
+    {
+      "id": "D-006",
+      "gate": "inference",
+      "topic": "完整预测交付的推断边界",
+      "decision": "将模拟演练边界与预测不确定性写入核心报告，并据此进入评审。",
+      "rationale": "最终预测文档已生成，所有发布内容绑定当前产物哈希。",
+      "evidence_refs": [
+        {
+          "kind": "artifact",
+          "ref": "AR-005",
+          "sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d"
+        }
+      ],
+      "depends_on": [
+        "D-004"
+      ],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-21T19:18:41.847508+00:00",
+        "channel": "cli"
+      },
+      "status": "active",
+      "supersedes": "D-005",
+      "superseded_by": null
+    },
+    {
+      "id": "D-007",
+      "gate": "release",
+      "topic": "模拟预测报告放行",
+      "decision": "确认以 rehearsal 身份定稿模拟预测演练成果，仅用于管线验收。",
+      "rationale": "核心报告、逐页布局、评审快照、manifest 与推断边界均在定稿时重验。",
+      "evidence_refs": [
+        {
+          "kind": "artifact",
+          "ref": "AR-005",
+          "sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d"
+        }
+      ],
+      "depends_on": [
+        "D-006"
+      ],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-21T19:18:41.902813+00:00",
+        "channel": "cli"
+      },
+      "status": "active",
+      "supersedes": null,
+      "superseded_by": null
+    }
+  ],
+  "interview": {
+    "unknowns": [],
+    "pending_unknown_id": null,
+    "counts": {
+      "total_asked": 0,
+      "per_gate": {
+        "purpose": 0,
+        "design": 0,
+        "data": 0,
+        "method": 0,
+        "inference": 0,
+        "release": 0
+      }
+    },
+    "limits": {
+      "total": 40,
+      "per_gate": 8
+    },
+    "limit_hit": false
+  },
+  "inputs": [
+    {
+      "id": "IN-001",
+      "path": "inputs/monthly-sales.csv",
+      "sha256": "168174622ea61a0226f8ca88ab49f3b070a3c597da29c7222377b48e8f8cf1ac",
+      "bytes": 7044,
+      "kind": "dataset",
+      "origin": "simulated",
+      "row_marker_verified": true,
+      "simulation_audit_id": "AR-001",
+      "registered_at": "2026-12-21T19:18:25.918318+00:00",
+      "provenance": {
+        "parent_input_id": null,
+        "chain": [],
+        "simulation_audit_id": "AR-001",
+        "simulation_plan_id": null,
+        "simulation_plan_sha256": "139483594414829783df5a8ed128288b8b4f1fb0496c6d2bd52caab4338bde4a",
+        "quality_plan_id": null,
+        "quality_plan_sha256": null
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "PL-001",
+      "type": "forecast",
+      "version": 1,
+      "path": "plans/PL-001-forecast-v1.json",
+      "sha256": "664d0061f57e7d2f5429d1b97f00b8b97a7fd1718a54c824890505d447677cc3",
+      "status": "confirmed",
+      "decision_id": "D-004",
+      "decision_digest": "f33f3671e6cb983f77f4c638028526d8e1d9a49a7badf2f252244c68039ee37b",
+      "submitted_at": "2026-12-21T19:18:25.964146+00:00",
+      "confirmed_at": "2026-12-21T19:18:25.985386+00:00",
+      "supersedes": null
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "AR-001",
+      "kind": "simulation_audit",
+      "path": "artifacts/AR-001-fixture-simulation-audit.json",
+      "sha256": "4aa8dec3f1816bc52b54437044a10eb5f317011702c8c60a063035979268cf68",
+      "bytes": 1592,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "fixture",
+        "run_id": "RUN-48b21fcb4384",
+        "app_version": "2.0.1",
+        "plan_id": null
+      },
+      "inputs": [
+        {
+          "ref": "IN-001",
+          "sha256": "168174622ea61a0226f8ca88ab49f3b070a3c597da29c7222377b48e8f8cf1ac"
+        }
+      ],
+      "depends_on": [],
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      },
+      "supersedes": null,
+      "created_at": "2026-12-21T19:18:25.918388+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null
+    },
+    {
+      "id": "AR-002",
+      "kind": "forecast_results",
+      "path": "artifacts/AR-002-forecast_results.json",
+      "sha256": "b83692e82209b150be6633df0f9647d02e29348d91c517f2e3871398d0146c34",
+      "bytes": 70739,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "forecast",
+        "run_id": "RUN-771c57f8fc28",
+        "app_version": "2.0.1",
+        "plan_id": "PL-001"
+      },
+      "inputs": [
+        {
+          "ref": "IN-001",
+          "sha256": "168174622ea61a0226f8ca88ab49f3b070a3c597da29c7222377b48e8f8cf1ac"
+        }
+      ],
+      "depends_on": [],
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      },
+      "supersedes": null,
+      "created_at": "2026-12-21T19:18:28.298977+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null
+    },
+    {
+      "id": "AR-003",
+      "kind": "report_model",
+      "path": "artifacts/AR-003-report_model.json",
+      "sha256": "c7696b556952fed48265858ed124ee15782440a081f2532695de7ab7ebfd02c7",
+      "bytes": 50048,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "report compose",
+        "run_id": "RUN-a15d081862da",
+        "app_version": "2.0.1",
+        "plan_id": null
+      },
+      "inputs": [
+        {
+          "ref": "IN-001",
+          "sha256": "168174622ea61a0226f8ca88ab49f3b070a3c597da29c7222377b48e8f8cf1ac"
+        }
+      ],
+      "depends_on": [
+        "AR-002"
+      ],
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      },
+      "supersedes": null,
+      "created_at": "2026-12-21T19:18:28.360599+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null
+    },
+    {
+      "id": "AR-004",
+      "kind": "report_source",
+      "path": "artifacts/AR-004-report_source.md",
+      "sha256": "4b4ce90ed262bb0433067c41cda78a704632c638f513b72d3679fbb0aeb65559",
+      "bytes": 8126,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "report compose",
+        "run_id": "RUN-a15d081862da",
+        "app_version": "2.0.1",
+        "plan_id": null
+      },
+      "inputs": [
+        {
+          "ref": "IN-001",
+          "sha256": "168174622ea61a0226f8ca88ab49f3b070a3c597da29c7222377b48e8f8cf1ac"
+        }
+      ],
+      "depends_on": [
+        "AR-003",
+        "AR-002"
+      ],
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      },
+      "supersedes": null,
+      "created_at": "2026-12-21T19:18:28.360613+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null
+    },
+    {
+      "id": "AR-005",
+      "kind": "report_docx",
+      "path": "deliverables/report-simulated.docx",
+      "sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d",
+      "bytes": 29598,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "render",
+        "run_id": "RUN-62adc1450332",
+        "app_version": "2.0.1",
+        "plan_id": null
+      },
+      "inputs": [
+        {
+          "ref": "IN-001",
+          "sha256": "168174622ea61a0226f8ca88ab49f3b070a3c597da29c7222377b48e8f8cf1ac"
+        }
+      ],
+      "depends_on": [
+        "AR-003",
+        "AR-004"
+      ],
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      },
+      "supersedes": null,
+      "created_at": "2026-12-21T19:18:28.863382+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null,
+      "validation": {
+        "size": 29598,
+        "media_count": 0,
+        "math_count": 0,
+        "table_count": 5,
+        "text_characters": 4754,
+        "header_characters": 7,
+        "document_xml_bytes": 106646,
+        "toc_field": false,
+        "rehearsal_marked": true,
+        "has_styles": true,
+        "defined_styles": 206,
+        "undefined_styles": [],
+        "has_footer": true,
+        "renderer": "pandoc",
+        "pandoc_version": "pandoc 3.10",
+        "profile": "academic",
+        "kind": "report",
+        "math_count_expected": 0,
+        "image_count_expected": 0,
+        "toc_requested": false,
+        "report_model_id": "AR-003",
+        "report_source_id": "AR-004",
+        "report_snapshot_sha256": "80bd51e56fdc3836e8c16c0c1c5000dbdd84004ae3990a76c6be7e75e26de000",
+        "release_class": "rehearsal",
+        "data_origin": "simulated"
+      }
+    },
+    {
+      "id": "AR-006",
+      "kind": "artifact_manifest",
+      "path": "deliverables/manifest.json",
+      "sha256": "a273cbe23295e76eff46917c7244d6dad6dd11f9c86e0020ced787b9b9adb957",
+      "bytes": 6978,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "finalize",
+        "run_id": "RUN-22c2b8321b27",
+        "app_version": "2.0.1",
+        "plan_id": null
+      },
+      "inputs": [],
+      "depends_on": [
+        "AR-005"
+      ],
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      },
+      "supersedes": null,
+      "created_at": "2026-12-21T19:18:28.863426+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null
+    },
+    {
+      "id": "AR-007",
+      "kind": "layout_report",
+      "path": "artifacts/AR-007-layout_report.json",
+      "sha256": "adaa4cc827d80c2879b67dd99a6334b06e0509f95006fbc9fc20d7aef9cfb811",
+      "bytes": 3070,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "layout-check",
+        "run_id": "RUN-ca89ddde0a4d",
+        "app_version": "2.0.1",
+        "plan_id": null
+      },
+      "inputs": [
+        {
+          "ref": "AR-005",
+          "sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d"
+        }
+      ],
+      "depends_on": [
+        "AR-005"
+      ],
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      },
+      "supersedes": null,
+      "created_at": "2026-12-21T19:18:41.803627+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null,
+      "validation": {
+        "target_ref": "AR-005",
+        "target_sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d",
+        "target_path": "deliverables/report-simulated.docx",
+        "passed": true,
+        "tools": {
+          "libreoffice": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+          "pymupdf": "1.27.2.3"
+        },
+        "failed_checks": []
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "id": "RV-001",
+      "sequence": 1,
+      "kind": "initial",
+      "subject": {
+        "artifacts": [
+          {
+            "ref": "AR-005",
+            "sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d"
+          }
+        ],
+        "snapshot_sha256": "13c625689dd66403495498e8e2cbb5e186a0c2589023f24167113d102f618cd0"
+      },
+      "status": "completed",
+      "outcome": "passed",
+      "findings_ref": "reviews/RV-001-findings.json",
+      "coverage": {
+        "lenses": [
+          "forecast",
+          "reporting",
+          "integrity"
+        ],
+        "reviewer": "fixture-independent-reviewer",
+        "method": "substantive-review-against-current-snapshot"
+      },
+      "created_at": "2026-12-21T19:18:41.870807+00:00",
+      "completed_at": "2026-12-21T19:18:41.803639+00:00"
+    }
+  ],
+  "revisions": [],
+  "limitations": [],
+  "events": {
+    "log": "logs/events.jsonl",
+    "last_seq": 16
+  }
+}

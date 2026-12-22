@@ -1,0 +1,17 @@
+{
+  "schema_version": "2.0",
+  "title": "香料产品月度销量预测：模拟演练报告",
+  "profile": "academic",
+  "require_sections": [
+    "预测任务",
+    "回测结果",
+    "局限与边界"
+  ],
+  "allowed_numbers": [
+    {
+      "value": "2026",
+      "source": "研究年度元数据",
+      "reason": "标识本次模拟演练年度"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.0",
+  "status": "confirmed",
+  "input": "inputs/simulated-responses.csv",
+  "weight": "sample_weight",
+  "methods": [
+    {
+      "id": "desc",
+      "type": "descriptive",
+      "variables": [
+        "employee_count",
+        "perceived_value",
+        "ease_of_use",
+        "barrier_score",
+        "adoption_intent",
+        "uses_ai"
+      ],
+      "rationale": "描述模拟企业的基本特征、当前使用与量表分布。"
+    },
+    {
+      "id": "weighted",
+      "type": "weighted_estimate",
+      "variables": [
+        "perceived_value",
+        "ease_of_use",
+        "barrier_score",
+        "adoption_intent",
+        "uses_ai"
+      ],
+      "rationale": "演练记录权重后的估计表达，不声称设计-based 精度。"
+    },
+    {
+      "id": "value_reliability",
+      "type": "reliability",
+      "variables": [
+        "value_1",
+        "value_2",
+        "value_3"
+      ],
+      "rationale": "检查模拟感知价值题项的内部一致性。"
+    },
+    {
+      "id": "size_use",
+      "type": "chi_square",
+      "x": "enterprise_size",
+      "y": "uses_ai",
+      "rationale": "演练分类关联检验，不对模拟数据预设实质效应。"
+    },
+    {
+      "id": "value_intent",
+      "type": "correlation",
+      "x": "perceived_value",
+      "y": "adoption_intent",
+      "method": "spearman",
+      "rationale": "演练有序关联报告，同时保持非因果边界。"
+    },
+    {
+      "id": "use_model",
+      "type": "logistic_regression",
+      "outcome": "uses_ai",
+      "predictors": [
+        "employee_count",
+        "perceived_value",
+        "ease_of_use",
+        "barrier_score"
+      ],
+      "positive_class": 1,
+      "rationale": "演练调整关联输出，不制造实质效应。"
+    },
+    {
+      "id": "scale_structure",
+      "type": "factor_analysis",
+      "variables": [
+        "value_1",
+        "value_2",
+        "value_3",
+        "ease_1",
+        "ease_2",
+        "ease_3",
+        "barrier_1",
+        "barrier_2",
+        "barrier_3"
+      ],
+      "n_factors": 3,
+      "rationale": "检查显式模拟的题项结构能否支持三因子演练。"
+    },
+    {
+      "id": "segments",
+      "type": "kmeans",
+      "variables": [
+        "perceived_value",
+        "ease_of_use",
+        "barrier_score",
+        "adoption_intent"
+      ],
+      "n_clusters": 3,
+      "standardize": true,
+      "rationale": "演练描述性聚类，不把簇当作真实市场细分。"
+    }
+  ],
+  "inference_scope": "仅用于模拟数据管线演练，结果不得外推到区域企业总体。",
+  "multiplicity_disclosure": "探索性演练；报告全部已计划方法，不作确认性实质主张，亦不调整 p 值。",
+  "confirmed_at": "2026-12-19T00:00:00Z"
+}

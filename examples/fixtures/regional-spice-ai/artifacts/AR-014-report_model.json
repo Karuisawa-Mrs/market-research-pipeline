@@ -1,0 +1,1367 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "title": "区域香料产业中小企业 AI 工具使用情况调查：模拟演练报告",
+    "profile": "academic",
+    "release_class": "rehearsal",
+    "data_origin": "simulated",
+    "generated_at": "2026-12-22T01:55:53.801655+00:00",
+    "software_version": "2.1.0"
+  },
+  "results": [
+    {
+      "id": "AR-013:desc",
+      "method": "descriptive",
+      "status": "succeeded",
+      "failure_reason": null,
+      "values": {
+        "artifact_id": "AR-013",
+        "method_id": "desc",
+        "estimates": [],
+        "diagnostics": {
+          "variables": [
+            {
+              "variable": "employee_count",
+              "kind": "numeric",
+              "n": 120,
+              "missing": 0,
+              "mean": 134.93333333333334,
+              "std": 40.735410510608425,
+              "median": 133.0,
+              "min": 19.0,
+              "max": 250.0
+            },
+            {
+              "variable": "perceived_value",
+              "kind": "numeric",
+              "n": 120,
+              "missing": 0,
+              "mean": 3.06389,
+              "std": 1.1435699806918227,
+              "median": 3.0,
+              "min": 1.0,
+              "max": 5.0
+            },
+            {
+              "variable": "ease_of_use",
+              "kind": "numeric",
+              "n": 120,
+              "missing": 0,
+              "mean": 3.0888958333333334,
+              "std": 1.0458539968636167,
+              "median": 3.0,
+              "min": 1.0,
+              "max": 5.0
+            },
+            {
+              "variable": "barrier_score",
+              "kind": "numeric",
+              "n": 120,
+              "missing": 0,
+              "mean": 2.999998333333333,
+              "std": 1.0558602640217387,
+              "median": 3.0,
+              "min": 1.0,
+              "max": 5.0
+            },
+            {
+              "variable": "adoption_intent",
+              "kind": "numeric",
+              "n": 120,
+              "missing": 0,
+              "mean": 2.8916666666666666,
+              "std": 1.3207830204522037,
+              "median": 3.0,
+              "min": 1.0,
+              "max": 5.0
+            },
+            {
+              "variable": "uses_ai",
+              "kind": "numeric",
+              "n": 120,
+              "missing": 0,
+              "mean": 0.55,
+              "std": 0.49957965524305853,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0
+            }
+          ]
+        },
+        "warnings": []
+      },
+      "sample": {
+        "n": 120,
+        "denominator": 120,
+        "weighted": false
+      }
+    },
+    {
+      "id": "AR-013:weighted",
+      "method": "weighted_estimate",
+      "status": "succeeded",
+      "failure_reason": null,
+      "values": {
+        "artifact_id": "AR-013",
+        "method_id": "weighted",
+        "estimates": [
+          {
+            "name": "perceived_value",
+            "value": 3.0622556668990883,
+            "se": 0.10574460920322527,
+            "ci": null,
+            "p": null
+          },
+          {
+            "name": "ease_of_use",
+            "value": 3.1051665988746744,
+            "se": 0.09533640966587628,
+            "ci": null,
+            "p": null
+          },
+          {
+            "name": "barrier_score",
+            "value": 2.9812981238208285,
+            "se": 0.09700139534576047,
+            "ci": null,
+            "p": null
+          },
+          {
+            "name": "adoption_intent",
+            "value": 2.8851084738135535,
+            "se": 0.12404619328401587,
+            "ci": null,
+            "p": null
+          },
+          {
+            "name": "uses_ai",
+            "value": 0.5492566600067261,
+            "se": 0.04600017200250827,
+            "ci": null,
+            "p": null
+          }
+        ],
+        "diagnostics": {
+          "estimates": [
+            {
+              "variable": "perceived_value",
+              "n": 120,
+              "weighted_mean": 3.0622556668990883,
+              "approx_se": 0.10574460920322527,
+              "effective_n": 117.00093673710407
+            },
+            {
+              "variable": "ease_of_use",
+              "n": 120,
+              "weighted_mean": 3.1051665988746744,
+              "approx_se": 0.09533640966587628,
+              "effective_n": 117.00093673710407
+            },
+            {
+              "variable": "barrier_score",
+              "n": 120,
+              "weighted_mean": 2.9812981238208285,
+              "approx_se": 0.09700139534576047,
+              "effective_n": 117.00093673710407
+            },
+            {
+              "variable": "adoption_intent",
+              "n": 120,
+              "weighted_mean": 2.8851084738135535,
+              "approx_se": 0.12404619328401587,
+              "effective_n": 117.00093673710407
+            },
+            {
+              "variable": "uses_ai",
+              "n": 120,
+              "weighted_mean": 0.5492566600067261,
+              "approx_se": 0.04600017200250827,
+              "effective_n": 117.00093673710407
+            }
+          ],
+          "variance_note": "Approximate; not a substitute for complex-design variance estimation."
+        },
+        "warnings": []
+      },
+      "sample": {
+        "n": 120,
+        "denominator": 120,
+        "weighted": true
+      }
+    },
+    {
+      "id": "AR-013:value_reliability",
+      "method": "reliability",
+      "status": "succeeded",
+      "failure_reason": null,
+      "values": {
+        "artifact_id": "AR-013",
+        "method_id": "value_reliability",
+        "estimates": [
+          {
+            "name": "cronbach_alpha",
+            "value": 0.7980198844535941,
+            "se": null,
+            "ci": null,
+            "p": null
+          }
+        ],
+        "diagnostics": {
+          "items": [
+            "value_1",
+            "value_2",
+            "value_3"
+          ],
+          "alpha": 0.7980198844535941,
+          "alpha_if_deleted": [
+            {
+              "item": "value_1",
+              "alpha_if_deleted": 0.767215722186743
+            },
+            {
+              "item": "value_2",
+              "alpha_if_deleted": 0.6903252198813663
+            },
+            {
+              "item": "value_3",
+              "alpha_if_deleted": 0.7152296195811065
+            }
+          ]
+        },
+        "warnings": []
+      },
+      "sample": {
+        "n": 120,
+        "denominator": 120,
+        "weighted": false
+      }
+    },
+    {
+      "id": "AR-013:size_use",
+      "method": "chi_square",
+      "status": "succeeded",
+      "failure_reason": null,
+      "values": {
+        "artifact_id": "AR-013",
+        "method_id": "size_use",
+        "estimates": [
+          {
+            "name": "chi_square",
+            "value": 4.075245205679989,
+            "se": null,
+            "ci": null,
+            "p": 0.13033820852002068
+          }
+        ],
+        "diagnostics": {
+          "statistic": 4.075245205679989,
+          "p_value": 0.13033820852002068,
+          "dof": 2,
+          "cramers_v": 0.1842834141044709,
+          "minimum_expected": 10.8,
+          "observed": {
+            "medium": {
+              "0": 7,
+              "1": 17
+            },
+            "micro": {
+              "0": 22,
+              "1": 28
+            },
+            "small": {
+              "0": 25,
+              "1": 21
+            }
+          }
+        },
+        "warnings": []
+      },
+      "sample": {
+        "n": 120,
+        "denominator": 120,
+        "weighted": false
+      }
+    },
+    {
+      "id": "AR-013:value_intent",
+      "method": "correlation",
+      "status": "succeeded",
+      "failure_reason": null,
+      "values": {
+        "artifact_id": "AR-013",
+        "method_id": "value_intent",
+        "estimates": [
+          {
+            "name": "correlation",
+            "value": 0.06114960578563997,
+            "se": null,
+            "ci": null,
+            "p": 0.5070294113089062
+          }
+        ],
+        "diagnostics": {
+          "method": "spearman",
+          "coefficient": 0.06114960578563997,
+          "p_value": 0.5070294113089062
+        },
+        "warnings": []
+      },
+      "sample": {
+        "n": 120,
+        "denominator": 120,
+        "weighted": false
+      }
+    },
+    {
+      "id": "AR-013:use_model",
+      "method": "logistic_regression",
+      "status": "succeeded",
+      "failure_reason": null,
+      "values": {
+        "artifact_id": "AR-013",
+        "method_id": "use_model",
+        "estimates": [
+          {
+            "name": "const",
+            "value": 0.7004313544434267,
+            "se": 1.1271128369167291,
+            "ci": [
+              0.2212041579150893,
+              18.348208151498895
+            ],
+            "p": 0.5343111216858523
+          },
+          {
+            "name": "employee_count",
+            "value": -0.0031131155237965184,
+            "se": 0.004627718552982796,
+            "ci": [
+              0.9878906384209016,
+              1.0059748246550628
+            ],
+            "p": 0.5011313952187311
+          },
+          {
+            "name": "perceived_value",
+            "value": 0.18254632054446243,
+            "se": 0.16413954778114676,
+            "ci": [
+              0.8700876880545417,
+              1.6557497421190268
+            ],
+            "p": 0.2660775314393451
+          },
+          {
+            "name": "ease_of_use",
+            "value": -0.11568956835624672,
+            "se": 0.18110888199313557,
+            "ci": [
+              0.624592117466606,
+              1.2703307728609396
+            ],
+            "p": 0.522963054948441
+          },
+          {
+            "name": "barrier_score",
+            "value": -0.09247375326562797,
+            "se": 0.17699694047012682,
+            "ci": [
+              0.6444349568890987,
+              1.2897312655976958
+            ],
+            "p": 0.6013503582611603
+          }
+        ],
+        "diagnostics": {
+          "positive_class": 1,
+          "pseudo_r_squared": 0.013942912807337393,
+          "aic": 172.85059702458256,
+          "bic": 186.78805573849277,
+          "auc": 0.5861391694725028,
+          "converged": true,
+          "coefficients": [
+            {
+              "term": "const",
+              "estimate": 0.7004313544434267,
+              "odds_ratio": 2.014621536021863,
+              "std_error": 1.1271128369167291,
+              "p_value": 0.5343111216858523,
+              "or_ci_low": 0.2212041579150893,
+              "or_ci_high": 18.348208151498895
+            },
+            {
+              "term": "employee_count",
+              "estimate": -0.0031131155237965184,
+              "odds_ratio": 0.996891725195793,
+              "std_error": 0.004627718552982796,
+              "p_value": 0.5011313952187311,
+              "or_ci_low": 0.9878906384209016,
+              "or_ci_high": 1.0059748246550628
+            },
+            {
+              "term": "perceived_value",
+              "estimate": 0.18254632054446243,
+              "odds_ratio": 1.2002697468141266,
+              "std_error": 0.16413954778114676,
+              "p_value": 0.2660775314393451,
+              "or_ci_low": 0.8700876880545417,
+              "or_ci_high": 1.6557497421190268
+            },
+            {
+              "term": "ease_of_use",
+              "estimate": -0.11568956835624672,
+              "odds_ratio": 0.8907516978957741,
+              "std_error": 0.18110888199313557,
+              "p_value": 0.522963054948441,
+              "or_ci_low": 0.624592117466606,
+              "or_ci_high": 1.2703307728609396
+            },
+            {
+              "term": "barrier_score",
+              "estimate": -0.09247375326562797,
+              "odds_ratio": 0.9116731390931586,
+              "std_error": 0.17699694047012682,
+              "p_value": 0.6013503582611603,
+              "or_ci_low": 0.6444349568890987,
+              "or_ci_high": 1.2897312655976958
+            }
+          ]
+        },
+        "warnings": []
+      },
+      "sample": {
+        "n": 120,
+        "denominator": 120,
+        "weighted": false
+      }
+    },
+    {
+      "id": "AR-013:scale_structure",
+      "method": "factor_analysis",
+      "status": "succeeded",
+      "failure_reason": null,
+      "values": {
+        "artifact_id": "AR-013",
+        "method_id": "scale_structure",
+        "estimates": [
+          {
+            "name": "kmo",
+            "value": 0.6522704380873054,
+            "se": null,
+            "ci": null,
+            "p": 4.702146705026268e-41
+          }
+        ],
+        "diagnostics": {
+          "variables": [
+            "value_1",
+            "value_2",
+            "value_3",
+            "ease_1",
+            "ease_2",
+            "ease_3",
+            "barrier_1",
+            "barrier_2",
+            "barrier_3"
+          ],
+          "n_factors": 3,
+          "kmo": 0.6522704380873054,
+          "bartlett_chi2": 287.9191550297339,
+          "bartlett_p_value": 4.702146705026268e-41,
+          "noise_variance": [
+            0.49128423505680807,
+            0.37037596971162,
+            0.36631349710132055,
+            0.4976477856240922,
+            0.5757579904647945,
+            0.5057354895056041,
+            0.4912319094802631,
+            0.6677843721302018,
+            0.2674563776413036
+          ],
+          "loadings": {
+            "value_1": {
+              "factor_1": 0.7009356959173985,
+              "factor_2": -0.0952235947867766,
+              "factor_3": 0.09044723973317512
+            },
+            "value_2": {
+              "factor_1": 0.7934897149222486,
+              "factor_2": -0.003832637077175227,
+              "factor_3": 0.000744260620614238
+            },
+            "value_3": {
+              "factor_1": 0.7840722143416237,
+              "factor_2": 0.07952658639809732,
+              "factor_3": -0.11262915255605431
+            },
+            "ease_1": {
+              "factor_1": -0.03853420495194594,
+              "factor_2": -0.026962380569389946,
+              "factor_3": -0.7072216494782896
+            },
+            "ease_2": {
+              "factor_1": 0.044106574348545445,
+              "factor_2": 0.07595234209762909,
+              "factor_3": -0.6454269901510333
+            },
+            "ease_3": {
+              "factor_1": 0.06303423003465296,
+              "factor_2": 0.010099304516854885,
+              "factor_3": -0.7000221989071234
+            },
+            "barrier_1": {
+              "factor_1": -0.021395526932839096,
+              "factor_2": 0.7080940920671904,
+              "factor_3": -0.07178090275014772
+            },
+            "barrier_2": {
+              "factor_1": 0.029477491081756617,
+              "factor_2": 0.5555854290352206,
+              "factor_3": -0.14941276311772897
+            },
+            "barrier_3": {
+              "factor_1": 0.009581487874189599,
+              "factor_2": 0.8559413181747841,
+              "factor_3": 0.05309443159171992
+            }
+          }
+        },
+        "warnings": []
+      },
+      "sample": {
+        "n": 120,
+        "denominator": 120,
+        "weighted": false
+      }
+    },
+    {
+      "id": "AR-013:segments",
+      "method": "kmeans",
+      "status": "succeeded",
+      "failure_reason": null,
+      "values": {
+        "artifact_id": "AR-013",
+        "method_id": "segments",
+        "estimates": [
+          {
+            "name": "silhouette",
+            "value": 0.1733994932360029,
+            "se": null,
+            "ci": null,
+            "p": null
+          }
+        ],
+        "diagnostics": {
+          "variables": [
+            "perceived_value",
+            "ease_of_use",
+            "barrier_score",
+            "adoption_intent"
+          ],
+          "n_clusters": 3,
+          "silhouette": 0.1733994932360029,
+          "cluster_sizes": {
+            "0": 44,
+            "1": 31,
+            "2": 45
+          },
+          "centers": [
+            {
+              "perceived_value": 2.7727295454545455,
+              "ease_of_use": 3.45455,
+              "barrier_score": 2.9545454545454546,
+              "adoption_intent": 1.5681818181818177
+            },
+            {
+              "perceived_value": 3.419358064516129,
+              "ease_of_use": 3.720441935483871,
+              "barrier_score": 3.8171999999999997,
+              "adoption_intent": 3.9999999999999996
+            },
+            {
+              "perceived_value": 3.103702222222222,
+              "ease_of_use": 2.296302222222222,
+              "barrier_score": 2.48148,
+              "adoption_intent": 3.422222222222222
+            }
+          ],
+          "assignments": [
+            {
+              "row_index": 0,
+              "cluster": 0
+            },
+            {
+              "row_index": 1,
+              "cluster": 1
+            },
+            {
+              "row_index": 2,
+              "cluster": 1
+            },
+            {
+              "row_index": 3,
+              "cluster": 0
+            },
+            {
+              "row_index": 4,
+              "cluster": 2
+            },
+            {
+              "row_index": 5,
+              "cluster": 0
+            },
+            {
+              "row_index": 6,
+              "cluster": 2
+            },
+            {
+              "row_index": 7,
+              "cluster": 0
+            },
+            {
+              "row_index": 8,
+              "cluster": 0
+            },
+            {
+              "row_index": 9,
+              "cluster": 2
+            },
+            {
+              "row_index": 10,
+              "cluster": 2
+            },
+            {
+              "row_index": 11,
+              "cluster": 0
+            },
+            {
+              "row_index": 12,
+              "cluster": 2
+            },
+            {
+              "row_index": 13,
+              "cluster": 2
+            },
+            {
+              "row_index": 14,
+              "cluster": 0
+            },
+            {
+              "row_index": 15,
+              "cluster": 0
+            },
+            {
+              "row_index": 16,
+              "cluster": 2
+            },
+            {
+              "row_index": 17,
+              "cluster": 2
+            },
+            {
+              "row_index": 18,
+              "cluster": 2
+            },
+            {
+              "row_index": 19,
+              "cluster": 2
+            },
+            {
+              "row_index": 20,
+              "cluster": 0
+            },
+            {
+              "row_index": 21,
+              "cluster": 0
+            },
+            {
+              "row_index": 22,
+              "cluster": 2
+            },
+            {
+              "row_index": 23,
+              "cluster": 1
+            },
+            {
+              "row_index": 24,
+              "cluster": 0
+            },
+            {
+              "row_index": 25,
+              "cluster": 2
+            },
+            {
+              "row_index": 26,
+              "cluster": 2
+            },
+            {
+              "row_index": 27,
+              "cluster": 1
+            },
+            {
+              "row_index": 28,
+              "cluster": 2
+            },
+            {
+              "row_index": 29,
+              "cluster": 2
+            },
+            {
+              "row_index": 30,
+              "cluster": 1
+            },
+            {
+              "row_index": 31,
+              "cluster": 1
+            },
+            {
+              "row_index": 32,
+              "cluster": 1
+            },
+            {
+              "row_index": 33,
+              "cluster": 2
+            },
+            {
+              "row_index": 34,
+              "cluster": 2
+            },
+            {
+              "row_index": 35,
+              "cluster": 1
+            },
+            {
+              "row_index": 36,
+              "cluster": 1
+            },
+            {
+              "row_index": 37,
+              "cluster": 1
+            },
+            {
+              "row_index": 38,
+              "cluster": 2
+            },
+            {
+              "row_index": 39,
+              "cluster": 1
+            },
+            {
+              "row_index": 40,
+              "cluster": 0
+            },
+            {
+              "row_index": 41,
+              "cluster": 2
+            },
+            {
+              "row_index": 42,
+              "cluster": 2
+            },
+            {
+              "row_index": 43,
+              "cluster": 0
+            },
+            {
+              "row_index": 44,
+              "cluster": 0
+            },
+            {
+              "row_index": 45,
+              "cluster": 1
+            },
+            {
+              "row_index": 46,
+              "cluster": 1
+            },
+            {
+              "row_index": 47,
+              "cluster": 2
+            },
+            {
+              "row_index": 48,
+              "cluster": 1
+            },
+            {
+              "row_index": 49,
+              "cluster": 0
+            },
+            {
+              "row_index": 50,
+              "cluster": 2
+            },
+            {
+              "row_index": 51,
+              "cluster": 2
+            },
+            {
+              "row_index": 52,
+              "cluster": 2
+            },
+            {
+              "row_index": 53,
+              "cluster": 2
+            },
+            {
+              "row_index": 54,
+              "cluster": 2
+            },
+            {
+              "row_index": 55,
+              "cluster": 1
+            },
+            {
+              "row_index": 56,
+              "cluster": 0
+            },
+            {
+              "row_index": 57,
+              "cluster": 0
+            },
+            {
+              "row_index": 58,
+              "cluster": 2
+            },
+            {
+              "row_index": 59,
+              "cluster": 0
+            },
+            {
+              "row_index": 60,
+              "cluster": 2
+            },
+            {
+              "row_index": 61,
+              "cluster": 0
+            },
+            {
+              "row_index": 62,
+              "cluster": 0
+            },
+            {
+              "row_index": 63,
+              "cluster": 0
+            },
+            {
+              "row_index": 64,
+              "cluster": 2
+            },
+            {
+              "row_index": 65,
+              "cluster": 1
+            },
+            {
+              "row_index": 66,
+              "cluster": 1
+            },
+            {
+              "row_index": 67,
+              "cluster": 0
+            },
+            {
+              "row_index": 68,
+              "cluster": 2
+            },
+            {
+              "row_index": 69,
+              "cluster": 2
+            },
+            {
+              "row_index": 70,
+              "cluster": 1
+            },
+            {
+              "row_index": 71,
+              "cluster": 1
+            },
+            {
+              "row_index": 72,
+              "cluster": 0
+            },
+            {
+              "row_index": 73,
+              "cluster": 2
+            },
+            {
+              "row_index": 74,
+              "cluster": 0
+            },
+            {
+              "row_index": 75,
+              "cluster": 2
+            },
+            {
+              "row_index": 76,
+              "cluster": 1
+            },
+            {
+              "row_index": 77,
+              "cluster": 0
+            },
+            {
+              "row_index": 78,
+              "cluster": 0
+            },
+            {
+              "row_index": 79,
+              "cluster": 0
+            },
+            {
+              "row_index": 80,
+              "cluster": 1
+            },
+            {
+              "row_index": 81,
+              "cluster": 2
+            },
+            {
+              "row_index": 82,
+              "cluster": 2
+            },
+            {
+              "row_index": 83,
+              "cluster": 2
+            },
+            {
+              "row_index": 84,
+              "cluster": 0
+            },
+            {
+              "row_index": 85,
+              "cluster": 0
+            },
+            {
+              "row_index": 86,
+              "cluster": 0
+            },
+            {
+              "row_index": 87,
+              "cluster": 2
+            },
+            {
+              "row_index": 88,
+              "cluster": 0
+            },
+            {
+              "row_index": 89,
+              "cluster": 2
+            },
+            {
+              "row_index": 90,
+              "cluster": 0
+            },
+            {
+              "row_index": 91,
+              "cluster": 0
+            },
+            {
+              "row_index": 92,
+              "cluster": 1
+            },
+            {
+              "row_index": 93,
+              "cluster": 2
+            },
+            {
+              "row_index": 94,
+              "cluster": 2
+            },
+            {
+              "row_index": 95,
+              "cluster": 0
+            },
+            {
+              "row_index": 96,
+              "cluster": 1
+            },
+            {
+              "row_index": 97,
+              "cluster": 0
+            },
+            {
+              "row_index": 98,
+              "cluster": 2
+            },
+            {
+              "row_index": 99,
+              "cluster": 2
+            },
+            {
+              "row_index": 100,
+              "cluster": 0
+            },
+            {
+              "row_index": 101,
+              "cluster": 0
+            },
+            {
+              "row_index": 102,
+              "cluster": 1
+            },
+            {
+              "row_index": 103,
+              "cluster": 1
+            },
+            {
+              "row_index": 104,
+              "cluster": 0
+            },
+            {
+              "row_index": 105,
+              "cluster": 0
+            },
+            {
+              "row_index": 106,
+              "cluster": 2
+            },
+            {
+              "row_index": 107,
+              "cluster": 0
+            },
+            {
+              "row_index": 108,
+              "cluster": 0
+            },
+            {
+              "row_index": 109,
+              "cluster": 0
+            },
+            {
+              "row_index": 110,
+              "cluster": 1
+            },
+            {
+              "row_index": 111,
+              "cluster": 1
+            },
+            {
+              "row_index": 112,
+              "cluster": 0
+            },
+            {
+              "row_index": 113,
+              "cluster": 2
+            },
+            {
+              "row_index": 114,
+              "cluster": 1
+            },
+            {
+              "row_index": 115,
+              "cluster": 1
+            },
+            {
+              "row_index": 116,
+              "cluster": 0
+            },
+            {
+              "row_index": 117,
+              "cluster": 2
+            },
+            {
+              "row_index": 118,
+              "cluster": 1
+            },
+            {
+              "row_index": 119,
+              "cluster": 1
+            }
+          ]
+        },
+        "warnings": []
+      },
+      "sample": {
+        "n": 120,
+        "denominator": 120,
+        "weighted": false
+      }
+    }
+  ],
+  "tables": [
+    {
+      "id": "AR-013:desc_descriptive",
+      "title": "描述性统计汇总",
+      "columns": [
+        "变量",
+        "类型",
+        "有效样本",
+        "缺失",
+        "均值",
+        "标准差",
+        "中位数",
+        "最小",
+        "最大"
+      ],
+      "rows": [
+        [
+          "employee_count",
+          "numeric",
+          120,
+          0,
+          134.93333333333334,
+          40.735410510608425,
+          133.0,
+          19.0,
+          250.0
+        ],
+        [
+          "perceived_value",
+          "numeric",
+          120,
+          0,
+          3.06389,
+          1.1435699806918227,
+          3.0,
+          1.0,
+          5.0
+        ],
+        [
+          "ease_of_use",
+          "numeric",
+          120,
+          0,
+          3.0888958333333334,
+          1.0458539968636167,
+          3.0,
+          1.0,
+          5.0
+        ],
+        [
+          "barrier_score",
+          "numeric",
+          120,
+          0,
+          2.999998333333333,
+          1.0558602640217387,
+          3.0,
+          1.0,
+          5.0
+        ],
+        [
+          "adoption_intent",
+          "numeric",
+          120,
+          0,
+          2.8916666666666666,
+          1.3207830204522037,
+          3.0,
+          1.0,
+          5.0
+        ],
+        [
+          "uses_ai",
+          "numeric",
+          120,
+          0,
+          0.55,
+          0.49957965524305853,
+          1.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "desc"
+    },
+    {
+      "id": "AR-013:use_model_coefficients",
+      "title": "Logistic 回归系数与优势比",
+      "columns": [
+        "项",
+        "系数",
+        "优势比",
+        "标准误",
+        "p 值",
+        "OR 95% CI 下限",
+        "OR 95% CI 上限"
+      ],
+      "rows": [
+        [
+          "const",
+          0.7004313544434267,
+          2.014621536021863,
+          1.1271128369167291,
+          0.5343111216858523,
+          0.2212041579150893,
+          18.348208151498895
+        ],
+        [
+          "employee_count",
+          -0.0031131155237965184,
+          0.996891725195793,
+          0.004627718552982796,
+          0.5011313952187311,
+          0.9878906384209016,
+          1.0059748246550628
+        ],
+        [
+          "perceived_value",
+          0.18254632054446243,
+          1.2002697468141266,
+          0.16413954778114676,
+          0.2660775314393451,
+          0.8700876880545417,
+          1.6557497421190268
+        ],
+        [
+          "ease_of_use",
+          -0.11568956835624672,
+          0.8907516978957741,
+          0.18110888199313557,
+          0.522963054948441,
+          0.624592117466606,
+          1.2703307728609396
+        ],
+        [
+          "barrier_score",
+          -0.09247375326562797,
+          0.9116731390931586,
+          0.17699694047012682,
+          0.6013503582611603,
+          0.6444349568890987,
+          1.2897312655976958
+        ]
+      ],
+      "source": "use_model"
+    },
+    {
+      "id": "AR-013:scale_structure_loadings",
+      "title": "探索性因子分析载荷矩阵（模拟演练）",
+      "columns": [
+        "题项",
+        "因子一载荷",
+        "因子二载荷",
+        "因子三载荷"
+      ],
+      "rows": [
+        [
+          "value_1",
+          0.7009356959173985,
+          -0.0952235947867766,
+          0.09044723973317512
+        ],
+        [
+          "value_2",
+          0.7934897149222486,
+          -0.003832637077175227,
+          0.000744260620614238
+        ],
+        [
+          "value_3",
+          0.7840722143416237,
+          0.07952658639809732,
+          -0.11262915255605431
+        ],
+        [
+          "ease_1",
+          -0.03853420495194594,
+          -0.026962380569389946,
+          -0.7072216494782896
+        ],
+        [
+          "ease_2",
+          0.044106574348545445,
+          0.07595234209762909,
+          -0.6454269901510333
+        ],
+        [
+          "ease_3",
+          0.06303423003465296,
+          0.010099304516854885,
+          -0.7000221989071234
+        ],
+        [
+          "barrier_1",
+          -0.021395526932839096,
+          0.7080940920671904,
+          -0.07178090275014772
+        ],
+        [
+          "barrier_2",
+          0.029477491081756617,
+          0.5555854290352206,
+          -0.14941276311772897
+        ],
+        [
+          "barrier_3",
+          0.009581487874189599,
+          0.8559413181747841,
+          0.05309443159171992
+        ]
+      ],
+      "source": "scale_structure",
+      "note": "载荷来自固定随机种子的模拟题项，仅用于检查三因子演练输出，不构成构念效度证据。"
+    },
+    {
+      "id": "AR-013:segments_centers",
+      "title": "聚类中心特征（模拟演练）",
+      "columns": [
+        "簇",
+        "感知价值均值",
+        "易用性均值",
+        "障碍感知均值",
+        "采用意愿均值"
+      ],
+      "rows": [
+        [
+          1,
+          2.7727295454545455,
+          3.45455,
+          2.9545454545454546,
+          1.5681818181818177
+        ],
+        [
+          2,
+          3.419358064516129,
+          3.720441935483871,
+          3.8171999999999997,
+          3.9999999999999996
+        ],
+        [
+          3,
+          3.103702222222222,
+          2.296302222222222,
+          2.48148,
+          3.422222222222222
+        ]
+      ],
+      "source": "segments",
+      "note": "聚类中心只描述模拟样本的分组轮廓，不是真实市场细分。"
+    }
+  ],
+  "figures": [],
+  "sources": {
+    "inputs": [
+      {
+        "ref": "IN-001",
+        "sha256": "d1e43bae3fced46c1574c2f8806722b5313db32a26854e427fd192f230ee2855",
+        "origin": "simulated"
+      }
+    ],
+    "plans": [
+      {
+        "ref": "PL-004",
+        "sha256": "a8d150293b93edb12055394080d968e30d898d4b98c564a155ff9426cc684ff9"
+      }
+    ],
+    "artifacts": [
+      {
+        "ref": "AR-013",
+        "sha256": "abbce848e60de1159ba1d8df46b8c2fa63aa0d52d45a88f205a105ce35a4062b"
+      }
+    ],
+    "provenance_chain": [
+      "IN-001"
+    ],
+    "release_class": "rehearsal"
+  },
+  "limitations": [],
+  "allowed_numbers": [
+    {
+      "value": "2026",
+      "source": "研究年度元数据",
+      "reason": "标识本次模拟演练年度"
+    }
+  ],
+  "snapshot_sha256": "c39f13cc20b76f56ff2caa5bfeaa305bf17ce712d5dd3168ec94c3962a812b84"
+}

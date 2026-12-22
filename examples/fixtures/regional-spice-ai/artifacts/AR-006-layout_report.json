@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-22T01:55:26.374376+00:00",
+  "target": {
+    "ref": "AR-004",
+    "path": "deliverables/research-design.docx",
+    "sha256": "975ada1b63b7d16db37afcca87f566b95cc126dfb8a40f3c0f5dcec2f11091d5"
+  },
+  "tools": {
+    "libreoffice": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+    "pymupdf": "1.27.2.3"
+  },
+  "pages": [
+    {
+      "number": 1,
+      "width": 595.3,
+      "height": 841.89,
+      "blank": false,
+      "table_cells": 0,
+      "text_blocks": 15
+    }
+  ],
+  "checks": [
+    {
+      "id": "pages_rendered",
+      "ok": true,
+      "detail": "LibreOffice 成功渲染 1 页，页面尺寸有效"
+    },
+    {
+      "id": "no_blank_pages",
+      "ok": true,
+      "detail": "所有页面均有内容"
+    },
+    {
+      "id": "no_empty_toc",
+      "ok": true,
+      "detail": "未生成目录（短文档默认不强制目录）"
+    },
+    {
+      "id": "table_borders_visible",
+      "ok": true,
+      "detail": "文档不含表格"
+    },
+    {
+      "id": "table_grid_cell_widths",
+      "ok": true,
+      "detail": "文档不含表格"
+    },
+    {
+      "id": "table_tokens_unbroken",
+      "ok": true,
+      "detail": "表格不含需防拆的长标识、日期或数值"
+    },
+    {
+      "id": "no_orphan_headings",
+      "ok": true,
+      "detail": "未发现标题孤页或标题留页底"
+    },
+    {
+      "id": "no_latex_residue",
+      "ok": true,
+      "detail": "渲染文本无残留 LaTeX 控制序列"
+    },
+    {
+      "id": "no_placeholder_text",
+      "ok": true,
+      "detail": "渲染文本无占位内容"
+    },
+    {
+      "id": "formula_rendered",
+      "ok": true,
+      "detail": "文档不含公式"
+    },
+    {
+      "id": "reader_labels_and_units",
+      "ok": true,
+      "detail": "非组合报告文档，不适用读者化图表标签检查"
+    },
+    {
+      "id": "rehearsal_marking",
+      "ok": true,
+      "detail": "非演练文档或无需演练标记"
+    }
+  ],
+  "passed": true
+}

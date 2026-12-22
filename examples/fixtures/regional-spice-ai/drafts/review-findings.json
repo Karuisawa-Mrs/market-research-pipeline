@@ -1,0 +1,14 @@
+{
+  "coverage": {
+    "lenses": [
+      "design",
+      "data_analysis",
+      "reporting",
+      "integrity"
+    ],
+    "reviewer": "fixture-independent-reviewer",
+    "method": "substantive-review-against-current-snapshot"
+  },
+  "issues": [],
+  "completed_at": "2026-12-22T01:56:07.064280+00:00"
+}

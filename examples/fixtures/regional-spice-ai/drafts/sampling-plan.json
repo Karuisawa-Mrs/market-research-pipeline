@@ -1,0 +1,46 @@
+{
+  "schema_version": "2.0",
+  "status": "confirmed",
+  "target_population": "符合纳入条件的区域香料产业中小企业",
+  "sampling_frame": "模拟演练使用的假设性企业名录；真实项目必须另行建立并核验抽样框",
+  "sampling_method": "按企业规模分层的概率抽样设计演练",
+  "planned_sample_size": 200,
+  "expected_response_rate": 0.6,
+  "strata": [
+    {
+      "variable": "enterprise_size",
+      "allocations": [
+        {
+          "value": "micro",
+          "proportion": 0.42
+        },
+        {
+          "value": "small",
+          "proportion": 0.38
+        },
+        {
+          "value": "medium",
+          "proportion": 0.2
+        }
+      ]
+    }
+  ],
+  "inference_scope": "仅用于模拟管线演练，不代表区域香料产业企业总体。",
+  "fieldwork": {
+    "mode": "正式项目拟采用线上问卷与定向联系结合；本夹具未实施现场调查",
+    "eligibility": [
+      "企业属于区域香料产业相关中小企业",
+      "答题者了解企业数字工具使用情况"
+    ],
+    "recruitment": "正式项目依据经核验抽样框联系企业并记录接触结果",
+    "quality_controls": [
+      "正式发布前完成认知访谈和小规模预调查",
+      "检查筛选题、跳转、完成时间、重复提交和导出变量"
+    ],
+    "privacy_controls": [
+      "不采集与研究目的无关的个人身份信息",
+      "联系方式与分析数据分离保存"
+    ]
+  },
+  "confirmed_at": "2026-12-19T00:00:00Z"
+}

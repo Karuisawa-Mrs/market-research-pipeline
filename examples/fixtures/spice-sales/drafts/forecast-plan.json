@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0",
+  "status": "confirmed",
+  "input": "inputs/monthly-sales.csv",
+  "time_column": "month",
+  "target": "sales",
+  "frequency": "MS",
+  "horizon": 6,
+  "seasonal_period": 12,
+  "exogenous": [
+    "promotion",
+    "festival"
+  ],
+  "future_exogenous": "inputs/future-exogenous.csv",
+  "methods": [
+    {
+      "id": "judgment",
+      "type": "judgmental",
+      "values": [
+        831.5008,
+        864.8744,
+        828.464,
+        818.012,
+        883.0432000000001,
+        776.88
+      ],
+      "basis": "以上年同月模拟销量叠加已确认的 4% 规划情景；仅作情景对照，不参与历史回测。"
+    },
+    {
+      "id": "naive",
+      "type": "naive"
+    },
+    {
+      "id": "seasonal_naive",
+      "type": "seasonal_naive"
+    },
+    {
+      "id": "drift",
+      "type": "drift"
+    },
+    {
+      "id": "ses",
+      "type": "ses"
+    },
+    {
+      "id": "holt",
+      "type": "holt",
+      "damped_trend": true
+    },
+    {
+      "id": "holt_winters",
+      "type": "holt_winters",
+      "trend": "add",
+      "seasonal": "add"
+    },
+    {
+      "id": "arima",
+      "type": "arima",
+      "order": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "sarima",
+      "type": "sarima",
+      "order": [
+        1,
+        1,
+        0
+      ],
+      "seasonal_order": [
+        1,
+        1,
+        0,
+        12
+      ]
+    },
+    {
+      "id": "dynamic",
+      "type": "dynamic_regression",
+      "order": [
+        1,
+        0,
+        0
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "c"
+    }
+  ],
+  "backtest": {
+    "initial": 36,
+    "horizon": 3,
+    "step": 6
+  },
+  "intervals": [
+    0.8,
+    0.95
+  ],
+  "primary_metric": "mase",
+  "selection_policy": "best_by_metric",
+  "missing_period_policy": "error",
+  "confirmed_at": "2026-12-19T00:00:00Z"
+}

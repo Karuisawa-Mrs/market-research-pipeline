@@ -1,0 +1,7 @@
+{
+  "topic": "模拟轨与数据边界",
+  "decision": "以 fixture 审计的合成月度序列作为 rehearsal 分析轨，真实数据不得混入。",
+  "rationale": "输入逐行携带模拟标记与情景哈希，登记审计后发布类别只能为 rehearsal。",
+  "evidence_refs": [],
+  "supersedes": null
+}

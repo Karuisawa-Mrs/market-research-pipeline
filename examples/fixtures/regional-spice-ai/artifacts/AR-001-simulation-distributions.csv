@@ -1,0 +1,7 @@
+variable,value,target_proportion,actual_count,actual_proportion
+enterprise_size,micro,0.42,50,0.4166666666666667
+enterprise_size,small,0.38,46,0.38333333333333336
+enterprise_size,medium,0.2,24,0.2
+business_stage,processing,0.48,57,0.475
+business_stage,trading,0.34,41,0.3416666666666667
+business_stage,export,0.18,22,0.18333333333333332

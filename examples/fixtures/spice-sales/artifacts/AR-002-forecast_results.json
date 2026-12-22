@@ -1,0 +1,2599 @@
+{
+  "schema_version": "2.0",
+  "command": "forecast",
+  "generated_at": "2026-12-21T19:18:28.297006+00:00",
+  "run_id": "RUN-771c57f8fc28",
+  "plan": {
+    "id": "PL-001",
+    "type": "forecast",
+    "version": 1,
+    "path": "plans/PL-001-forecast-v1.json",
+    "sha256": "664d0061f57e7d2f5429d1b97f00b8b97a7fd1718a54c824890505d447677cc3",
+    "decision_id": "D-004",
+    "decision_digest": "f33f3671e6cb983f77f4c638028526d8e1d9a49a7badf2f252244c68039ee37b"
+  },
+  "input": {
+    "id": "IN-001",
+    "path": "inputs/monthly-sales.csv",
+    "sha256": "168174622ea61a0226f8ca88ab49f3b070a3c597da29c7222377b48e8f8cf1ac",
+    "origin": "simulated",
+    "provenance_chain": [],
+    "release_class": "rehearsal"
+  },
+  "track": {
+    "track": "simulated",
+    "origin": "simulated",
+    "release_class": "rehearsal"
+  },
+  "target": "sales",
+  "time_column": "month",
+  "frequency": "MS",
+  "horizon": 6,
+  "seasonal_period": 12,
+  "intervals": [
+    0.8,
+    0.95
+  ],
+  "exogenous": [
+    "promotion",
+    "festival"
+  ],
+  "future_exogenous": {
+    "path": "inputs/future-exogenous.csv",
+    "sha256": "4d05ea10b58382a8d0d1cfb78ef35af0ff4308f18d5a7324be3b6b609fa2e53d",
+    "rows": 6,
+    "columns": [
+      "month",
+      "promotion",
+      "festival"
+    ]
+  },
+  "primary_metric": "mase",
+  "selection_policy": "best_by_metric",
+  "execution_status": "succeeded",
+  "selected_model": "sarima",
+  "forecast_count": 60,
+  "comparison": [
+    {
+      "id": "judgment",
+      "type": "judgmental",
+      "status": "not_backtested",
+      "reason": "Judgmental values are final-horizon inputs, not historical origin forecasts."
+    },
+    {
+      "id": "naive",
+      "type": "naive",
+      "status": "succeeded",
+      "forecast_count": 18,
+      "failures": [],
+      "model_settings": {
+        "type": "naive",
+        "uses_exogenous": false
+      },
+      "mae": 44.54444444444443,
+      "rmse": 49.1312126408005,
+      "mape": 6.273854187456316,
+      "mase": 1.273959555759647
+    },
+    {
+      "id": "seasonal_naive",
+      "type": "seasonal_naive",
+      "status": "succeeded",
+      "forecast_count": 18,
+      "failures": [],
+      "model_settings": {
+        "type": "seasonal_naive",
+        "uses_exogenous": false
+      },
+      "mae": 53.45,
+      "rmse": 57.268468054709935,
+      "mape": 7.505523733013267,
+      "mase": 1.5286561344429497
+    },
+    {
+      "id": "drift",
+      "type": "drift",
+      "status": "succeeded",
+      "forecast_count": 18,
+      "failures": [],
+      "model_settings": {
+        "type": "drift",
+        "uses_exogenous": false
+      },
+      "mae": 43.77955781418477,
+      "rmse": 48.58904491956384,
+      "mape": 6.235809715699448,
+      "mase": 1.252083996554786
+    },
+    {
+      "id": "ses",
+      "type": "ses",
+      "status": "succeeded",
+      "forecast_count": 18,
+      "failures": [],
+      "model_settings": {
+        "type": "ses",
+        "uses_exogenous": false
+      },
+      "mae": 48.42126798947222,
+      "rmse": 52.42236376505985,
+      "mape": 6.816417261938337,
+      "mase": 1.3848357034539331
+    },
+    {
+      "id": "holt",
+      "type": "holt",
+      "status": "succeeded",
+      "forecast_count": 18,
+      "failures": [],
+      "model_settings": {
+        "type": "holt",
+        "uses_exogenous": false,
+        "damped_trend": true
+      },
+      "mae": 48.49483989405458,
+      "rmse": 52.749663306133606,
+      "mape": 6.889508908199103,
+      "mase": 1.3869398408395734
+    },
+    {
+      "id": "holt_winters",
+      "type": "holt_winters",
+      "status": "succeeded",
+      "forecast_count": 18,
+      "failures": [],
+      "model_settings": {
+        "type": "holt_winters",
+        "uses_exogenous": false,
+        "trend": "add",
+        "seasonal": "add"
+      },
+      "mae": 12.46537112390163,
+      "rmse": 15.433847815852026,
+      "mape": 1.7839711894740582,
+      "mase": 0.35650638048007915
+    },
+    {
+      "id": "arima",
+      "type": "arima",
+      "status": "succeeded",
+      "forecast_count": 18,
+      "failures": [],
+      "model_settings": {
+        "type": "arima",
+        "uses_exogenous": false,
+        "order": [
+          1,
+          1,
+          1
+        ],
+        "trend": null
+      },
+      "mae": 54.18979241622772,
+      "rmse": 58.38837545918489,
+      "mape": 7.612606917167169,
+      "mase": 1.5498140056362306
+    },
+    {
+      "id": "sarima",
+      "type": "sarima",
+      "status": "succeeded",
+      "forecast_count": 18,
+      "failures": [],
+      "model_settings": {
+        "type": "sarima",
+        "uses_exogenous": false,
+        "order": [
+          1,
+          1,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          1,
+          0,
+          12
+        ],
+        "trend": null
+      },
+      "mae": 11.778630242296629,
+      "rmse": 14.317176854944245,
+      "mape": 1.696940018016796,
+      "mase": 0.33686576941481733
+    },
+    {
+      "id": "dynamic",
+      "type": "dynamic_regression",
+      "status": "succeeded",
+      "forecast_count": 18,
+      "failures": [],
+      "model_settings": {
+        "type": "dynamic_regression",
+        "uses_exogenous": true,
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          12
+        ],
+        "trend": "c"
+      },
+      "mae": 18.673432467284286,
+      "rmse": 22.389582420486004,
+      "mape": 2.6531352370236,
+      "mase": 0.5340553244568805
+    }
+  ],
+  "model_details": [
+    {
+      "id": "judgment",
+      "type": "judgmental",
+      "status": "succeeded",
+      "model_settings": {
+        "type": "judgmental",
+        "uses_exogenous": false
+      },
+      "details": {
+        "basis": "以上年同月模拟销量叠加已确认的 4% 规划情景；仅作情景对照，不参与历史回测。"
+      }
+    },
+    {
+      "id": "naive",
+      "type": "naive",
+      "status": "succeeded",
+      "model_settings": {
+        "type": "naive",
+        "uses_exogenous": false
+      },
+      "details": {}
+    },
+    {
+      "id": "seasonal_naive",
+      "type": "seasonal_naive",
+      "status": "succeeded",
+      "model_settings": {
+        "type": "seasonal_naive",
+        "uses_exogenous": false
+      },
+      "details": {}
+    },
+    {
+      "id": "drift",
+      "type": "drift",
+      "status": "succeeded",
+      "model_settings": {
+        "type": "drift",
+        "uses_exogenous": false
+      },
+      "details": {}
+    },
+    {
+      "id": "ses",
+      "type": "ses",
+      "status": "succeeded",
+      "model_settings": {
+        "type": "ses",
+        "uses_exogenous": false
+      },
+      "details": {
+        "smoothing_level": 0.9138785905363842
+      }
+    },
+    {
+      "id": "holt",
+      "type": "holt",
+      "status": "succeeded",
+      "model_settings": {
+        "type": "holt",
+        "uses_exogenous": false,
+        "damped_trend": true
+      },
+      "details": {
+        "damped_trend": true
+      }
+    },
+    {
+      "id": "holt_winters",
+      "type": "holt_winters",
+      "status": "succeeded",
+      "model_settings": {
+        "type": "holt_winters",
+        "uses_exogenous": false,
+        "trend": "add",
+        "seasonal": "add"
+      },
+      "details": {}
+    },
+    {
+      "id": "arima",
+      "type": "arima",
+      "status": "succeeded",
+      "model_settings": {
+        "type": "arima",
+        "uses_exogenous": false,
+        "order": [
+          1,
+          1,
+          1
+        ],
+        "trend": null
+      },
+      "details": {
+        "order": [
+          1,
+          1,
+          1
+        ],
+        "aic": 739.1803983474048
+      }
+    },
+    {
+      "id": "sarima",
+      "type": "sarima",
+      "status": "succeeded",
+      "model_settings": {
+        "type": "sarima",
+        "uses_exogenous": false,
+        "order": [
+          1,
+          1,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          1,
+          0,
+          12
+        ],
+        "trend": null
+      },
+      "details": {
+        "order": [
+          1,
+          1,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          1,
+          0,
+          12
+        ],
+        "trend": null,
+        "uses_exogenous": false,
+        "aic": 403.6358866912554
+      }
+    },
+    {
+      "id": "dynamic",
+      "type": "dynamic_regression",
+      "status": "succeeded",
+      "model_settings": {
+        "type": "dynamic_regression",
+        "uses_exogenous": true,
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          12
+        ],
+        "trend": "c"
+      },
+      "details": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          12
+        ],
+        "trend": "c",
+        "uses_exogenous": true,
+        "aic": 530.3068812466736
+      }
+    }
+  ],
+  "failed_models": [],
+  "failed_backtests": [],
+  "forecast_rows": [
+    {
+      "method_id": "judgment",
+      "method_type": "judgmental",
+      "timestamp": "2026-01-01T00:00:00",
+      "horizon_step": 1,
+      "forecast": 831.5008,
+      "interval_source": "model",
+      "lower_80": null,
+      "upper_80": null,
+      "lower_95": null,
+      "upper_95": null
+    },
+    {
+      "method_id": "judgment",
+      "method_type": "judgmental",
+      "timestamp": "2026-02-01T00:00:00",
+      "horizon_step": 2,
+      "forecast": 864.8744,
+      "interval_source": "model",
+      "lower_80": null,
+      "upper_80": null,
+      "lower_95": null,
+      "upper_95": null
+    },
+    {
+      "method_id": "judgment",
+      "method_type": "judgmental",
+      "timestamp": "2026-03-01T00:00:00",
+      "horizon_step": 3,
+      "forecast": 828.464,
+      "interval_source": "model",
+      "lower_80": null,
+      "upper_80": null,
+      "lower_95": null,
+      "upper_95": null
+    },
+    {
+      "method_id": "judgment",
+      "method_type": "judgmental",
+      "timestamp": "2026-04-01T00:00:00",
+      "horizon_step": 4,
+      "forecast": 818.012,
+      "interval_source": "model",
+      "lower_80": null,
+      "upper_80": null,
+      "lower_95": null,
+      "upper_95": null
+    },
+    {
+      "method_id": "judgment",
+      "method_type": "judgmental",
+      "timestamp": "2026-05-01T00:00:00",
+      "horizon_step": 5,
+      "forecast": 883.0432000000001,
+      "interval_source": "model",
+      "lower_80": null,
+      "upper_80": null,
+      "lower_95": null,
+      "upper_95": null
+    },
+    {
+      "method_id": "judgment",
+      "method_type": "judgmental",
+      "timestamp": "2026-06-01T00:00:00",
+      "horizon_step": 6,
+      "forecast": 776.88,
+      "interval_source": "model",
+      "lower_80": null,
+      "upper_80": null,
+      "lower_95": null,
+      "upper_95": null
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "timestamp": "2026-01-01T00:00:00",
+      "horizon_step": 1,
+      "forecast": 828.63,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 773.9649071287156,
+      "upper_80": 883.2950928712844,
+      "lower_95": 745.0269549725264,
+      "upper_95": 912.2330450274736
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "timestamp": "2026-02-01T00:00:00",
+      "horizon_step": 2,
+      "forecast": 828.63,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 751.3218842730448,
+      "upper_80": 905.9381157269552,
+      "lower_95": 710.3974398664582,
+      "upper_95": 946.8625601335418
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "timestamp": "2026-03-01T00:00:00",
+      "horizon_step": 3,
+      "forecast": 828.63,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 733.9472817464642,
+      "upper_80": 923.3127182535358,
+      "lower_95": 683.825278344947,
+      "upper_95": 973.434721655053
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "timestamp": "2026-04-01T00:00:00",
+      "horizon_step": 4,
+      "forecast": 828.63,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 719.2998142574313,
+      "upper_80": 937.9601857425687,
+      "lower_95": 661.4239099450526,
+      "upper_95": 995.8360900549474
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "timestamp": "2026-05-01T00:00:00",
+      "horizon_step": 5,
+      "forecast": 828.63,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 706.3951363434691,
+      "upper_80": 950.8648636565309,
+      "lower_95": 641.6879081925931,
+      "upper_95": 1015.5720918074069
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "timestamp": "2026-06-01T00:00:00",
+      "horizon_step": 6,
+      "forecast": 828.63,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 694.7284157234992,
+      "upper_80": 962.5315842765008,
+      "lower_95": 623.8451987397631,
+      "upper_95": 1033.4148012602368
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "timestamp": "2026-01-01T00:00:00",
+      "horizon_step": 1,
+      "forecast": 799.52,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 773.4065851764377,
+      "upper_80": 825.6334148235622,
+      "lower_95": 759.5829783899591,
+      "upper_95": 839.4570216100409
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "timestamp": "2026-02-01T00:00:00",
+      "horizon_step": 2,
+      "forecast": 831.61,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 794.6800545966436,
+      "upper_80": 868.5399454033565,
+      "lower_95": 775.1305223982928,
+      "upper_95": 888.0894776017072
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "timestamp": "2026-03-01T00:00:00",
+      "horizon_step": 3,
+      "forecast": 796.6,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 751.3702387664679,
+      "upper_80": 841.8297612335322,
+      "lower_95": 727.427049468433,
+      "upper_95": 865.7729505315671
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "timestamp": "2026-04-01T00:00:00",
+      "horizon_step": 4,
+      "forecast": 786.55,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 734.3231703528754,
+      "upper_80": 838.7768296471245,
+      "lower_95": 706.6759567799181,
+      "upper_95": 866.4240432200818
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "timestamp": "2026-05-01T00:00:00",
+      "horizon_step": 5,
+      "forecast": 849.08,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 790.688629329864,
+      "upper_80": 907.471370670136,
+      "lower_95": 759.7781048610705,
+      "upper_95": 938.3818951389296
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "timestamp": "2026-06-01T00:00:00",
+      "horizon_step": 6,
+      "forecast": 747.0,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 683.035458240642,
+      "upper_80": 810.964541759358,
+      "lower_95": 649.1746752088947,
+      "upper_95": 844.8253247911053
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "timestamp": "2026-01-01T00:00:00",
+      "horizon_step": 1,
+      "forecast": 833.0545070422535,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 778.3894141709691,
+      "upper_80": 887.7195999135379,
+      "lower_95": 749.4514620147798,
+      "upper_95": 916.6575520697271
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "timestamp": "2026-02-01T00:00:00",
+      "horizon_step": 2,
+      "forecast": 837.4790140845071,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 760.170898357552,
+      "upper_80": 914.7871298114621,
+      "lower_95": 719.2464539509652,
+      "upper_95": 955.7115742180489
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "timestamp": "2026-03-01T00:00:00",
+      "horizon_step": 3,
+      "forecast": 841.9035211267606,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 747.2208028732248,
+      "upper_80": 936.5862393802963,
+      "lower_95": 697.0987994717076,
+      "upper_95": 986.7082427818135
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "timestamp": "2026-04-01T00:00:00",
+      "horizon_step": 4,
+      "forecast": 846.328028169014,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 736.9978424264453,
+      "upper_80": 955.6582139115827,
+      "lower_95": 679.1219381140668,
+      "upper_95": 1013.5341182239613
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "timestamp": "2026-05-01T00:00:00",
+      "horizon_step": 5,
+      "forecast": 850.7525352112676,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 728.5176715547367,
+      "upper_80": 972.9873988677986,
+      "lower_95": 663.8104434038607,
+      "upper_95": 1037.6946270186745
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "timestamp": "2026-06-01T00:00:00",
+      "horizon_step": 6,
+      "forecast": 855.1770422535211,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 721.2754579770203,
+      "upper_80": 989.0786265300219,
+      "lower_95": 650.3922409932843,
+      "upper_95": 1059.961843513758
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "timestamp": "2026-01-01T00:00:00",
+      "horizon_step": 1,
+      "forecast": 822.9930826845512,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 768.9868575355831,
+      "upper_80": 876.9993078335192,
+      "lower_95": 740.3976888831653,
+      "upper_95": 905.588476485937
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "timestamp": "2026-02-01T00:00:00",
+      "horizon_step": 2,
+      "forecast": 822.9930826845512,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 746.6167466263056,
+      "upper_80": 899.3694187427967,
+      "lower_95": 706.1855565810847,
+      "upper_95": 939.8006087880176
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "timestamp": "2026-03-01T00:00:00",
+      "horizon_step": 3,
+      "forecast": 822.9930826845512,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 729.4515568015344,
+      "upper_80": 916.534608567568,
+      "lower_95": 679.9336641493915,
+      "upper_95": 966.0525012197108
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "timestamp": "2026-04-01T00:00:00",
+      "horizon_step": 4,
+      "forecast": 822.9930826845512,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 714.980632386615,
+      "upper_80": 931.0055329824874,
+      "lower_95": 657.8022950817796,
+      "upper_95": 988.1838702873227
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "timestamp": "2026-05-01T00:00:00",
+      "horizon_step": 5,
+      "forecast": 822.9930826845512,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 702.2314920432998,
+      "upper_80": 943.7546733258025,
+      "lower_95": 638.3041675162877,
+      "upper_95": 1007.6819978528146
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "timestamp": "2026-06-01T00:00:00",
+      "horizon_step": 6,
+      "forecast": 822.9930826845512,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 690.7053881357149,
+      "upper_80": 955.2807772333874,
+      "lower_95": 620.6765127669194,
+      "upper_95": 1025.309652602183
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "timestamp": "2026-01-01T00:00:00",
+      "horizon_step": 1,
+      "forecast": 823.122209942532,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 769.0850706734354,
+      "upper_80": 877.1593492116285,
+      "lower_95": 740.4795370743536,
+      "upper_95": 905.7648828107103
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "timestamp": "2026-02-01T00:00:00",
+      "horizon_step": 2,
+      "forecast": 823.1222103644305,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 746.7021551382305,
+      "upper_80": 899.5422655906306,
+      "lower_95": 706.2478215634898,
+      "upper_95": 939.9965991653713
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "timestamp": "2026-03-01T00:00:00",
+      "horizon_step": 3,
+      "forecast": 823.1222107019495,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 729.527139992199,
+      "upper_80": 916.7172814117,
+      "lower_95": 679.9809024209707,
+      "upper_95": 966.2635189829283
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "timestamp": "2026-04-01T00:00:00",
+      "horizon_step": 4,
+      "forecast": 823.1222109719646,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 715.0479324337716,
+      "upper_80": 931.1964895101576,
+      "lower_95": 657.8368652356079,
+      "upper_95": 988.4075567083213
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "timestamp": "2026-05-01T00:00:00",
+      "horizon_step": 5,
+      "forecast": 823.1222111879766,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 702.2914944726535,
+      "upper_80": 943.9529279032997,
+      "lower_95": 638.3275768124523,
+      "upper_95": 1007.9168455635009
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "timestamp": "2026-06-01T00:00:00",
+      "horizon_step": 6,
+      "forecast": 823.1222113607863,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 690.7587929917884,
+      "upper_80": 955.4856297297843,
+      "lower_95": 620.6898318539978,
+      "upper_95": 1025.5545908675747
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "timestamp": "2026-01-01T00:00:00",
+      "horizon_step": 1,
+      "forecast": 853.2228544231315,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 836.4429016863544,
+      "upper_80": 870.0028071599086,
+      "lower_95": 827.5601312752013,
+      "upper_95": 878.8855775710616
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "timestamp": "2026-02-01T00:00:00",
+      "horizon_step": 2,
+      "forecast": 887.2995262884676,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 863.5690895521378,
+      "upper_80": 911.0299630247974,
+      "lower_95": 851.0069551652389,
+      "upper_95": 923.5920974116964
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "timestamp": "2026-03-01T00:00:00",
+      "horizon_step": 3,
+      "forecast": 856.9441976232744,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 827.8804669345719,
+      "upper_80": 886.0079283119768,
+      "lower_95": 812.4950572704855,
+      "upper_95": 901.3933379760632
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "timestamp": "2026-04-01T00:00:00",
+      "horizon_step": 4,
+      "forecast": 849.1533015810594,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 815.5933961075051,
+      "upper_80": 882.7132070546137,
+      "lower_95": 797.8278552851991,
+      "upper_95": 900.4787478769197
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "timestamp": "2026-05-01T00:00:00",
+      "horizon_step": 5,
+      "forecast": 890.8916851232148,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 853.3705701445474,
+      "upper_80": 928.4128001018821,
+      "lower_95": 833.5080916766856,
+      "upper_95": 948.2752785697439
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "timestamp": "2026-06-01T00:00:00",
+      "horizon_step": 6,
+      "forecast": 817.4206157485844,
+      "interval_source": "residual_normal_approximation",
+      "lower_80": 776.3182936354623,
+      "upper_80": 858.5229378617065,
+      "lower_95": 754.5600386258452,
+      "upper_95": 880.2811928713236
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "timestamp": "2026-01-01T00:00:00",
+      "horizon_step": 1,
+      "forecast": 821.2268657581974,
+      "interval_source": "model",
+      "lower_80": 767.0535039099767,
+      "upper_80": 875.4002276064181,
+      "lower_95": 738.3758584334565,
+      "upper_95": 904.0778730829383
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "timestamp": "2026-02-01T00:00:00",
+      "horizon_step": 2,
+      "forecast": 823.8085518584487,
+      "interval_source": "model",
+      "lower_80": 751.5026048166734,
+      "upper_80": 896.114498900224,
+      "lower_95": 713.2261485591192,
+      "upper_95": 934.3909551577782
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "timestamp": "2026-03-01T00:00:00",
+      "horizon_step": 3,
+      "forecast": 822.9082435697518,
+      "interval_source": "model",
+      "lower_80": 734.952357707514,
+      "upper_80": 910.8641294319896,
+      "lower_95": 688.3913242719756,
+      "upper_95": 957.425162867528
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "timestamp": "2026-04-01T00:00:00",
+      "horizon_step": 4,
+      "forecast": 823.2222069964508,
+      "interval_source": "model",
+      "lower_80": 722.383890213966,
+      "upper_80": 924.0605237789357,
+      "lower_95": 669.0033097870174,
+      "upper_95": 977.4411042058842
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "timestamp": "2026-05-01T00:00:00",
+      "horizon_step": 5,
+      "forecast": 823.112718908268,
+      "interval_source": "model",
+      "lower_80": 710.7434567837402,
+      "upper_80": 935.4819810327958,
+      "lower_95": 651.2587626144192,
+      "upper_95": 994.9666752021168
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "timestamp": "2026-06-01T00:00:00",
+      "horizon_step": 6,
+      "forecast": 823.1509005575766,
+      "interval_source": "model",
+      "lower_80": 700.3660132508513,
+      "upper_80": 945.9357878643019,
+      "lower_95": 635.3676201675098,
+      "upper_95": 1010.9341809476434
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "timestamp": "2026-01-01T00:00:00",
+      "horizon_step": 1,
+      "forecast": 845.7619412829397,
+      "interval_source": "model",
+      "lower_80": 822.3968669468063,
+      "upper_80": 869.1270156190731,
+      "lower_95": 810.0281437314835,
+      "upper_95": 881.4957388343959
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "timestamp": "2026-02-01T00:00:00",
+      "horizon_step": 2,
+      "forecast": 901.1414298940534,
+      "interval_source": "model",
+      "lower_80": 876.9574502485071,
+      "upper_80": 925.3254095395997,
+      "lower_95": 864.1552247482795,
+      "upper_95": 938.1276350398274
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "timestamp": "2026-03-01T00:00:00",
+      "horizon_step": 3,
+      "forecast": 853.8417864342688,
+      "interval_source": "model",
+      "lower_80": 823.215215335945,
+      "upper_80": 884.4683575325926,
+      "lower_95": 807.0024879335009,
+      "upper_95": 900.6810849350367
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "timestamp": "2026-04-01T00:00:00",
+      "horizon_step": 4,
+      "forecast": 857.3231465807828,
+      "interval_source": "model",
+      "lower_80": 825.2295960629168,
+      "upper_80": 889.4166970986488,
+      "lower_95": 808.2402966649437,
+      "upper_95": 906.4059964966219
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "timestamp": "2026-05-01T00:00:00",
+      "horizon_step": 5,
+      "forecast": 910.3169046718715,
+      "interval_source": "model",
+      "lower_80": 874.3055480529038,
+      "upper_80": 946.3282612908392,
+      "lower_95": 855.2422873835603,
+      "upper_95": 965.3915219601827
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "timestamp": "2026-06-01T00:00:00",
+      "horizon_step": 6,
+      "forecast": 817.2649393338379,
+      "interval_source": "model",
+      "lower_80": 779.4943838466601,
+      "upper_80": 855.0354948210157,
+      "lower_95": 759.4998595498798,
+      "upper_95": 875.030019117796
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "timestamp": "2026-01-01T00:00:00",
+      "horizon_step": 1,
+      "forecast": 850.2900996945928,
+      "interval_source": "model",
+      "lower_80": 825.2226910392337,
+      "upper_80": 875.3575083499518,
+      "lower_95": 811.9528064703652,
+      "upper_95": 888.6273929188203
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "timestamp": "2026-02-01T00:00:00",
+      "horizon_step": 2,
+      "forecast": 885.0400790626893,
+      "interval_source": "model",
+      "lower_80": 859.8343727975991,
+      "upper_80": 910.2457853277795,
+      "lower_95": 846.4912778964415,
+      "upper_95": 923.5888802289371
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "timestamp": "2026-03-01T00:00:00",
+      "horizon_step": 3,
+      "forecast": 849.5316652226028,
+      "interval_source": "model",
+      "lower_80": 824.3244330084267,
+      "upper_80": 874.7388974367789,
+      "lower_95": 810.9805303186179,
+      "upper_95": 888.0828001265877
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "timestamp": "2026-04-01T00:00:00",
+      "horizon_step": 4,
+      "forecast": 839.514701893181,
+      "interval_source": "model",
+      "lower_80": 814.307452795666,
+      "upper_80": 864.7219509906961,
+      "lower_95": 800.9635411683574,
+      "upper_95": 878.0658626180046
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "timestamp": "2026-05-01T00:00:00",
+      "horizon_step": 5,
+      "forecast": 902.250120614213,
+      "interval_source": "model",
+      "lower_80": 877.0428713298924,
+      "upper_80": 927.4573698985336,
+      "lower_95": 863.6989596036949,
+      "upper_95": 940.801281624731
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "timestamp": "2026-06-01T00:00:00",
+      "horizon_step": 6,
+      "forecast": 799.9756241722908,
+      "interval_source": "model",
+      "lower_80": 774.7683748859033,
+      "upper_80": 825.1828734586784,
+      "lower_95": 761.4244631586117,
+      "upper_95": 838.52678518597
+    }
+  ],
+  "backtest_rows": [
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 710.62,
+      "predicted": 651.67
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 721.54,
+      "predicted": 651.67
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 706.05,
+      "predicted": 651.67
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 617.21,
+      "predicted": 669.53
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 626.32,
+      "predicted": 669.53
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 612.02,
+      "predicted": 669.53
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 720.45,
+      "predicted": 707.21
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 780.44,
+      "predicted": 707.21
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 736.0,
+      "predicted": 707.21
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 708.91,
+      "predicted": 705.28
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 660.34,
+      "predicted": 705.28
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 654.41,
+      "predicted": 705.28
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 799.52,
+      "predicted": 752.45
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 831.61,
+      "predicted": 752.45
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 796.6,
+      "predicted": 752.45
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 739.54,
+      "predicted": 747.0
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 704.02,
+      "predicted": 747.0
+    },
+    {
+      "method_id": "naive",
+      "method_type": "naive",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 716.96,
+      "predicted": 747.0
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 710.62,
+      "predicted": 631.71
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 721.54,
+      "predicted": 652.17
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 706.05,
+      "predicted": 637.03
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 617.21,
+      "predicted": 581.59
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 626.32,
+      "predicted": 580.34
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 612.02,
+      "predicted": 543.31
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 720.45,
+      "predicted": 710.62
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 780.44,
+      "predicted": 721.54
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 736.0,
+      "predicted": 706.05
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 708.91,
+      "predicted": 617.21
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 660.34,
+      "predicted": 626.32
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 654.41,
+      "predicted": 612.02
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 799.52,
+      "predicted": 720.45
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 831.61,
+      "predicted": 780.44
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 796.6,
+      "predicted": 736.0
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 739.54,
+      "predicted": 708.91
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 704.02,
+      "predicted": 660.34
+    },
+    {
+      "method_id": "seasonal_naive",
+      "method_type": "seasonal_naive",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 716.96,
+      "predicted": 654.41
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 710.62,
+      "predicted": 655.5894285714286
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 721.54,
+      "predicted": 659.5088571428571
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 706.05,
+      "predicted": 663.4282857142857
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 617.21,
+      "predicted": 673.3114634146341
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 626.32,
+      "predicted": 677.0929268292682
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 612.02,
+      "predicted": 680.8743902439024
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 720.45,
+      "predicted": 711.3104255319149
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 780.44,
+      "predicted": 715.4108510638298
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 736.0,
+      "predicted": 719.5112765957447
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 708.91,
+      "predicted": 708.8798113207547
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 660.34,
+      "predicted": 712.4796226415094
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 654.41,
+      "predicted": 716.0794339622641
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 799.52,
+      "predicted": 756.4832203389831
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 831.61,
+      "predicted": 760.5164406779661
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 796.6,
+      "predicted": 764.5496610169492
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 739.54,
+      "predicted": 750.5770769230769
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 704.02,
+      "predicted": 754.1541538461538
+    },
+    {
+      "method_id": "drift",
+      "method_type": "drift",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 716.96,
+      "predicted": 757.7312307692308
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 710.62,
+      "predicted": 649.7856127513563
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 721.54,
+      "predicted": 649.7856127513563
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 706.05,
+      "predicted": 649.7856127513563
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 617.21,
+      "predicted": 670.0319260381597
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 626.32,
+      "predicted": 670.0319260381597
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 612.02,
+      "predicted": 670.0319260381597
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 720.45,
+      "predicted": 705.1059825047423
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 780.44,
+      "predicted": 705.1059825047423
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 736.0,
+      "predicted": 705.1059825047423
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 708.91,
+      "predicted": 712.7051993352122
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 660.34,
+      "predicted": 712.7051993352122
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 654.41,
+      "predicted": 712.7051993352122
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 799.52,
+      "predicted": 749.4630898140214
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 831.61,
+      "predicted": 749.4630898140214
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 796.6,
+      "predicted": 749.4630898140214
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 739.54,
+      "predicted": 757.7785009669147
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 704.02,
+      "predicted": 757.7785009669147
+    },
+    {
+      "method_id": "ses",
+      "method_type": "ses",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 716.96,
+      "predicted": 757.7785009669147
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 710.62,
+      "predicted": 650.0207807948453
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 721.54,
+      "predicted": 650.0224824114297
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 706.05,
+      "predicted": 650.0238437046972
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 617.21,
+      "predicted": 673.7372378937339
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 626.32,
+      "predicted": 677.0522849600296
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 612.02,
+      "predicted": 680.3507567909937
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 720.45,
+      "predicted": 708.5118828249132
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 780.44,
+      "predicted": 711.9258970671416
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 736.0,
+      "predicted": 715.3228412381587
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 708.91,
+      "predicted": 716.8389874936387
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 660.34,
+      "predicted": 719.9411763584671
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 654.41,
+      "predicted": 723.0278542789715
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 799.52,
+      "predicted": 752.8338324440119
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 831.61,
+      "predicted": 756.0569267760618
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 796.6,
+      "predicted": 759.2639056364515
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 739.54,
+      "predicted": 757.6137365102401
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 704.02,
+      "predicted": 757.6137378260038
+    },
+    {
+      "method_id": "holt",
+      "method_type": "holt",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 716.96,
+      "predicted": 757.6137388786149
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 710.62,
+      "predicted": 695.2790796487844
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 721.54,
+      "predicted": 729.1057993070121
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 706.05,
+      "predicted": 700.046162911396
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 617.21,
+      "predicted": 637.4507370024622
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 626.32,
+      "predicted": 617.6048153714022
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 612.02,
+      "predicted": 597.1650861779227
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 720.45,
+      "predicted": 757.1064302881235
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 780.44,
+      "predicted": 785.2064393802365
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 736.0,
+      "predicted": 759.5364449082349
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 708.91,
+      "predicted": 685.0394690678977
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 660.34,
+      "predicted": 672.4231288892
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 654.41,
+      "predicted": 653.5241127293377
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 799.52,
+      "predicted": 801.708876787173
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 831.61,
+      "predicted": 836.1867707626083
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 796.6,
+      "predicted": 806.7625402286495
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 739.54,
+      "predicted": 743.2238620986611
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 704.02,
+      "predicted": 723.4147832975159
+    },
+    {
+      "method_id": "holt_winters",
+      "method_type": "holt_winters",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 716.96,
+      "predicted": 707.110406812907
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 710.62,
+      "predicted": 640.878942914734
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 721.54,
+      "predicted": 632.5235184914509
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 706.05,
+      "predicted": 626.0539838813042
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 617.21,
+      "predicted": 670.7247001925658
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 626.32,
+      "predicted": 670.4391865382902
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 612.02,
+      "predicted": 670.5074195956589
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 720.45,
+      "predicted": 699.1156869180279
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 780.44,
+      "predicted": 692.8651004456636
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 736.0,
+      "predicted": 688.0382756301619
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 708.91,
+      "predicted": 717.1620460590149
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 660.34,
+      "predicted": 712.9740070109415
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 654.41,
+      "predicted": 714.4501560665059
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 799.52,
+      "predicted": 747.5649310138797
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 831.61,
+      "predicted": 749.3743077052412
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 796.6,
+      "predicted": 748.7041341579394
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 739.54,
+      "predicted": 763.2931732187518
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 704.02,
+      "predicted": 758.1214245849449
+    },
+    {
+      "method_id": "arima",
+      "method_type": "arima",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 716.96,
+      "predicted": 759.763031383828
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 710.62,
+      "predicted": 689.9996233662688
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 721.54,
+      "predicted": 720.8672014123396
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 706.05,
+      "predicted": 683.5971261843642
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 617.21,
+      "predicted": 638.6748890272165
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 626.32,
+      "predicted": 619.8023681570807
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 612.02,
+      "predicted": 594.2730763079825
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 720.45,
+      "predicted": 749.6892353559718
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 780.44,
+      "predicted": 773.7089899591764
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 736.0,
+      "predicted": 751.7449823517296
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 708.91,
+      "predicted": 688.4882588168089
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 660.34,
+      "predicted": 668.8911970451986
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 654.41,
+      "predicted": 663.1826876591012
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 799.52,
+      "predicted": 796.1080552805915
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 831.61,
+      "predicted": 826.7932500286973
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 796.6,
+      "predicted": 800.8054662860748
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 739.54,
+      "predicted": 751.0082769264889
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 704.02,
+      "predicted": 708.2336029984906
+    },
+    {
+      "method_id": "sarima",
+      "method_type": "sarima",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 716.96,
+      "predicted": 711.9970437756228
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 710.62,
+      "predicted": 673.0010938046614
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 721.54,
+      "predicted": 702.2094486952265
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2022-12-01T00:00:00",
+      "forecast_time": "2023-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 706.05,
+      "predicted": 700.5900354324472
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 617.21,
+      "predicted": 644.3051609935476
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 626.32,
+      "predicted": 640.9081776175278
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2023-06-01T00:00:00",
+      "forecast_time": "2023-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 612.02,
+      "predicted": 603.4542200494634
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 720.45,
+      "predicted": 764.2851237925297
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 780.44,
+      "predicted": 775.3906649296057
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2023-12-01T00:00:00",
+      "forecast_time": "2024-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 736.0,
+      "predicted": 765.6267765997701
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 708.91,
+      "predicted": 673.1503896787382
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 660.34,
+      "predicted": 680.9790490121957
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2024-06-01T00:00:00",
+      "forecast_time": "2024-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 654.41,
+      "predicted": 666.7159367051185
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-01-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 799.52,
+      "predicted": 773.9672465038519
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-02-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 831.61,
+      "predicted": 833.2545321229719
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2024-12-01T00:00:00",
+      "forecast_time": "2025-03-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 796.6,
+      "predicted": 791.626594137208
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-07-01T00:00:00",
+      "horizon_step": 1,
+      "actual": 739.54,
+      "predicted": 764.9617672989872
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-08-01T00:00:00",
+      "horizon_step": 2,
+      "actual": 704.02,
+      "predicted": 714.5124140884295
+    },
+    {
+      "method_id": "dynamic",
+      "method_type": "dynamic_regression",
+      "origin": "2025-06-01T00:00:00",
+      "forecast_time": "2025-09-01T00:00:00",
+      "horizon_step": 3,
+      "actual": 716.96,
+      "predicted": 708.7974605887584
+    }
+  ],
+  "disclosures": [],
+  "warnings": [],
+  "artifact_id": "AR-002",
+  "artifact_path": "artifacts/AR-002-forecast_results.json",
+  "supersedes": null
+}

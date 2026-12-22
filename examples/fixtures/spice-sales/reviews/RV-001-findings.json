@@ -1,0 +1,25 @@
+{
+  "coverage": {
+    "lenses": [
+      "forecast",
+      "reporting",
+      "integrity"
+    ],
+    "reviewer": "fixture-independent-reviewer",
+    "method": "substantive-review-against-current-snapshot"
+  },
+  "issues": [],
+  "completed_at": "2026-12-21T19:18:41.803639+00:00",
+  "schema_version": "2.0",
+  "sequence": 1,
+  "kind": "initial",
+  "subject": {
+    "artifacts": [
+      {
+        "ref": "AR-005",
+        "sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d"
+      }
+    ],
+    "snapshot_sha256": "13c625689dd66403495498e8e2cbb5e186a0c2589023f24167113d102f618cd0"
+  }
+}

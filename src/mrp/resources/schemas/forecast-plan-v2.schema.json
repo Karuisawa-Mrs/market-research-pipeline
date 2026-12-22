@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "forecast-plan-v2.schema.json",
+  "title": "v2 Forecast Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "input",
+    "time_column",
+    "target",
+    "frequency",
+    "horizon",
+    "methods",
+    "backtest",
+    "intervals",
+    "primary_metric",
+    "confirmed_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "status": {"enum": ["draft", "proposed", "confirmed"]},
+    "plan_version": {"type": "integer", "minimum": 1},
+    "input": {"type": "string", "minLength": 1},
+    "time_column": {"type": "string", "minLength": 1},
+    "target": {"type": "string", "minLength": 1},
+    "frequency": {"type": "string", "minLength": 1},
+    "horizon": {"type": "integer", "minimum": 1},
+    "seasonal_period": {"type": ["integer", "null"], "minimum": 2},
+    "exogenous": {"type": "array", "items": {"type": "string"}},
+    "future_exogenous": {"type": ["string", "null"]},
+    "methods": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "type": {
+            "enum": [
+              "judgmental", "naive", "seasonal_naive", "drift", "moving_average",
+              "ses", "holt", "holt_winters", "arima", "sarima", "dynamic_regression"
+            ]
+          },
+          "window": {"type": "integer", "minimum": 1},
+          "order": {"type": "array", "items": {"type": "integer"}, "minItems": 3, "maxItems": 3},
+          "seasonal_order": {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4},
+          "trend": {"type": ["string", "null"]},
+          "seasonal": {"type": ["string", "null"]},
+          "values": {"type": "array", "items": {"type": "number"}},
+          "basis": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "backtest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["initial", "horizon", "step"],
+      "properties": {
+        "initial": {"type": "integer", "minimum": 3},
+        "horizon": {"type": "integer", "minimum": 1},
+        "step": {"type": "integer", "minimum": 1}
+      }
+    },
+    "intervals": {
+      "type": "array",
+      "items": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+      "minItems": 1
+    },
+    "primary_metric": {"enum": ["mae", "rmse", "mase", "mape"]},
+    "selection_policy": {"enum": ["compare_only", "best_by_metric"]},
+    "missing_period_policy": {"enum": ["error", "interpolate", "zero"]},
+    "confirmed_at": {"type": "string", "minLength": 20}
+  }
+}

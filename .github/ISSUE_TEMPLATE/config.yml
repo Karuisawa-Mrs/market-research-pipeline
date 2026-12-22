@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/Karuisawa-Mrs/market-research-pipeline/security/advisories/new
+    about: Use GitHub private vulnerability reporting. Do not disclose vulnerabilities, secrets, or confidential data in a public issue.
+  - name: Support and reporting checklist
+    url: https://github.com/Karuisawa-Mrs/market-research-pipeline/blob/main/SUPPORT.md
+    about: Read what environment and sanitized reproduction details to include before opening an issue.

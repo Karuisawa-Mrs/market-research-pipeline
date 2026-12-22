@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analysis-plan-v2.schema.json",
+  "title": "v2 Analysis Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "input", "methods", "inference_scope", "confirmed_at"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "status": {"enum": ["draft", "proposed", "confirmed"]},
+    "plan_version": {"type": "integer", "minimum": 1},
+    "input": {"type": "string", "minLength": 1},
+    "weight": {"type": ["string", "null"]},
+    "methods": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "rationale"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "type": {
+            "enum": [
+              "descriptive", "weighted_estimate", "t_test", "paired_t_test",
+              "mann_whitney", "wilcoxon", "anova", "kruskal", "chi_square",
+              "correlation", "linear_regression", "logistic_regression",
+              "reliability", "factor_analysis", "kmeans"
+            ]
+          },
+          "rationale": {"type": "string", "minLength": 1},
+          "variables": {"type": "array", "items": {"type": "string"}},
+          "outcome": {"type": "string"},
+          "predictors": {"type": "array", "items": {"type": "string"}},
+          "group": {"type": "string"},
+          "groups": {"type": "array"},
+          "x": {"type": "string"},
+          "y": {"type": "string"},
+          "method": {"type": "string"},
+          "n_factors": {"type": "integer", "minimum": 1},
+          "n_clusters": {"type": "integer", "minimum": 2},
+          "standardize": {"type": "boolean"},
+          "positive_class": {},
+          "alpha": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}
+        },
+        "additionalProperties": true
+      }
+    },
+    "inference_scope": {"type": "string", "minLength": 1},
+    "multiplicity": {"type": "string"},
+    "multiplicity_disclosure": {"type": "string", "minLength": 1},
+    "confirmed_at": {"type": "string", "minLength": 20}
+  }
+}

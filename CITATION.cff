@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Market Research Pipeline in academic work or teaching, please cite the software using the metadata in this file."
+title: "Market Research Pipeline"
+type: software
+authors:
+  - name: "Karuisawa-Mrs"
+version: "2.1.0"
+license: "Apache-2.0"
+repository-code: "https://github.com/Karuisawa-Mrs/market-research-pipeline"
+url: "https://github.com/Karuisawa-Mrs/market-research-pipeline"
+abstract: "Market Research Pipeline is a local command-line skill and Python runtime for market and social research workflows, including research design, questionnaires, sampling, data quality, statistical analysis, classical forecasting, review, and reproducible DOCX reporting."
+keywords:
+  - market research
+  - survey methodology
+  - forecasting
+  - reproducible research
+  - research software
+  - Python

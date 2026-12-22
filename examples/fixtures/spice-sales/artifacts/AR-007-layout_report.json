@@ -1,0 +1,120 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-21T19:18:41.592571+00:00",
+  "target": {
+    "ref": "AR-005",
+    "path": "deliverables/report-simulated.docx",
+    "sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d"
+  },
+  "tools": {
+    "libreoffice": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+    "pymupdf": "1.27.2.3"
+  },
+  "pages": [
+    {
+      "number": 1,
+      "width": 595.3,
+      "height": 841.89,
+      "blank": false,
+      "table_cells": 77,
+      "text_blocks": 30
+    },
+    {
+      "number": 2,
+      "width": 595.3,
+      "height": 841.89,
+      "blank": false,
+      "table_cells": 252,
+      "text_blocks": 39
+    },
+    {
+      "number": 3,
+      "width": 595.3,
+      "height": 841.89,
+      "blank": false,
+      "table_cells": 182,
+      "text_blocks": 35
+    },
+    {
+      "number": 4,
+      "width": 595.3,
+      "height": 841.89,
+      "blank": false,
+      "table_cells": 14,
+      "text_blocks": 13
+    }
+  ],
+  "checks": [
+    {
+      "id": "pages_rendered",
+      "ok": true,
+      "detail": "LibreOffice 成功渲染 4 页，页面尺寸有效"
+    },
+    {
+      "id": "no_blank_pages",
+      "ok": true,
+      "detail": "所有页面均有内容"
+    },
+    {
+      "id": "no_empty_toc",
+      "ok": true,
+      "detail": "未生成目录（短文档默认不强制目录）"
+    },
+    {
+      "id": "table_borders_visible",
+      "ok": true,
+      "detail": "全部表格样式具备可见边框与网格：表1 style=Table borders=ok；表2 style=Table borders=ok；表3 style=Table borders=ok；表4 style=Table borders=ok；表5 style=Table borders=ok"
+    },
+    {
+      "id": "table_borders_rendered",
+      "ok": true,
+      "detail": "PDF 可见表格边框：横线 85 条、竖线 34 条、检出单元格 525/518"
+    },
+    {
+      "id": "table_grid_cell_widths",
+      "ok": true,
+      "detail": "所有表格 tblGrid 与单元格 tcW 一致（dxa）"
+    },
+    {
+      "id": "matrix_column_width",
+      "ok": true,
+      "detail": "文档不含矩阵题表格"
+    },
+    {
+      "id": "table_tokens_unbroken",
+      "ok": true,
+      "detail": "PDF 表格中的 315 种带符号长标识、日期或数值共 427 次出现均完整可读"
+    },
+    {
+      "id": "no_orphan_headings",
+      "ok": true,
+      "detail": "未发现标题孤页或标题留页底"
+    },
+    {
+      "id": "no_latex_residue",
+      "ok": true,
+      "detail": "渲染文本无残留 LaTeX 控制序列"
+    },
+    {
+      "id": "no_placeholder_text",
+      "ok": true,
+      "detail": "渲染文本无占位内容"
+    },
+    {
+      "id": "formula_rendered",
+      "ok": true,
+      "detail": "文档不含公式"
+    },
+    {
+      "id": "reader_labels_and_units",
+      "ok": true,
+      "detail": "PDF 含全部读者化标题、标签、单位与图注（2 项）"
+    },
+    {
+      "id": "rehearsal_marking",
+      "ok": true,
+      "detail": "首页与全部 4 页页眉持续显示“模拟数据演练版”且 core properties 已标记"
+    }
+  ],
+  "passed": true
+}

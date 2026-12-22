@@ -1,0 +1,28 @@
+{
+  "topic": "模拟演练交付放行",
+  "decision": "确认以 rehearsal 身份定稿模拟演练成果，仅用于管线验收。",
+  "rationale": "全部核心文档、逐页验收、评审快照、限制披露和 manifest 均须在定稿时重验。",
+  "evidence_refs": [
+    {
+      "kind": "artifact",
+      "ref": "AR-004",
+      "sha256": "975ada1b63b7d16db37afcca87f566b95cc126dfb8a40f3c0f5dcec2f11091d5"
+    },
+    {
+      "kind": "artifact",
+      "ref": "AR-008",
+      "sha256": "e8416d28caf5af984258b4c85631758f9cb597902a6d64a7229325af81684fd0"
+    },
+    {
+      "kind": "artifact",
+      "ref": "AR-011",
+      "sha256": "9fcdf1a2fe084c393ddf626da2fd93fdd2c5b51f5b72e71e2d01a3826f403664"
+    },
+    {
+      "kind": "artifact",
+      "ref": "AR-016",
+      "sha256": "8341d55b3f7e8d4e924294791342e79378d49859a80cb875408281bc91c61ad6"
+    }
+  ],
+  "supersedes": null
+}

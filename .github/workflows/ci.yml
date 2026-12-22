@@ -1,0 +1,177 @@
+name: ci
+
+on:
+  push:
+    branches: [main, "feature/**", "refactor/**", "fix/**", "release/**"]
+  pull_request:
+    branches: [main, "refactor/**"]
+
+permissions:
+  contents: read
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_NO_CACHE_DIR: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Pandoc, LibreOffice and CJK fonts
+        run: sudo apt-get update && sudo apt-get install -y pandoc libreoffice fonts-noto-cjk
+
+      - name: Install dependencies with layout test extras
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev,layout]"
+
+      - name: Lint
+        run: python -B -m ruff check --no-cache scripts tests src
+
+      - name: v2 unit, baseline, algorithm and release tests
+        run: python -B -m pytest -p no:cacheprovider -q tests
+
+      - name: Validate v2 skill protocol
+        run: python -B scripts/mrp.py validate --skill-dir .
+
+      - name: Validate v2 rehearsal fixtures
+        run: |
+          python -B scripts/mrp.py validate --dir examples/fixtures/regional-spice-ai
+          python -B scripts/mrp.py validate --dir examples/fixtures/spice-sales
+
+      - name: Build, archive and load v2 runtime bundle
+        run: |
+          VERSION="$(PYTHONPATH=src python -c 'from mrp import __version__; print(__version__)')"
+          python -B scripts/build_skill_bundle.py --output dist/market-research-pipeline --archive "dist/market-research-pipeline-${VERSION}.zip"
+          python -B dist/market-research-pipeline/scripts/mrp.py validate --skill-dir dist/market-research-pipeline
+          python -m zipfile -e "dist/market-research-pipeline-${VERSION}.zip" dist/unpacked-bundle
+          python -B dist/unpacked-bundle/market-research-pipeline/scripts/mrp.py validate --skill-dir dist/unpacked-bundle/market-research-pipeline
+
+  wheel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.11"
+
+      - name: Install system renderers
+        run: sudo apt-get update && sudo apt-get install -y pandoc libreoffice fonts-noto-cjk
+
+      - name: Install pinned packaging tools
+        run: python -m pip install --upgrade pip "build==1.6.1" "twine==7.0.0"
+
+      - name: Build distributions and validate public metadata
+        run: |
+          python -m build --sdist --wheel --outdir dist/python .
+          python -m twine check --strict dist/python/*
+
+      - name: Smoke test isolated wheel and sdist installs
+        run: python -B tests/v2/packaging/wheel_smoke.py
+
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.11"
+
+      - name: Install LibreOffice, CJK fonts and Pandoc
+        run: sudo apt-get update && sudo apt-get install -y pandoc libreoffice fonts-noto-cjk
+
+      - name: Install dependencies with layout acceptance
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev,layout]"
+
+      - name: Require real layout and symlink acceptance without skips
+        shell: bash
+        run: |
+          set -o pipefail
+          python -B -m pytest -p no:cacheprovider -q tests/v2/layout tests/v2/test_paths.py | tee "$RUNNER_TEMP/layout.log"
+          if grep -Eq '[0-9]+ skipped' "$RUNNER_TEMP/layout.log"; then
+            echo "Release layout gate must not skip tests" >&2
+            exit 1
+          fi
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.14"
+
+      - name: Install Pandoc and LibreOffice
+        run: choco install pandoc libreoffice-fresh -y --no-progress
+
+      - name: Install dependencies with renderer and layout extras
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev,layout]"
+
+      - name: CLI subprocess and algorithm tests
+        run: >-
+          python -B -m pytest -p no:cacheprovider -q
+          tests/v2/algorithms
+          tests/v2/test_cli.py
+          tests/v2/test_cli_project.py
+          tests/v2/test_cli_step4.py
+          tests/v2/test_runtime_gaps.py
+          tests/v2/test_launchers.py
+          tests/v2/test_quality_and_naming_regressions.py
+          tests/v2/render/test_table_width_and_signed_tokens.py
+          tests/v2/render/test_native_table_layout.py
+          tests/v2/layout/test_layout_rules.py
+
+  package-install:
+    name: install-${{ matrix.os }}-py${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.14"
+          - os: macos-latest
+            python-version: "3.13"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pinned build frontend
+        run: python -m pip install --upgrade pip "build==1.6.1"
+
+      - name: Build and smoke wheel and sdist without renderer tools
+        run: python -B tests/v2/packaging/wheel_smoke.py --skip-release-tools

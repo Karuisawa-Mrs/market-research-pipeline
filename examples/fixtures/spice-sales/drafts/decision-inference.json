@@ -1,0 +1,13 @@
+{
+  "topic": "完整预测交付的推断边界",
+  "decision": "将模拟演练边界与预测不确定性写入核心报告，并据此进入评审。",
+  "rationale": "最终预测文档已生成，所有发布内容绑定当前产物哈希。",
+  "evidence_refs": [
+    {
+      "kind": "artifact",
+      "ref": "AR-005",
+      "sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d"
+    }
+  ],
+  "supersedes": "D-005"
+}

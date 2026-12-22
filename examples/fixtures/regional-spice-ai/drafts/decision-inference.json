@@ -1,0 +1,28 @@
+{
+  "topic": "完整交付的推断边界",
+  "decision": "将模拟证据边界写入全部交付物，并据此进入评审。",
+  "rationale": "完整交付物已生成，阅读者可核验所有文档均受演练身份约束。",
+  "evidence_refs": [
+    {
+      "kind": "artifact",
+      "ref": "AR-004",
+      "sha256": "975ada1b63b7d16db37afcca87f566b95cc126dfb8a40f3c0f5dcec2f11091d5"
+    },
+    {
+      "kind": "artifact",
+      "ref": "AR-008",
+      "sha256": "e8416d28caf5af984258b4c85631758f9cb597902a6d64a7229325af81684fd0"
+    },
+    {
+      "kind": "artifact",
+      "ref": "AR-011",
+      "sha256": "9fcdf1a2fe084c393ddf626da2fd93fdd2c5b51f5b72e71e2d01a3826f403664"
+    },
+    {
+      "kind": "artifact",
+      "ref": "AR-016",
+      "sha256": "8341d55b3f7e8d4e924294791342e79378d49859a80cb875408281bc91c61ad6"
+    }
+  ],
+  "supersedes": "D-005"
+}

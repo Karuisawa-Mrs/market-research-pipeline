@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "revision-v2.schema.json",
+  "title": "v2 Revision Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "review_id", "items", "completed_at"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "review_id": {"type": "string", "pattern": "^RV-[0-9]{3,}$"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["issue_id", "action", "status"],
+        "properties": {
+          "issue_id": {"type": "string", "pattern": "^F-[0-9]{3,}$"},
+          "action": {"type": "string", "minLength": 1},
+          "status": {"enum": ["completed", "declined", "accepted_limitation"]},
+          "changed_artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["ref", "before_sha256", "after_sha256"],
+              "properties": {
+                "ref": {"type": "string", "pattern": "^AR-[0-9]{3,}$"},
+                "before_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "after_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              }
+            }
+          },
+          "evidence": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1},
+          "user_decision_id": {"type": "string", "pattern": "^D-[0-9]{3,}$"},
+          "limitation_id": {"type": "string", "pattern": "^L-[0-9]{3,}$"}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"status": {"const": "accepted_limitation"}}, "required": ["status"]},
+            "then": {"required": ["reason", "user_decision_id", "limitation_id"]}
+          }
+        ]
+      }
+    },
+    "completed_at": {"type": "string", "minLength": 20}
+  }
+}

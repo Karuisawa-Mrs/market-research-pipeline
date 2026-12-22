@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manifest-v2.schema.json",
+  "title": "v2 Artifact Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "project_id",
+    "title",
+    "runtime_version",
+    "release_class",
+    "release_status",
+    "tracks",
+    "deliverables",
+    "artifacts",
+    "inputs",
+    "plans",
+    "decisions",
+    "reviews",
+    "revisions",
+    "limitations",
+    "software"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "generated_at": {"type": "string", "minLength": 20},
+    "project_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "runtime_version": {"type": "string", "minLength": 1},
+    "release_class": {"oneOf": [{"enum": ["evidence", "rehearsal"]}, {"type": "null"}]},
+    "release_status": {
+      "enum": ["draft", "in_progress", "review", "verified", "finalized", "blocked"]
+    },
+    "tracks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "analysis", "rehearsal"],
+      "properties": {
+        "mode": {"enum": ["undecided", "real", "simulated_rehearsal", "separate_tracks"]},
+        "analysis": {"type": ["object", "null"]},
+        "rehearsal": {"type": ["object", "null"]}
+      }
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "path", "sha256", "bytes", "kind"],
+        "properties": {
+          "ref": {"type": "string", "pattern": "^AR-[0-9]{3,}$"},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "bytes": {"type": "integer", "minimum": 0},
+          "kind": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "kind", "path", "sha256", "status", "provenance"],
+        "properties": {
+          "ref": {"type": "string", "pattern": "^AR-[0-9]{3,}$"},
+          "kind": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "status": {"enum": ["succeeded", "partial", "failed", "invalidated", "superseded"]},
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["track", "origin", "chain"],
+            "properties": {
+              "track": {"enum": ["real", "simulated", "none"]},
+              "origin": {"type": ["string", "null"]},
+              "chain": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "path", "sha256", "origin"],
+        "properties": {
+          "ref": {"type": "string", "pattern": "^IN-[0-9]{3,}$"},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "origin": {"enum": ["real", "simulated", "unknown"]}
+        }
+      }
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "type", "version", "path", "sha256", "status"],
+        "properties": {
+          "ref": {"type": "string", "pattern": "^PL-[0-9]{3,}$"},
+          "type": {"type": "string", "minLength": 1},
+          "version": {"type": "integer", "minimum": 1},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "status": {"enum": ["proposed", "confirmed", "superseded"]}
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "gate", "status", "confirmed_at"],
+        "properties": {
+          "ref": {"type": "string", "pattern": "^D-[0-9]{3,}$"},
+          "gate": {"type": "string", "minLength": 1},
+          "status": {"enum": ["active", "superseded", "stale"]},
+          "confirmed_at": {"type": "string", "minLength": 20}
+        }
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "sequence", "outcome", "status", "snapshot_sha256"],
+        "properties": {
+          "ref": {"type": "string", "pattern": "^RV-[0-9]{3,}$"},
+          "sequence": {"type": "integer", "minimum": 1},
+          "outcome": {"type": ["string", "null"]},
+          "status": {"enum": ["open", "completed", "stale", "superseded"]},
+          "snapshot_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["review_id", "path", "sha256", "completed_at"],
+        "properties": {
+          "review_id": {"type": "string", "pattern": "^RV-[0-9]{3,}$"},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "completed_at": {"type": "string", "minLength": 20}
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "text", "status", "disclosed_in"],
+        "properties": {
+          "ref": {"type": "string", "pattern": "^L-[0-9]{3,}$"},
+          "text": {"type": "string", "minLength": 1},
+          "status": {"enum": ["active", "retired"]},
+          "disclosed_in": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "kind", "path", "sha256", "bytes", "validation"],
+        "properties": {
+          "ref": {"type": "string", "pattern": "^AR-[0-9]{3,}$"},
+          "kind": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "bytes": {"type": "integer", "minimum": 0},
+          "validation": {"type": ["object", "null"]}
+        }
+      }
+    },
+    "layout_reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "path", "sha256", "status", "passed"],
+        "properties": {
+          "ref": {"type": "string", "pattern": "^AR-[0-9]{3,}$"},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "status": {"type": "string", "minLength": 1},
+          "passed": {"type": "boolean"},
+          "target_ref": {"type": ["string", "null"]},
+          "target_sha256": {"type": ["string", "null"]},
+          "tools": {"type": "object"}
+        }
+      }
+    },
+    "software": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runtime_version"],
+      "properties": {
+        "runtime_version": {"type": "string", "minLength": 1},
+        "python": {"type": "string"},
+        "platform": {"type": "string"},
+        "pandoc": {"type": "string"},
+        "python_docx": {"type": "string"}
+      }
+    }
+  }
+}

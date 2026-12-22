@@ -1,0 +1,1065 @@
+{
+  "schema_version": "2.0",
+  "project_id": "ai-9bad9033",
+  "title": "区域香料产业中小企业 AI 工具使用情况调查",
+  "revision": 28,
+  "runtime_version": "2.1.0",
+  "created_at": "2026-12-22T01:55:13.609178+00:00",
+  "updated_at": "2026-12-22T01:56:07.339746+00:00",
+  "mode": "full-survey",
+  "mode_history": [
+    {
+      "from": null,
+      "to": "full-survey",
+      "decision_id": null,
+      "at": "2026-12-22T01:55:13.609178+00:00"
+    }
+  ],
+  "audience_profile": "academic",
+  "release": {
+    "status": "finalized",
+    "release_class": "rehearsal",
+    "primary_deliverable_ids": [
+      "AR-004",
+      "AR-008",
+      "AR-011",
+      "AR-016"
+    ],
+    "release_decision_id": "D-007",
+    "manifest_artifact_id": "AR-005",
+    "finalized_at": "2026-12-22T01:56:07.339746+00:00"
+  },
+  "tracks": {
+    "mode": "simulated_rehearsal",
+    "analysis": {
+      "dataset_input_id": "IN-001",
+      "origin": "simulated",
+      "provenance_chain": [],
+      "simulation_audit_id": "AR-001",
+      "row_marker": {
+        "column": "_data_origin",
+        "value": "simulated"
+      },
+      "checked_at": "2026-12-22T01:55:13.843472+00:00"
+    },
+    "rehearsal": {
+      "dataset_input_id": "IN-001",
+      "origin": "simulated",
+      "provenance_chain": [],
+      "simulation_audit_id": "AR-001",
+      "row_marker": {
+        "column": "_data_origin",
+        "value": "simulated"
+      },
+      "checked_at": "2026-12-22T01:55:13.843472+00:00"
+    }
+  },
+  "decisions": [
+    {
+      "id": "D-001",
+      "gate": "purpose",
+      "topic": "演练目标与边界",
+      "decision": "仅验证调查、分析、评审与 DOCX 交付管线，不形成真实市场结论。",
+      "rationale": "没有真实企业调查证据，所有数据必须保持 rehearsal 身份。",
+      "evidence_refs": [],
+      "depends_on": [],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-22T01:55:13.617259+00:00",
+        "channel": "cli"
+      },
+      "status": "active",
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "D-002",
+      "gate": "design",
+      "topic": "研究设计与测量",
+      "decision": "采用描述性横断面问卷，覆盖企业特征、AI 使用、价值、易用性、障碍与采用意愿。",
+      "rationale": "该设计能演练量表评分、关联分析和分层报告，但不能识别因果。",
+      "evidence_refs": [],
+      "depends_on": [
+        "D-001"
+      ],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-22T01:55:13.630444+00:00",
+        "channel": "cli"
+      },
+      "status": "active",
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "D-003",
+      "gate": "data",
+      "topic": "模拟数据策略",
+      "decision": "按已确认模拟计划生成计划样本量六成、种子 20260710 的演练数据，并在清洗后保持模拟轨。",
+      "rationale": "双比例与随机种子固定后可复现；任何结果只属于模拟演练。",
+      "evidence_refs": [],
+      "depends_on": [
+        "D-002"
+      ],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-22T01:55:13.650849+00:00",
+        "channel": "cli"
+      },
+      "status": "active",
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "D-004",
+      "gate": "method",
+      "topic": "分析方法选择",
+      "decision": "执行已计划的描述、加权估计、信度、卡方、相关、逻辑回归、因子分析与聚类演练。",
+      "rationale": "方法覆盖量表与分类分析，但只作管线演练与诊断，不把模拟效应当作发现。",
+      "evidence_refs": [],
+      "depends_on": [
+        "D-003"
+      ],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-22T01:55:51.735169+00:00",
+        "channel": "cli"
+      },
+      "status": "active",
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "D-005",
+      "gate": "inference",
+      "topic": "推断边界",
+      "decision": "结果仅作为模拟管线证据，不外推到真实企业、市场或政策。",
+      "rationale": "输入为带审计模拟轨数据，分析只检验方法执行与报告可追溯性。",
+      "evidence_refs": [
+        {
+          "kind": "artifact",
+          "ref": "AR-013",
+          "sha256": "abbce848e60de1159ba1d8df46b8c2fa63aa0d52d45a88f205a105ce35a4062b"
+        }
+      ],
+      "depends_on": [
+        "D-004"
+      ],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-22T01:55:53.754681+00:00",
+        "channel": "cli"
+      },
+      "status": "superseded",
+      "supersedes": null,
+      "superseded_by": "D-006"
+    },
+    {
+      "id": "D-006",
+      "gate": "inference",
+      "topic": "完整交付的推断边界",
+      "decision": "将模拟证据边界写入全部交付物，并据此进入评审。",
+      "rationale": "完整交付物已生成，阅读者可核验所有文档均受演练身份约束。",
+      "evidence_refs": [
+        {
+          "kind": "artifact",
+          "ref": "AR-004",
+          "sha256": "975ada1b63b7d16db37afcca87f566b95cc126dfb8a40f3c0f5dcec2f11091d5"
+        },
+        {
+          "kind": "artifact",
+          "ref": "AR-008",
+          "sha256": "e8416d28caf5af984258b4c85631758f9cb597902a6d64a7229325af81684fd0"
+        },
+        {
+          "kind": "artifact",
+          "ref": "AR-011",
+          "sha256": "9fcdf1a2fe084c393ddf626da2fd93fdd2c5b51f5b72e71e2d01a3826f403664"
+        },
+        {
+          "kind": "artifact",
+          "ref": "AR-016",
+          "sha256": "8341d55b3f7e8d4e924294791342e79378d49859a80cb875408281bc91c61ad6"
+        }
+      ],
+      "depends_on": [
+        "D-004"
+      ],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-22T01:56:07.150663+00:00",
+        "channel": "cli"
+      },
+      "status": "active",
+      "supersedes": "D-005",
+      "superseded_by": null
+    },
+    {
+      "id": "D-007",
+      "gate": "release",
+      "topic": "模拟演练交付放行",
+      "decision": "确认以 rehearsal 身份定稿模拟演练成果，仅用于管线验收。",
+      "rationale": "全部核心文档、逐页验收、评审快照、限制披露和 manifest 均须在定稿时重验。",
+      "evidence_refs": [
+        {
+          "kind": "artifact",
+          "ref": "AR-004",
+          "sha256": "975ada1b63b7d16db37afcca87f566b95cc126dfb8a40f3c0f5dcec2f11091d5"
+        },
+        {
+          "kind": "artifact",
+          "ref": "AR-008",
+          "sha256": "e8416d28caf5af984258b4c85631758f9cb597902a6d64a7229325af81684fd0"
+        },
+        {
+          "kind": "artifact",
+          "ref": "AR-011",
+          "sha256": "9fcdf1a2fe084c393ddf626da2fd93fdd2c5b51f5b72e71e2d01a3826f403664"
+        },
+        {
+          "kind": "artifact",
+          "ref": "AR-016",
+          "sha256": "8341d55b3f7e8d4e924294791342e79378d49859a80cb875408281bc91c61ad6"
+        }
+      ],
+      "depends_on": [
+        "D-006"
+      ],
+      "confirmation": {
+        "confirmed_by": "user",
+        "confirmed_at": "2026-12-22T01:56:07.250201+00:00",
+        "channel": "cli"
+      },
+      "status": "active",
+      "supersedes": null,
+      "superseded_by": null
+    }
+  ],
+  "interview": {
+    "unknowns": [],
+    "pending_unknown_id": null,
+    "counts": {
+      "total_asked": 0,
+      "per_gate": {
+        "purpose": 0,
+        "design": 0,
+        "data": 0,
+        "method": 0,
+        "inference": 0,
+        "release": 0
+      }
+    },
+    "limits": {
+      "total": 40,
+      "per_gate": 8
+    },
+    "limit_hit": false
+  },
+  "inputs": [
+    {
+      "id": "IN-001",
+      "path": "inputs/simulated-responses.csv",
+      "sha256": "d1e43bae3fced46c1574c2f8806722b5313db32a26854e427fd192f230ee2855",
+      "bytes": 18401,
+      "kind": "dataset",
+      "origin": "simulated",
+      "row_marker_verified": true,
+      "simulation_audit_id": "AR-001",
+      "registered_at": "2026-12-22T01:55:13.843377+00:00",
+      "provenance": {
+        "parent_input_id": null,
+        "chain": [],
+        "simulation_audit_id": "AR-001",
+        "simulation_plan_id": "PL-003",
+        "simulation_plan_sha256": "971d728306a663fa331ec0ca590af594ef3d732960ac2253a20f3d27898bb506",
+        "quality_plan_id": null,
+        "quality_plan_sha256": null
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "PL-001",
+      "type": "questionnaire",
+      "version": 1,
+      "path": "plans/PL-001-questionnaire-v1.json",
+      "sha256": "7bafd07360f4b240bd54c177dbc31cace03fa38ba99f75ce7c1eb4bc3d726d82",
+      "status": "confirmed",
+      "decision_id": "D-002",
+      "decision_digest": "60d61c0c7d69a40af8fa9c73af048acc42d150e5c7b1759b11b244a75dcf6125",
+      "submitted_at": "2026-12-22T01:55:13.672653+00:00",
+      "confirmed_at": "2026-12-22T01:55:13.690160+00:00",
+      "supersedes": null
+    },
+    {
+      "id": "PL-002",
+      "type": "sampling",
+      "version": 1,
+      "path": "plans/PL-002-sampling-v1.json",
+      "sha256": "a4d6aef14ef4b7145c79722c089266923415b224f5acd60477d4587a973508c3",
+      "status": "confirmed",
+      "decision_id": "D-002",
+      "decision_digest": "60d61c0c7d69a40af8fa9c73af048acc42d150e5c7b1759b11b244a75dcf6125",
+      "submitted_at": "2026-12-22T01:55:13.707263+00:00",
+      "confirmed_at": "2026-12-22T01:55:13.730224+00:00",
+      "supersedes": null
+    },
+    {
+      "id": "PL-003",
+      "type": "simulation",
+      "version": 1,
+      "path": "plans/PL-003-simulation-v1.json",
+      "sha256": "971d728306a663fa331ec0ca590af594ef3d732960ac2253a20f3d27898bb506",
+      "status": "confirmed",
+      "decision_id": "D-003",
+      "decision_digest": "aad6410cc22c2b09bbc59e61db5b292478b24f708a1c5f483b504d81a0c362d8",
+      "submitted_at": "2026-12-22T01:55:13.748094+00:00",
+      "confirmed_at": "2026-12-22T01:55:13.768488+00:00",
+      "supersedes": null
+    },
+    {
+      "id": "PL-004",
+      "type": "analysis",
+      "version": 1,
+      "path": "plans/PL-004-analysis-v1.json",
+      "sha256": "a8d150293b93edb12055394080d968e30d898d4b98c564a155ff9426cc684ff9",
+      "status": "confirmed",
+      "decision_id": "D-004",
+      "decision_digest": "96af02f5fc8135b7bf4bd2c4d31b8a15eb4144a8f1603fbbc4ab085d1682bfec",
+      "submitted_at": "2026-12-22T01:55:51.778780+00:00",
+      "confirmed_at": "2026-12-22T01:55:51.842338+00:00",
+      "supersedes": null
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "AR-001",
+      "kind": "simulation_audit",
+      "path": "artifacts/AR-001-simulation-audit.json",
+      "sha256": "c698152240c8e1eb9dc24d164e65b9745de1ac8ec365fc9c948232c1db6bb065",
+      "bytes": 4402,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "simulate",
+        "run_id": "RUN-96e28c969663",
+        "app_version": "2.1.0",
+        "plan_id": "PL-003"
+      },
+      "inputs": [
+        {
+          "ref": "IN-001",
+          "sha256": "d1e43bae3fced46c1574c2f8806722b5313db32a26854e427fd192f230ee2855"
+        }
+      ],
+      "depends_on": [],
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:13.843419+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null
+    },
+    {
+      "id": "AR-002",
+      "kind": "simulation_distributions",
+      "path": "artifacts/AR-001-simulation-distributions.csv",
+      "sha256": "c31af5636c908cbd0657cbe0acfeeea967ad0e69aba92f575d112262752e2952",
+      "bytes": 337,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "simulate",
+        "run_id": "RUN-a183f51aac7c",
+        "app_version": "2.1.0",
+        "plan_id": "PL-003"
+      },
+      "inputs": [
+        {
+          "ref": "IN-001",
+          "sha256": "d1e43bae3fced46c1574c2f8806722b5313db32a26854e427fd192f230ee2855"
+        }
+      ],
+      "depends_on": [],
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:13.843452+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null
+    },
+    {
+      "id": "AR-003",
+      "kind": "research_design_source",
+      "path": "artifacts/AR-003-research_design_source.md",
+      "sha256": "1a42f85f31174ca8a02d76ea58c49a9e816abaad2600c4d31ff68b9edba4aa85",
+      "bytes": 923,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "render",
+        "run_id": "RUN-b6fb9b0f8f92",
+        "app_version": "2.1.0",
+        "plan_id": null
+      },
+      "inputs": [],
+      "depends_on": [],
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:14.388319+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null,
+      "validation": {
+        "sha256": "1a42f85f31174ca8a02d76ea58c49a9e816abaad2600c4d31ff68b9edba4aa85",
+        "source_name": "research-design.md"
+      }
+    },
+    {
+      "id": "AR-004",
+      "kind": "research_design_docx",
+      "path": "deliverables/research-design.docx",
+      "sha256": "975ada1b63b7d16db37afcca87f566b95cc126dfb8a40f3c0f5dcec2f11091d5",
+      "bytes": 23543,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "render",
+        "run_id": "RUN-b6fb9b0f8f92",
+        "app_version": "2.1.0",
+        "plan_id": null
+      },
+      "inputs": [
+        {
+          "ref": "AR-003",
+          "sha256": "1a42f85f31174ca8a02d76ea58c49a9e816abaad2600c4d31ff68b9edba4aa85"
+        }
+      ],
+      "depends_on": [
+        "AR-003"
+      ],
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:14.388355+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null,
+      "validation": {
+        "size": 23543,
+        "media_count": 0,
+        "math_count": 0,
+        "table_count": 0,
+        "text_characters": 299,
+        "header_characters": 0,
+        "document_xml_bytes": 4639,
+        "toc_field": false,
+        "rehearsal_marked": false,
+        "has_styles": true,
+        "defined_styles": 206,
+        "undefined_styles": [],
+        "has_footer": true,
+        "renderer": "pandoc",
+        "pandoc_version": "pandoc 3.10",
+        "profile": "academic",
+        "kind": "research-design",
+        "math_count_expected": 0,
+        "image_count_expected": 0,
+        "toc_requested": false
+      }
+    },
+    {
+      "id": "AR-005",
+      "kind": "artifact_manifest",
+      "path": "deliverables/manifest.json",
+      "sha256": "86297bbf47b5088684caa16cadbbcf2e181e29be763e5719610e3ff26f16a556",
+      "bytes": 16003,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "finalize",
+        "run_id": "RUN-8f48e6cb677e",
+        "app_version": "2.1.0",
+        "plan_id": null
+      },
+      "inputs": [],
+      "depends_on": [
+        "AR-004",
+        "AR-008",
+        "AR-011",
+        "AR-016"
+      ],
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:14.388412+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null
+    },
+    {
+      "id": "AR-006",
+      "kind": "layout_report",
+      "path": "artifacts/AR-006-layout_report.json",
+      "sha256": "86629d4fe45257c18d771974e17d11d688474c545b287c3924fd9b32bced3c75",
+      "bytes": 2021,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "layout-check",
+        "run_id": "RUN-f38769587df5",
+        "app_version": "2.1.0",
+        "plan_id": null
+      },
+      "inputs": [
+        {
+          "ref": "AR-004",
+          "sha256": "975ada1b63b7d16db37afcca87f566b95cc126dfb8a40f3c0f5dcec2f11091d5"
+        }
+      ],
+      "depends_on": [
+        "AR-004"
+      ],
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:26.593564+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null,
+      "validation": {
+        "target_ref": "AR-004",
+        "target_sha256": "975ada1b63b7d16db37afcca87f566b95cc126dfb8a40f3c0f5dcec2f11091d5",
+        "target_path": "deliverables/research-design.docx",
+        "passed": true,
+        "tools": {
+          "libreoffice": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+          "pymupdf": "1.27.2.3"
+        },
+        "failed_checks": []
+      }
+    },
+    {
+      "id": "AR-007",
+      "kind": "questionnaire_data_dictionary",
+      "path": "artifacts/AR-007-questionnaire_data_dictionary.csv",
+      "sha256": "5197ab7a2a521fd71c365d1bbf0b49bddf6c8311a0e5d533c5ef62d302135497",
+      "bytes": 3345,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "render",
+        "run_id": "RUN-9b7c507075fe",
+        "app_version": "2.1.0",
+        "plan_id": "PL-001"
+      },
+      "inputs": [],
+      "depends_on": [],
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:26.835848+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null,
+      "validation": {
+        "item_count": 8,
+        "variable_count": 17,
+        "sha256": "5197ab7a2a521fd71c365d1bbf0b49bddf6c8311a0e5d533c5ef62d302135497"
+      }
+    },
+    {
+      "id": "AR-008",
+      "kind": "questionnaire_docx",
+      "path": "deliverables/questionnaire.docx",
+      "sha256": "e8416d28caf5af984258b4c85631758f9cb597902a6d64a7229325af81684fd0",
+      "bytes": 38347,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "render",
+        "run_id": "RUN-9b7c507075fe",
+        "app_version": "2.1.0",
+        "plan_id": "PL-001"
+      },
+      "inputs": [
+        {
+          "ref": "AR-007",
+          "sha256": "5197ab7a2a521fd71c365d1bbf0b49bddf6c8311a0e5d533c5ef62d302135497"
+        }
+      ],
+      "depends_on": [
+        "AR-007"
+      ],
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:26.835873+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null,
+      "validation": {
+        "size": 38347,
+        "media_count": 0,
+        "math_count": 0,
+        "table_count": 4,
+        "text_characters": 700,
+        "header_characters": 0,
+        "document_xml_bytes": 22951,
+        "toc_field": false,
+        "rehearsal_marked": false,
+        "has_styles": true,
+        "defined_styles": 172,
+        "undefined_styles": [],
+        "has_footer": true,
+        "renderer": "python-docx",
+        "python_docx_version": "1.2.0",
+        "item_count": 8,
+        "variable_count": 17,
+        "profile": "academic",
+        "kind": "questionnaire"
+      }
+    },
+    {
+      "id": "AR-009",
+      "kind": "layout_report",
+      "path": "artifacts/AR-009-layout_report.json",
+      "sha256": "185aafd644da9fc2e0102be36e74506a2af33803731cf98d6a5ff5fa2e5bd461",
+      "bytes": 2668,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "layout-check",
+        "run_id": "RUN-ef9f8d9bfc33",
+        "app_version": "2.1.0",
+        "plan_id": null
+      },
+      "inputs": [
+        {
+          "ref": "AR-008",
+          "sha256": "e8416d28caf5af984258b4c85631758f9cb597902a6d64a7229325af81684fd0"
+        }
+      ],
+      "depends_on": [
+        "AR-008"
+      ],
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:38.754885+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null,
+      "validation": {
+        "target_ref": "AR-008",
+        "target_sha256": "e8416d28caf5af984258b4c85631758f9cb597902a6d64a7229325af81684fd0",
+        "target_path": "deliverables/questionnaire.docx",
+        "passed": true,
+        "tools": {
+          "libreoffice": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+          "pymupdf": "1.27.2.3"
+        },
+        "failed_checks": []
+      }
+    },
+    {
+      "id": "AR-010",
+      "kind": "sampling_fieldwork_source",
+      "path": "artifacts/AR-010-sampling_fieldwork_source.md",
+      "sha256": "6963789f5d39a1727387cd6b398d6399277b6084dd2ecea288b6c9b625c531ed",
+      "bytes": 1239,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "render",
+        "run_id": "RUN-65ec858c2f4c",
+        "app_version": "2.1.0",
+        "plan_id": "PL-002"
+      },
+      "inputs": [],
+      "depends_on": [],
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:39.228680+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null,
+      "validation": {
+        "sha256": "6963789f5d39a1727387cd6b398d6399277b6084dd2ecea288b6c9b625c531ed",
+        "sampling_plan_id": "PL-002"
+      }
+    },
+    {
+      "id": "AR-011",
+      "kind": "sampling_fieldwork_docx",
+      "path": "deliverables/sampling-fieldwork-plan.docx",
+      "sha256": "9fcdf1a2fe084c393ddf626da2fd93fdd2c5b51f5b72e71e2d01a3826f403664",
+      "bytes": 24288,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "render",
+        "run_id": "RUN-65ec858c2f4c",
+        "app_version": "2.1.0",
+        "plan_id": "PL-002"
+      },
+      "inputs": [
+        {
+          "ref": "AR-010",
+          "sha256": "6963789f5d39a1727387cd6b398d6399277b6084dd2ecea288b6c9b625c531ed"
+        }
+      ],
+      "depends_on": [
+        "AR-010"
+      ],
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:39.228708+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null,
+      "validation": {
+        "size": 24288,
+        "media_count": 0,
+        "math_count": 0,
+        "table_count": 1,
+        "text_characters": 406,
+        "header_characters": 0,
+        "document_xml_bytes": 9898,
+        "toc_field": false,
+        "rehearsal_marked": false,
+        "has_styles": true,
+        "defined_styles": 205,
+        "undefined_styles": [],
+        "has_footer": true,
+        "renderer": "pandoc",
+        "pandoc_version": "pandoc 3.10",
+        "profile": "academic",
+        "kind": "sampling-fieldwork",
+        "math_count_expected": 0,
+        "image_count_expected": 0,
+        "toc_requested": false
+      }
+    },
+    {
+      "id": "AR-012",
+      "kind": "layout_report",
+      "path": "artifacts/AR-012-layout_report.json",
+      "sha256": "df6bd1f67d559324ce519663aa3b7aa4e7ffe6029abf43d0d96345653bbf8918",
+      "bytes": 2432,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "layout-check",
+        "run_id": "RUN-b32f36cd90ae",
+        "app_version": "2.1.0",
+        "plan_id": null
+      },
+      "inputs": [
+        {
+          "ref": "AR-011",
+          "sha256": "9fcdf1a2fe084c393ddf626da2fd93fdd2c5b51f5b72e71e2d01a3826f403664"
+        }
+      ],
+      "depends_on": [
+        "AR-011"
+      ],
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:51.655021+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null,
+      "validation": {
+        "target_ref": "AR-011",
+        "target_sha256": "9fcdf1a2fe084c393ddf626da2fd93fdd2c5b51f5b72e71e2d01a3826f403664",
+        "target_path": "deliverables/sampling-fieldwork-plan.docx",
+        "passed": true,
+        "tools": {
+          "libreoffice": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+          "pymupdf": "1.27.2.3"
+        },
+        "failed_checks": []
+      }
+    },
+    {
+      "id": "AR-013",
+      "kind": "analysis_results",
+      "path": "artifacts/AR-013-analysis_results.json",
+      "sha256": "abbce848e60de1159ba1d8df46b8c2fa63aa0d52d45a88f205a105ce35a4062b",
+      "bytes": 35410,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "analyze",
+        "run_id": "RUN-258d6db5adef",
+        "app_version": "2.1.0",
+        "plan_id": "PL-004"
+      },
+      "inputs": [
+        {
+          "ref": "IN-001",
+          "sha256": "d1e43bae3fced46c1574c2f8806722b5313db32a26854e427fd192f230ee2855"
+        }
+      ],
+      "depends_on": [],
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:53.704772+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null
+    },
+    {
+      "id": "AR-014",
+      "kind": "report_model",
+      "path": "artifacts/AR-014-report_model.json",
+      "sha256": "4ef40e858d7f69c40d02a43b553a1045137bef420ece76922984b92d5a07bde8",
+      "bytes": 33667,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "report compose",
+        "run_id": "RUN-402736d5d473",
+        "app_version": "2.1.0",
+        "plan_id": null
+      },
+      "inputs": [
+        {
+          "ref": "IN-001",
+          "sha256": "d1e43bae3fced46c1574c2f8806722b5313db32a26854e427fd192f230ee2855"
+        }
+      ],
+      "depends_on": [
+        "AR-013"
+      ],
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:53.811496+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null
+    },
+    {
+      "id": "AR-015",
+      "kind": "report_source",
+      "path": "artifacts/AR-015-report_source.md",
+      "sha256": "8256a8cff303e48fd5647c15b479de808530abecc32e9b52fd75232d718547b6",
+      "bytes": 4508,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "report compose",
+        "run_id": "RUN-402736d5d473",
+        "app_version": "2.1.0",
+        "plan_id": null
+      },
+      "inputs": [
+        {
+          "ref": "IN-001",
+          "sha256": "d1e43bae3fced46c1574c2f8806722b5313db32a26854e427fd192f230ee2855"
+        }
+      ],
+      "depends_on": [
+        "AR-014",
+        "AR-013"
+      ],
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:53.811521+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null
+    },
+    {
+      "id": "AR-016",
+      "kind": "report_docx",
+      "path": "deliverables/report-simulated.docx",
+      "sha256": "8341d55b3f7e8d4e924294791342e79378d49859a80cb875408281bc91c61ad6",
+      "bytes": 27414,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "render",
+        "run_id": "RUN-19bb46832501",
+        "app_version": "2.1.0",
+        "plan_id": null
+      },
+      "inputs": [
+        {
+          "ref": "IN-001",
+          "sha256": "d1e43bae3fced46c1574c2f8806722b5313db32a26854e427fd192f230ee2855"
+        }
+      ],
+      "depends_on": [
+        "AR-014",
+        "AR-015"
+      ],
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:55:54.629876+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null,
+      "validation": {
+        "size": 27414,
+        "media_count": 0,
+        "math_count": 0,
+        "table_count": 7,
+        "text_characters": 1944,
+        "header_characters": 7,
+        "document_xml_bytes": 50832,
+        "toc_field": false,
+        "rehearsal_marked": true,
+        "has_styles": true,
+        "defined_styles": 206,
+        "undefined_styles": [],
+        "has_footer": true,
+        "renderer": "pandoc",
+        "pandoc_version": "pandoc 3.10",
+        "profile": "academic",
+        "kind": "report",
+        "math_count_expected": 0,
+        "image_count_expected": 0,
+        "toc_requested": false,
+        "report_model_id": "AR-014",
+        "report_source_id": "AR-015",
+        "report_snapshot_sha256": "c39f13cc20b76f56ff2caa5bfeaa305bf17ce712d5dd3168ec94c3962a812b84",
+        "release_class": "rehearsal",
+        "data_origin": "simulated"
+      }
+    },
+    {
+      "id": "AR-017",
+      "kind": "layout_report",
+      "path": "artifacts/AR-017-layout_report.json",
+      "sha256": "71efa9714aa5e76aa5ddae3436921f793fe50314225dcf0cdb85789a980a20fd",
+      "bytes": 2979,
+      "status": "succeeded",
+      "produced_by": {
+        "command": "layout-check",
+        "run_id": "RUN-476476514120",
+        "app_version": "2.1.0",
+        "plan_id": null
+      },
+      "inputs": [
+        {
+          "ref": "AR-016",
+          "sha256": "8341d55b3f7e8d4e924294791342e79378d49859a80cb875408281bc91c61ad6"
+        }
+      ],
+      "depends_on": [
+        "AR-016"
+      ],
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      },
+      "supersedes": null,
+      "created_at": "2026-12-22T01:56:07.064260+00:00",
+      "invalidated_at": null,
+      "invalidated_by": null,
+      "validation": {
+        "target_ref": "AR-016",
+        "target_sha256": "8341d55b3f7e8d4e924294791342e79378d49859a80cb875408281bc91c61ad6",
+        "target_path": "deliverables/report-simulated.docx",
+        "passed": true,
+        "tools": {
+          "libreoffice": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+          "pymupdf": "1.27.2.3"
+        },
+        "failed_checks": []
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "id": "RV-001",
+      "sequence": 1,
+      "kind": "initial",
+      "subject": {
+        "artifacts": [
+          {
+            "ref": "AR-004",
+            "sha256": "975ada1b63b7d16db37afcca87f566b95cc126dfb8a40f3c0f5dcec2f11091d5"
+          },
+          {
+            "ref": "AR-008",
+            "sha256": "e8416d28caf5af984258b4c85631758f9cb597902a6d64a7229325af81684fd0"
+          },
+          {
+            "ref": "AR-011",
+            "sha256": "9fcdf1a2fe084c393ddf626da2fd93fdd2c5b51f5b72e71e2d01a3826f403664"
+          },
+          {
+            "ref": "AR-016",
+            "sha256": "8341d55b3f7e8d4e924294791342e79378d49859a80cb875408281bc91c61ad6"
+          }
+        ],
+        "snapshot_sha256": "afd82c05c553c0d6bff8fb74f1fd6451f52661b98f162443a4ad8d1c2eab2884"
+      },
+      "status": "completed",
+      "outcome": "passed",
+      "findings_ref": "reviews/RV-001-findings.json",
+      "coverage": {
+        "lenses": [
+          "design",
+          "data_analysis",
+          "reporting",
+          "integrity"
+        ],
+        "reviewer": "fixture-independent-reviewer",
+        "method": "substantive-review-against-current-snapshot"
+      },
+      "created_at": "2026-12-22T01:56:07.189584+00:00",
+      "completed_at": "2026-12-22T01:56:07.064280+00:00"
+    }
+  ],
+  "revisions": [],
+  "limitations": [],
+  "events": {
+    "log": "logs/events.jsonl",
+    "last_seq": 28
+  }
+}

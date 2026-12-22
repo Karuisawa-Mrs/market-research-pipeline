@@ -1,0 +1,36 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-21T19:18:25.918328+00:00",
+  "purpose": "pipeline_rehearsal",
+  "generator": "mrp fixture --kind forecast",
+  "data_origin": "simulated",
+  "release_class": "rehearsal",
+  "simulation_plan_id": null,
+  "simulation_plan_sha256": "139483594414829783df5a8ed128288b8b4f1fb0496c6d2bd52caab4338bde4a",
+  "scenario": {
+    "name": "spice-sales-monthly-rehearsal",
+    "seed": 20260710,
+    "start": "2020-01",
+    "periods": 72,
+    "horizon": 6,
+    "formula": "480 + 4.2*t + seasonality + 48*promotion + 35*festival + N(0,18)",
+    "notice": "全部销量、促销、节庆和外生情景均为合成演练序列，不是任何企业或市场的真实观测。"
+  },
+  "output": "inputs/monthly-sales.csv",
+  "output_sha256": "168174622ea61a0226f8ca88ab49f3b070a3c597da29c7222377b48e8f8cf1ac",
+  "future_exogenous": {
+    "path": "inputs/future-exogenous.csv",
+    "sha256": "4d05ea10b58382a8d0d1cfb78ef35af0ff4308f18d5a7324be3b6b609fa2e53d"
+  },
+  "row_marker": {
+    "column": "_data_origin",
+    "value": "simulated",
+    "scenario_hash_column": "_simulation_plan_sha256"
+  },
+  "privacy_assertions": [
+    "No person names, phone numbers, email addresses or real enterprise identifiers are generated.",
+    "Every historical row carries simulated origin and the fixture scenario hash.",
+    "External-provided simulated datasets still require a registered audit before entering an analysis track."
+  ],
+  "notice": "全部销量、促销、节庆和外生情景均为合成演练序列，不是任何企业或市场的真实观测。"
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.0",
+  "status": "confirmed",
+  "purpose": "pipeline_rehearsal",
+  "questionnaire_spec": "plans/PL-001-questionnaire-v1.json",
+  "sampling_plan": "plans/PL-002-sampling-v1.json",
+  "planned_sample_size": 200,
+  "coverage_ratio": 0.6,
+  "minimum_runnable_n": 100,
+  "minimum_runnable_basis": "信度、因子、回归与聚类演练至少需要 100 行模拟记录。",
+  "key_distributions": [
+    {
+      "variable": "enterprise_size",
+      "probabilities": [
+        {
+          "value": "micro",
+          "proportion": 0.42
+        },
+        {
+          "value": "small",
+          "proportion": 0.38
+        },
+        {
+          "value": "medium",
+          "proportion": 0.2
+        }
+      ]
+    },
+    {
+      "variable": "business_stage",
+      "probabilities": [
+        {
+          "value": "processing",
+          "proportion": 0.48
+        },
+        {
+          "value": "trading",
+          "proportion": 0.34
+        },
+        {
+          "value": "export",
+          "proportion": 0.18
+        }
+      ]
+    }
+  ],
+  "construct_profiles": [
+    {
+      "name": "perceived_value",
+      "variables": [
+        "value_1",
+        "value_2",
+        "value_3"
+      ],
+      "correlation": 0.55
+    },
+    {
+      "name": "ease_of_use",
+      "variables": [
+        "ease_1",
+        "ease_2",
+        "ease_3"
+      ],
+      "correlation": 0.5
+    },
+    {
+      "name": "barrier_score",
+      "variables": [
+        "barrier_1",
+        "barrier_2",
+        "barrier_3"
+      ],
+      "correlation": 0.5
+    }
+  ],
+  "technical_variables": [
+    {
+      "variable": "sample_weight",
+      "minimum": 0.75,
+      "maximum": 1.35,
+      "integer": false,
+      "decimals": 4
+    }
+  ],
+  "missingness": [],
+  "text_policy": "blank",
+  "seed": 20260710,
+  "output": "inputs/simulated-responses.csv",
+  "separate_from_real": true,
+  "confirmed_at": "2026-12-19T00:00:00Z"
+}

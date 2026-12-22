@@ -1,0 +1,13 @@
+{
+  "topic": "模拟预测报告放行",
+  "decision": "确认以 rehearsal 身份定稿模拟预测演练成果，仅用于管线验收。",
+  "rationale": "核心报告、逐页布局、评审快照、manifest 与推断边界均在定稿时重验。",
+  "evidence_refs": [
+    {
+      "kind": "artifact",
+      "ref": "AR-005",
+      "sha256": "44c2f4fd40880cbbd5e0e04103fe9ad2d71ebfdb58b04424d6885e6d184bde9d"
+    }
+  ],
+  "supersedes": null
+}

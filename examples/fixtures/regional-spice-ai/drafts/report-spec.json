@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.0",
+  "title": "区域香料产业中小企业 AI 工具使用情况调查：模拟演练报告",
+  "profile": "academic",
+  "require_sections": [
+    "研究目的",
+    "演练结果",
+    "局限与边界"
+  ],
+  "table_descriptors": {
+    "scale_structure_loadings": {
+      "title": "探索性因子分析载荷矩阵（模拟演练）",
+      "column_labels": {
+        "factor_1": "因子一载荷",
+        "factor_2": "因子二载荷",
+        "factor_3": "因子三载荷"
+      },
+      "note": "载荷来自固定随机种子的模拟题项，仅用于检查三因子演练输出，不构成构念效度证据。"
+    },
+    "segments_centers": {
+      "title": "聚类中心特征（模拟演练）",
+      "column_labels": {
+        "perceived_value": "感知价值均值",
+        "ease_of_use": "易用性均值",
+        "barrier_score": "障碍感知均值",
+        "adoption_intent": "采用意愿均值"
+      },
+      "note": "聚类中心只描述模拟样本的分组轮廓，不是真实市场细分。"
+    }
+  },
+  "allowed_numbers": [
+    {
+      "value": "2026",
+      "source": "研究年度元数据",
+      "reason": "标识本次模拟演练年度"
+    }
+  ]
+}

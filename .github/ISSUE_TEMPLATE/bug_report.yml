@@ -1,0 +1,106 @@
+name: Bug report
+description: Report reproducible incorrect behavior in the runtime, installer, generated artifacts, or documentation.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Market Research Pipeline. Provide only a **minimal, sanitized reproduction using synthetic data**.
+
+        **Do not upload real participant or personal data, confidential business data, API keys, tokens, passwords, private keys, private URLs, or unredacted logs and screenshots.** Remove local usernames, host names, and absolute paths. For a security vulnerability, use private vulnerability reporting instead of this public form.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I searched existing issues and documentation for this problem.
+          required: true
+        - label: This report contains no real participant/personal data, confidential material, or secrets, and I removed identifying local paths.
+          required: true
+        - label: This is not a security vulnerability; I will use private vulnerability reporting for security issues.
+          required: true
+
+  - type: input
+    id: mrp-version
+    attributes:
+      label: MRP version
+      description: Paste the exact output of `mrp --version`, or the full commit hash if testing an unreleased checkout.
+      placeholder: "2.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      description: Paste the output of `python --version` for the environment running mrp.
+      placeholder: "Python 3.12.3"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: Include the OS name and version or architecture. Do not include your username or host name.
+      placeholder: "Windows 11 x64, Ubuntu 24.04 x64, or macOS 15 arm64"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Installation method
+      options:
+        - Editable source checkout
+        - Built wheel
+        - Unpacked skill bundle
+        - Other or unsure
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Describe the actual result, including the error code or message if there is one.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal sanitized reproduction
+      description: Give the smallest sequence of commands, synthetic inputs, plan values, or document content that triggers the problem. Replace your private project with a synthetic equivalent.
+      placeholder: |
+        1. Run `mrp ...` on a synthetic project with ...
+        2. Confirm ...
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect instead, and why? Mention the relevant documented contract or limitation if known.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or artifacts (optional)
+      description: Paste only the relevant error output or describe an artifact. Remove secrets, personal or confidential data, usernames, and absolute paths. Do not attach a full real project.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Follow-up
+      options:
+        - label: I am willing to help test a fix or submit a pull request with tests.
+          required: false

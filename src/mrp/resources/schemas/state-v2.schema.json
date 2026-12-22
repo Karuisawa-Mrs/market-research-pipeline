@@ -1,0 +1,531 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "state-v2.schema.json",
+  "title": "market-research-pipeline v2 project state (Schema 2.0)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "title",
+    "revision",
+    "runtime_version",
+    "created_at",
+    "updated_at",
+    "mode",
+    "mode_history",
+    "audience_profile",
+    "release",
+    "tracks",
+    "decisions",
+    "interview",
+    "inputs",
+    "plans",
+    "artifacts",
+    "reviews",
+    "revisions",
+    "limitations",
+    "events"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "project_id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-[0-9a-f]{6,12}$"},
+    "title": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 0},
+    "runtime_version": {"type": "string", "minLength": 1},
+    "created_at": {"$ref": "#/$defs/timestamp"},
+    "updated_at": {"$ref": "#/$defs/timestamp"},
+    "mode": {"$ref": "#/$defs/mode"},
+    "mode_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "decision_id", "at"],
+        "properties": {
+          "from": {"oneOf": [{"$ref": "#/$defs/mode"}, {"type": "null"}]},
+          "to": {"$ref": "#/$defs/mode"},
+          "decision_id": {"oneOf": [{"$ref": "#/$defs/id_decision"}, {"type": "null"}]},
+          "at": {"$ref": "#/$defs/timestamp"}
+        }
+      }
+    },
+    "audience_profile": {"enum": ["academic", "professional"]},
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "release_class",
+        "primary_deliverable_ids",
+        "release_decision_id",
+        "manifest_artifact_id",
+        "finalized_at"
+      ],
+      "properties": {
+        "status": {
+          "enum": ["draft", "in_progress", "review", "verified", "finalized", "blocked"]
+        },
+        "release_class": {"oneOf": [{"enum": ["evidence", "rehearsal"]}, {"type": "null"}]},
+        "primary_deliverable_ids": {"type": "array", "items": {"$ref": "#/$defs/id_artifact"}},
+        "release_decision_id": {"oneOf": [{"$ref": "#/$defs/id_decision"}, {"type": "null"}]},
+        "manifest_artifact_id": {"oneOf": [{"$ref": "#/$defs/id_artifact"}, {"type": "null"}]},
+        "finalized_at": {"oneOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]}
+      }
+    },
+    "tracks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "analysis", "rehearsal"],
+      "properties": {
+        "mode": {"enum": ["undecided", "real", "simulated_rehearsal", "separate_tracks"]},
+        "analysis": {"oneOf": [{"$ref": "#/$defs/track"}, {"type": "null"}]},
+        "rehearsal": {"oneOf": [{"$ref": "#/$defs/track"}, {"type": "null"}]}
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "gate",
+          "topic",
+          "decision",
+          "rationale",
+          "evidence_refs",
+          "depends_on",
+          "confirmation",
+          "status",
+          "supersedes",
+          "superseded_by"
+        ],
+        "properties": {
+          "id": {"$ref": "#/$defs/id_decision"},
+          "gate": {"$ref": "#/$defs/gate"},
+          "topic": {"type": "string", "minLength": 1},
+          "decision": {"type": "string", "minLength": 1},
+          "rationale": {"type": "string", "minLength": 1},
+          "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidence_ref"}},
+          "depends_on": {"type": "array", "items": {"$ref": "#/$defs/id_decision"}},
+          "confirmation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["confirmed_by", "confirmed_at", "channel"],
+            "properties": {
+              "confirmed_by": {"const": "user"},
+              "confirmed_at": {"$ref": "#/$defs/timestamp"},
+              "channel": {"enum": ["chat", "cli"]}
+            }
+          },
+          "status": {"enum": ["active", "superseded", "stale"]},
+          "supersedes": {"oneOf": [{"$ref": "#/$defs/id_decision"}, {"type": "null"}]},
+          "superseded_by": {"oneOf": [{"$ref": "#/$defs/id_decision"}, {"type": "null"}]}
+        }
+      }
+    },
+    "interview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unknowns", "pending_unknown_id", "counts", "limits", "limit_hit"],
+      "properties": {
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "gate",
+              "question",
+              "why_it_matters",
+              "blocking",
+              "status",
+              "answer_summary",
+              "evidence_refs",
+              "satisfied_by",
+              "asked_at",
+              "resolved_at"
+            ],
+            "properties": {
+              "id": {"$ref": "#/$defs/id_unknown"},
+              "gate": {"$ref": "#/$defs/gate"},
+              "question": {"type": "string", "minLength": 1},
+              "why_it_matters": {"type": "string", "minLength": 1},
+              "blocking": {"type": "boolean"},
+              "status": {"enum": ["open", "resolved", "waived"]},
+              "answer_summary": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+              "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidence_ref"}},
+              "satisfied_by": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+              "asked_at": {"oneOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+              "resolved_at": {"oneOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]}
+            }
+          }
+        },
+        "pending_unknown_id": {"oneOf": [{"$ref": "#/$defs/id_unknown"}, {"type": "null"}]},
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["total_asked", "per_gate"],
+          "properties": {
+            "total_asked": {"type": "integer", "minimum": 0},
+            "per_gate": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["purpose", "design", "data", "method", "inference", "release"],
+              "properties": {
+                "purpose": {"type": "integer", "minimum": 0},
+                "design": {"type": "integer", "minimum": 0},
+                "data": {"type": "integer", "minimum": 0},
+                "method": {"type": "integer", "minimum": 0},
+                "inference": {"type": "integer", "minimum": 0},
+                "release": {"type": "integer", "minimum": 0}
+              }
+            }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["total", "per_gate"],
+          "properties": {
+            "total": {"type": "integer", "minimum": 1},
+            "per_gate": {"type": "integer", "minimum": 1}
+          }
+        },
+        "limit_hit": {"type": "boolean"}
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "path",
+          "sha256",
+          "bytes",
+          "kind",
+          "origin",
+          "row_marker_verified",
+          "simulation_audit_id",
+          "registered_at"
+        ],
+        "properties": {
+          "id": {"$ref": "#/$defs/id_input"},
+          "path": {"type": "string", "pattern": "^inputs/[A-Za-z0-9_./-]+$"},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "bytes": {"type": "integer", "minimum": 0},
+          "kind": {"type": "string", "minLength": 1},
+          "origin": {"enum": ["real", "simulated", "unknown"]},
+          "row_marker_verified": {"type": "boolean"},
+          "simulation_audit_id": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+          "registered_at": {"$ref": "#/$defs/timestamp"},
+          "provenance": {"$ref": "#/$defs/input_provenance"}
+        }
+      }
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "version",
+          "path",
+          "sha256",
+          "status",
+          "decision_id",
+          "submitted_at",
+          "confirmed_at",
+          "supersedes"
+        ],
+        "properties": {
+          "id": {"$ref": "#/$defs/id_plan"},
+          "type": {"$ref": "#/$defs/plan_type"},
+          "version": {"type": "integer", "minimum": 1},
+          "path": {"type": "string", "pattern": "^plans/[A-Za-z0-9_.-]+\\.json$"},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "status": {"enum": ["proposed", "confirmed", "superseded"]},
+          "decision_id": {"oneOf": [{"$ref": "#/$defs/id_decision"}, {"type": "null"}]},
+          "decision_digest": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+          "submitted_at": {"$ref": "#/$defs/timestamp"},
+          "confirmed_at": {"oneOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+          "supersedes": {"oneOf": [{"$ref": "#/$defs/id_plan"}, {"type": "null"}]}
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "path",
+          "sha256",
+          "bytes",
+          "status",
+          "produced_by",
+          "inputs",
+          "depends_on",
+          "provenance",
+          "supersedes",
+          "created_at",
+          "invalidated_at",
+          "invalidated_by"
+        ],
+        "properties": {
+          "id": {"$ref": "#/$defs/id_artifact"},
+          "kind": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "pattern": "^[A-Za-z0-9_./-]+$"},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "bytes": {"type": "integer", "minimum": 0},
+          "status": {"enum": ["succeeded", "partial", "failed", "invalidated", "superseded"]},
+          "produced_by": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["command", "run_id", "app_version", "plan_id"],
+            "properties": {
+              "command": {"type": "string", "minLength": 1},
+              "run_id": {"type": "string", "pattern": "^RUN-[0-9a-f]{6,}$"},
+              "app_version": {"type": "string", "minLength": 1},
+              "plan_id": {"oneOf": [{"$ref": "#/$defs/id_plan"}, {"type": "null"}]}
+            }
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["ref", "sha256"],
+              "properties": {
+                "ref": {"type": "string", "minLength": 1},
+                "sha256": {"$ref": "#/$defs/sha256"}
+              }
+            }
+          },
+          "depends_on": {"type": "array", "items": {"$ref": "#/$defs/id_artifact"}},
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["track", "origin", "chain"],
+            "properties": {
+              "track": {"enum": ["real", "simulated", "none"]},
+              "origin": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+              "chain": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "supersedes": {"oneOf": [{"$ref": "#/$defs/id_artifact"}, {"type": "null"}]},
+          "validation": {"type": ["object", "null"], "description": "Optional bounded render or layout validation metadata"},
+          "created_at": {"$ref": "#/$defs/timestamp"},
+          "invalidated_at": {"oneOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+          "invalidated_by": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["cause", "cause_ref", "at"],
+                "properties": {
+                  "cause": {"type": "string", "minLength": 1},
+                  "cause_ref": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+                  "at": {"$ref": "#/$defs/timestamp"}
+                }
+              },
+              {"type": "null"}
+            ]
+          }
+        }
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "sequence",
+          "kind",
+          "subject",
+          "status",
+          "outcome",
+          "findings_ref",
+          "coverage",
+          "created_at",
+          "completed_at"
+        ],
+        "properties": {
+          "id": {"$ref": "#/$defs/id_review"},
+          "sequence": {"type": "integer", "minimum": 1},
+          "kind": {"enum": ["initial", "recheck"]},
+          "subject": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["artifacts", "snapshot_sha256"],
+            "properties": {
+              "artifacts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["ref", "sha256"],
+                  "properties": {
+                    "ref": {"$ref": "#/$defs/id_artifact"},
+                    "sha256": {"$ref": "#/$defs/sha256"}
+                  }
+                }
+              },
+              "snapshot_sha256": {"$ref": "#/$defs/sha256"}
+            }
+          },
+          "status": {"enum": ["open", "completed", "stale", "superseded"]},
+          "outcome": {"oneOf": [{"enum": ["passed", "changes_required", "reopened"]}, {"type": "null"}]},
+          "findings_ref": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+          "coverage": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["lenses", "reviewer"],
+            "properties": {
+              "lenses": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"enum": ["design", "data_analysis", "forecast", "reporting", "integrity"]}
+              },
+              "reviewer": {"type": "string", "minLength": 1},
+              "method": {"type": "string", "minLength": 1}
+            }
+          },
+          "created_at": {"$ref": "#/$defs/timestamp"},
+          "completed_at": {"oneOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]}
+        }
+      }
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["review_id", "path", "sha256", "completed_at"],
+        "properties": {
+          "review_id": {"$ref": "#/$defs/id_review"},
+          "path": {"type": "string", "pattern": "^reviews/[A-Za-z0-9_.-]+\\.json$"},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "completed_at": {"$ref": "#/$defs/timestamp"}
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "source_issue_id",
+          "decision_id",
+          "status",
+          "disclosed_in",
+          "created_at"
+        ],
+        "properties": {
+          "id": {"$ref": "#/$defs/id_limitation"},
+          "text": {"type": "string", "minLength": 1},
+          "source_issue_id": {"oneOf": [{"$ref": "#/$defs/id_finding"}, {"type": "null"}]},
+          "decision_id": {"oneOf": [{"$ref": "#/$defs/id_decision"}, {"type": "null"}]},
+          "status": {"enum": ["active", "retired"]},
+          "disclosed_in": {"type": "array", "items": {"type": "string"}},
+          "created_at": {"$ref": "#/$defs/timestamp"}
+        }
+      }
+    },
+    "events": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["log", "last_seq"],
+      "properties": {
+        "log": {"type": "string", "pattern": "^logs/[A-Za-z0-9_./-]+\\.jsonl$"},
+        "last_seq": {"type": "integer", "minimum": 0}
+      }
+    }
+  },
+  "$defs": {
+    "mode": {
+      "enum": ["full-survey", "design", "analyze", "forecast", "review", "pipeline-test"]
+    },
+    "gate": {
+      "enum": ["purpose", "design", "data", "method", "inference", "release"]
+    },
+    "plan_type": {
+      "enum": ["questionnaire", "sampling", "simulation", "quality", "analysis", "forecast"]
+    },
+    "timestamp": {"type": "string", "minLength": 20},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "id_decision": {"type": "string", "pattern": "^D-[0-9]{3,}$"},
+    "id_unknown": {"type": "string", "pattern": "^U-[0-9]{3,}$"},
+    "id_input": {"type": "string", "pattern": "^IN-[0-9]{3,}$"},
+    "id_plan": {"type": "string", "pattern": "^PL-[0-9]{3,}$"},
+    "id_artifact": {"type": "string", "pattern": "^AR-[0-9]{3,}$"},
+    "id_review": {"type": "string", "pattern": "^RV-[0-9]{3,}$"},
+    "id_finding": {"type": "string", "pattern": "^F-[0-9]{3,}$"},
+    "id_limitation": {"type": "string", "pattern": "^L-[0-9]{3,}$"},
+    "evidence_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "ref", "sha256"],
+      "properties": {
+        "kind": {"enum": ["artifact", "input", "plan", "unknown", "external"]},
+        "ref": {"type": "string", "minLength": 1},
+        "sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}
+      }
+    },
+    "input_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parent_input_id", "chain"],
+      "properties": {
+        "parent_input_id": {"oneOf": [{"$ref": "#/$defs/id_input"}, {"type": "null"}]},
+        "chain": {"type": "array", "items": {"$ref": "#/$defs/id_input"}},
+        "simulation_audit_id": {"oneOf": [{"$ref": "#/$defs/id_artifact"}, {"type": "null"}]},
+        "simulation_plan_id": {"oneOf": [{"$ref": "#/$defs/id_plan"}, {"type": "null"}]},
+        "simulation_plan_sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "quality_plan_id": {"oneOf": [{"$ref": "#/$defs/id_plan"}, {"type": "null"}]},
+        "quality_plan_sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}
+      }
+    },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_input_id",
+        "origin",
+        "provenance_chain",
+        "simulation_audit_id",
+        "row_marker",
+        "checked_at"
+      ],
+      "properties": {
+        "dataset_input_id": {"oneOf": [{"$ref": "#/$defs/id_input"}, {"type": "null"}]},
+        "origin": {"oneOf": [{"enum": ["real", "simulated", "unknown"]}, {"type": "null"}]},
+        "provenance_chain": {"type": "array", "items": {"type": "string"}},
+        "simulation_audit_id": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+        "row_marker": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["column", "value"],
+          "properties": {
+            "column": {"type": "string", "minLength": 1},
+            "value": {"type": "string", "minLength": 1}
+          }
+        },
+        "checked_at": {"oneOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]}
+      }
+    }
+  }
+}

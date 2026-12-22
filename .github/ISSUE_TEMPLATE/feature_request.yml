@@ -1,0 +1,59 @@
+name: Feature request
+description: Suggest a new capability or a focused improvement to an existing workflow.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the research or engineering need. Use only synthetic examples and do not include real participant or personal data, confidential material, credentials, or private project contents. For a suspected vulnerability, use private vulnerability reporting, not this form.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I searched existing issues and documentation to see whether this is already planned or intentionally out of scope.
+          required: true
+        - label: This proposal contains no secrets, real research data, or confidential material.
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to accomplish, what gets in the way today, and who benefits? Explain the research context without sharing sensitive data.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the change you would like, including inputs, outputs, and how a user would know it succeeded or failed.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing commands, workarounds, or other designs you considered and why they are insufficient.
+    validations:
+      required: false
+
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility impact (optional)
+      description: Would this add or change CLI commands, options, exit codes, JSON fields, a v2 schema, or persisted project state? Is a backward-compatible extension possible?
+    validations:
+      required: false
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Synthetic example (optional)
+      description: Show a small mock input or expected output using invented placeholder values only.
+      render: text
+    validations:
+      required: false

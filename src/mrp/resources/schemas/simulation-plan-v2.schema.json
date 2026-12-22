@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "simulation-plan-v2.schema.json",
+  "title": "v2 Survey Simulation Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "purpose",
+    "questionnaire_spec",
+    "sampling_plan",
+    "planned_sample_size",
+    "coverage_ratio",
+    "minimum_runnable_n",
+    "minimum_runnable_basis",
+    "key_distributions",
+    "construct_profiles",
+    "technical_variables",
+    "missingness",
+    "text_policy",
+    "seed",
+    "output",
+    "separate_from_real",
+    "confirmed_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "status": {"enum": ["draft", "proposed", "confirmed"]},
+    "plan_version": {"type": "integer", "minimum": 1},
+    "purpose": {"enum": ["pipeline_rehearsal", "teaching", "method_pretest"]},
+    "questionnaire_spec": {"type": "string", "minLength": 1},
+    "sampling_plan": {"type": "string", "minLength": 1},
+    "planned_sample_size": {"type": "integer", "minimum": 1},
+    "coverage_ratio": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "minimum_runnable_n": {"type": "integer", "minimum": 1},
+    "minimum_runnable_basis": {"type": "string", "minLength": 1},
+    "key_distributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variable", "probabilities"],
+        "properties": {
+          "variable": {"type": "string", "minLength": 1},
+          "probabilities": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["value", "proportion"],
+              "properties": {"value": {}, "proportion": {"type": "number", "minimum": 0, "maximum": 1}}
+            }
+          }
+        }
+      }
+    },
+    "construct_profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "variables", "correlation"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "variables": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+          "correlation": {"type": "number", "minimum": 0, "exclusiveMaximum": 1}
+        }
+      }
+    },
+    "technical_variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variable", "minimum", "maximum", "integer", "decimals"],
+        "properties": {
+          "variable": {"type": "string", "minLength": 1},
+          "minimum": {"type": "number"},
+          "maximum": {"type": "number"},
+          "integer": {"type": "boolean"},
+          "decimals": {"type": "integer", "minimum": 0, "maximum": 8}
+        }
+      }
+    },
+    "missingness": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variable", "rate"],
+        "properties": {
+          "variable": {"type": "string", "minLength": 1},
+          "rate": {"type": "number", "minimum": 0, "exclusiveMaximum": 1}
+        }
+      }
+    },
+    "text_policy": {"enum": ["blank", "placeholder"]},
+    "seed": {"type": "integer", "minimum": 0},
+    "output": {"type": "string", "minLength": 1},
+    "separate_from_real": {"const": true},
+    "confirmed_at": {"type": "string", "minLength": 20}
+  }
+}

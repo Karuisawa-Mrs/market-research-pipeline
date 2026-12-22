@@ -1,0 +1,13 @@
+{
+  "coverage": {
+    "lenses": [
+      "forecast",
+      "reporting",
+      "integrity"
+    ],
+    "reviewer": "fixture-independent-reviewer",
+    "method": "substantive-review-against-current-snapshot"
+  },
+  "issues": [],
+  "completed_at": "2026-12-21T19:18:41.803639+00:00"
+}

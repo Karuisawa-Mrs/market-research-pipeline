@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "layout-report-v2.schema.json",
+  "title": "v2 Layout Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "target",
+    "tools",
+    "pages",
+    "checks",
+    "passed"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "generated_at": {"type": "string", "minLength": 20},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "path", "sha256"],
+      "properties": {
+        "ref": {"type": "string", "pattern": "^AR-[0-9]{3,}$"},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["libreoffice", "pymupdf"],
+      "properties": {
+        "libreoffice": {"type": "string"},
+        "pymupdf": {"type": "string"}
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["number", "width", "height", "blank", "table_cells", "text_blocks"],
+        "properties": {
+          "number": {"type": "integer", "minimum": 1},
+          "width": {"type": "number", "exclusiveMinimum": 0},
+          "height": {"type": "number", "exclusiveMinimum": 0},
+          "blank": {"type": "boolean"},
+          "table_cells": {"type": "integer", "minimum": 0},
+          "text_blocks": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "ok", "detail"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "ok": {"type": "boolean"},
+          "detail": {"type": "string"},
+          "page": {"type": ["integer", "null"]}
+        }
+      }
+    },
+    "passed": {"type": "boolean"}
+  }
+}

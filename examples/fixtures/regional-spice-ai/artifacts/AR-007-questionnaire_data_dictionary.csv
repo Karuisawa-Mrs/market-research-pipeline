@@ -1,0 +1,18 @@
+section_id,item_id,variable,label,response_type,required,values,construct,reverse_scored,routing
+profile,Q1,enterprise_size,贵企业当前规模属于哪一类？,single_choice,True,"[{""value"": ""micro"", ""label"": ""微型企业""}, {""value"": ""small"", ""label"": ""小型企业""}, {""value"": ""medium"", ""label"": ""中型企业""}]",,False,[]
+profile,Q2,employee_count,贵企业目前约有多少名员工？,numeric,True,,,False,[]
+profile,Q3,business_stage,贵企业主要处于香料产业链的哪个环节？,single_choice,True,"[{""value"": ""processing"", ""label"": ""生产加工""}, {""value"": ""trading"", ""label"": ""贸易流通""}, {""value"": ""export"", ""label"": ""出口业务""}]",,False,[]
+profile,Q4,uses_ai,贵企业当前是否在经营活动中使用 AI 工具？,single_choice,True,"[{""value"": 0, ""label"": ""否""}, {""value"": 1, ""label"": ""是""}]",,False,[]
+perceptions,Q5,value_1,AI 工具有助于提高工作效率。,likert,True,"{""minimum"": 1, ""maximum"": 5, ""minimum_label"": ""非常不同意"", ""maximum_label"": ""非常同意""}",perceived_value,False,[]
+perceptions,Q5,value_2,AI 工具有助于改善经营决策。,likert,True,"{""minimum"": 1, ""maximum"": 5, ""minimum_label"": ""非常不同意"", ""maximum_label"": ""非常同意""}",perceived_value,False,[]
+perceptions,Q5,value_3,AI 工具能为企业创造实际价值。,likert,True,"{""minimum"": 1, ""maximum"": 5, ""minimum_label"": ""非常不同意"", ""maximum_label"": ""非常同意""}",perceived_value,False,[]
+perceptions,Q6,ease_1,学习使用 AI 工具对本企业而言较容易。,likert,True,"{""minimum"": 1, ""maximum"": 5, ""minimum_label"": ""非常不同意"", ""maximum_label"": ""非常同意""}",ease_of_use,False,[]
+perceptions,Q6,ease_2,员工能够理解 AI 工具的操作方式。,likert,True,"{""minimum"": 1, ""maximum"": 5, ""minimum_label"": ""非常不同意"", ""maximum_label"": ""非常同意""}",ease_of_use,False,[]
+perceptions,Q6,ease_3,AI 工具能够融入现有工作流程。,likert,True,"{""minimum"": 1, ""maximum"": 5, ""minimum_label"": ""非常不同意"", ""maximum_label"": ""非常同意""}",ease_of_use,False,[]
+perceptions,Q7,barrier_1,采购或订阅成本。,likert,True,"{""minimum"": 1, ""maximum"": 5, ""minimum_label"": ""完全不是障碍"", ""maximum_label"": ""非常严重""}",barrier_score,False,[]
+perceptions,Q7,barrier_2,缺乏相关人才与培训。,likert,True,"{""minimum"": 1, ""maximum"": 5, ""minimum_label"": ""完全不是障碍"", ""maximum_label"": ""非常严重""}",barrier_score,False,[]
+perceptions,Q7,barrier_3,数据安全和业务风险。,likert,True,"{""minimum"": 1, ""maximum"": 5, ""minimum_label"": ""完全不是障碍"", ""maximum_label"": ""非常严重""}",barrier_score,False,[]
+perceptions,Q8,adoption_intent,未来一年内，贵企业采用或扩大使用 AI 工具的意愿如何？,likert,True,"{""minimum"": 1, ""maximum"": 5, ""minimum_label"": ""完全没有意愿"", ""maximum_label"": ""意愿非常强""}",,False,[]
+derived,derived,perceived_value,"mean of value_1, value_2, value_3",derived_numeric,False,,,False,
+derived,derived,ease_of_use,"mean of ease_1, ease_2, ease_3",derived_numeric,False,,,False,
+derived,derived,barrier_score,"mean of barrier_1, barrier_2, barrier_3",derived_numeric,False,,,False,

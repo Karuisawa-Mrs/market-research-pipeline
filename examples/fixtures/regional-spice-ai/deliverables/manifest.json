@@ -1,0 +1,552 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-22T01:56:07.339746+00:00",
+  "project_id": "ai-9bad9033",
+  "title": "区域香料产业中小企业 AI 工具使用情况调查",
+  "runtime_version": "2.1.0",
+  "release_class": "rehearsal",
+  "release_status": "finalized",
+  "tracks": {
+    "mode": "simulated_rehearsal",
+    "analysis": {
+      "dataset_input_id": "IN-001",
+      "origin": "simulated",
+      "provenance_chain": [],
+      "simulation_audit_id": "AR-001",
+      "row_marker": {
+        "column": "_data_origin",
+        "value": "simulated"
+      },
+      "checked_at": "2026-12-22T01:55:13.843472+00:00"
+    },
+    "rehearsal": {
+      "dataset_input_id": "IN-001",
+      "origin": "simulated",
+      "provenance_chain": [],
+      "simulation_audit_id": "AR-001",
+      "row_marker": {
+        "column": "_data_origin",
+        "value": "simulated"
+      },
+      "checked_at": "2026-12-22T01:55:13.843472+00:00"
+    }
+  },
+  "deliverables": [
+    {
+      "ref": "AR-004",
+      "path": "deliverables/research-design.docx",
+      "sha256": "975ada1b63b7d16db37afcca87f566b95cc126dfb8a40f3c0f5dcec2f11091d5",
+      "bytes": 23543,
+      "kind": "research_design_docx"
+    },
+    {
+      "ref": "AR-008",
+      "path": "deliverables/questionnaire.docx",
+      "sha256": "e8416d28caf5af984258b4c85631758f9cb597902a6d64a7229325af81684fd0",
+      "bytes": 38347,
+      "kind": "questionnaire_docx"
+    },
+    {
+      "ref": "AR-011",
+      "path": "deliverables/sampling-fieldwork-plan.docx",
+      "sha256": "9fcdf1a2fe084c393ddf626da2fd93fdd2c5b51f5b72e71e2d01a3826f403664",
+      "bytes": 24288,
+      "kind": "sampling_fieldwork_docx"
+    },
+    {
+      "ref": "AR-016",
+      "path": "deliverables/report-simulated.docx",
+      "sha256": "8341d55b3f7e8d4e924294791342e79378d49859a80cb875408281bc91c61ad6",
+      "bytes": 27414,
+      "kind": "report_docx"
+    }
+  ],
+  "artifacts": [
+    {
+      "ref": "AR-001",
+      "kind": "simulation_audit",
+      "path": "artifacts/AR-001-simulation-audit.json",
+      "sha256": "c698152240c8e1eb9dc24d164e65b9745de1ac8ec365fc9c948232c1db6bb065",
+      "status": "succeeded",
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      }
+    },
+    {
+      "ref": "AR-002",
+      "kind": "simulation_distributions",
+      "path": "artifacts/AR-001-simulation-distributions.csv",
+      "sha256": "c31af5636c908cbd0657cbe0acfeeea967ad0e69aba92f575d112262752e2952",
+      "status": "succeeded",
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      }
+    },
+    {
+      "ref": "AR-003",
+      "kind": "research_design_source",
+      "path": "artifacts/AR-003-research_design_source.md",
+      "sha256": "1a42f85f31174ca8a02d76ea58c49a9e816abaad2600c4d31ff68b9edba4aa85",
+      "status": "succeeded",
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      }
+    },
+    {
+      "ref": "AR-004",
+      "kind": "research_design_docx",
+      "path": "deliverables/research-design.docx",
+      "sha256": "975ada1b63b7d16db37afcca87f566b95cc126dfb8a40f3c0f5dcec2f11091d5",
+      "status": "succeeded",
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      }
+    },
+    {
+      "ref": "AR-006",
+      "kind": "layout_report",
+      "path": "artifacts/AR-006-layout_report.json",
+      "sha256": "86629d4fe45257c18d771974e17d11d688474c545b287c3924fd9b32bced3c75",
+      "status": "succeeded",
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      }
+    },
+    {
+      "ref": "AR-007",
+      "kind": "questionnaire_data_dictionary",
+      "path": "artifacts/AR-007-questionnaire_data_dictionary.csv",
+      "sha256": "5197ab7a2a521fd71c365d1bbf0b49bddf6c8311a0e5d533c5ef62d302135497",
+      "status": "succeeded",
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      }
+    },
+    {
+      "ref": "AR-008",
+      "kind": "questionnaire_docx",
+      "path": "deliverables/questionnaire.docx",
+      "sha256": "e8416d28caf5af984258b4c85631758f9cb597902a6d64a7229325af81684fd0",
+      "status": "succeeded",
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      }
+    },
+    {
+      "ref": "AR-009",
+      "kind": "layout_report",
+      "path": "artifacts/AR-009-layout_report.json",
+      "sha256": "185aafd644da9fc2e0102be36e74506a2af33803731cf98d6a5ff5fa2e5bd461",
+      "status": "succeeded",
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      }
+    },
+    {
+      "ref": "AR-010",
+      "kind": "sampling_fieldwork_source",
+      "path": "artifacts/AR-010-sampling_fieldwork_source.md",
+      "sha256": "6963789f5d39a1727387cd6b398d6399277b6084dd2ecea288b6c9b625c531ed",
+      "status": "succeeded",
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      }
+    },
+    {
+      "ref": "AR-011",
+      "kind": "sampling_fieldwork_docx",
+      "path": "deliverables/sampling-fieldwork-plan.docx",
+      "sha256": "9fcdf1a2fe084c393ddf626da2fd93fdd2c5b51f5b72e71e2d01a3826f403664",
+      "status": "succeeded",
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      }
+    },
+    {
+      "ref": "AR-012",
+      "kind": "layout_report",
+      "path": "artifacts/AR-012-layout_report.json",
+      "sha256": "df6bd1f67d559324ce519663aa3b7aa4e7ffe6029abf43d0d96345653bbf8918",
+      "status": "succeeded",
+      "provenance": {
+        "track": "none",
+        "origin": null,
+        "chain": []
+      }
+    },
+    {
+      "ref": "AR-013",
+      "kind": "analysis_results",
+      "path": "artifacts/AR-013-analysis_results.json",
+      "sha256": "abbce848e60de1159ba1d8df46b8c2fa63aa0d52d45a88f205a105ce35a4062b",
+      "status": "succeeded",
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      }
+    },
+    {
+      "ref": "AR-014",
+      "kind": "report_model",
+      "path": "artifacts/AR-014-report_model.json",
+      "sha256": "4ef40e858d7f69c40d02a43b553a1045137bef420ece76922984b92d5a07bde8",
+      "status": "succeeded",
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      }
+    },
+    {
+      "ref": "AR-015",
+      "kind": "report_source",
+      "path": "artifacts/AR-015-report_source.md",
+      "sha256": "8256a8cff303e48fd5647c15b479de808530abecc32e9b52fd75232d718547b6",
+      "status": "succeeded",
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      }
+    },
+    {
+      "ref": "AR-016",
+      "kind": "report_docx",
+      "path": "deliverables/report-simulated.docx",
+      "sha256": "8341d55b3f7e8d4e924294791342e79378d49859a80cb875408281bc91c61ad6",
+      "status": "succeeded",
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      }
+    },
+    {
+      "ref": "AR-017",
+      "kind": "layout_report",
+      "path": "artifacts/AR-017-layout_report.json",
+      "sha256": "71efa9714aa5e76aa5ddae3436921f793fe50314225dcf0cdb85789a980a20fd",
+      "status": "succeeded",
+      "provenance": {
+        "track": "simulated",
+        "origin": "simulated",
+        "chain": [
+          "IN-001"
+        ]
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "ref": "IN-001",
+      "path": "inputs/simulated-responses.csv",
+      "sha256": "d1e43bae3fced46c1574c2f8806722b5313db32a26854e427fd192f230ee2855",
+      "origin": "simulated"
+    }
+  ],
+  "plans": [
+    {
+      "ref": "PL-001",
+      "type": "questionnaire",
+      "version": 1,
+      "path": "plans/PL-001-questionnaire-v1.json",
+      "sha256": "7bafd07360f4b240bd54c177dbc31cace03fa38ba99f75ce7c1eb4bc3d726d82",
+      "status": "confirmed"
+    },
+    {
+      "ref": "PL-002",
+      "type": "sampling",
+      "version": 1,
+      "path": "plans/PL-002-sampling-v1.json",
+      "sha256": "a4d6aef14ef4b7145c79722c089266923415b224f5acd60477d4587a973508c3",
+      "status": "confirmed"
+    },
+    {
+      "ref": "PL-003",
+      "type": "simulation",
+      "version": 1,
+      "path": "plans/PL-003-simulation-v1.json",
+      "sha256": "971d728306a663fa331ec0ca590af594ef3d732960ac2253a20f3d27898bb506",
+      "status": "confirmed"
+    },
+    {
+      "ref": "PL-004",
+      "type": "analysis",
+      "version": 1,
+      "path": "plans/PL-004-analysis-v1.json",
+      "sha256": "a8d150293b93edb12055394080d968e30d898d4b98c564a155ff9426cc684ff9",
+      "status": "confirmed"
+    }
+  ],
+  "decisions": [
+    {
+      "ref": "D-001",
+      "gate": "purpose",
+      "status": "active",
+      "confirmed_at": "2026-12-22T01:55:13.617259+00:00"
+    },
+    {
+      "ref": "D-002",
+      "gate": "design",
+      "status": "active",
+      "confirmed_at": "2026-12-22T01:55:13.630444+00:00"
+    },
+    {
+      "ref": "D-003",
+      "gate": "data",
+      "status": "active",
+      "confirmed_at": "2026-12-22T01:55:13.650849+00:00"
+    },
+    {
+      "ref": "D-004",
+      "gate": "method",
+      "status": "active",
+      "confirmed_at": "2026-12-22T01:55:51.735169+00:00"
+    },
+    {
+      "ref": "D-005",
+      "gate": "inference",
+      "status": "superseded",
+      "confirmed_at": "2026-12-22T01:55:53.754681+00:00"
+    },
+    {
+      "ref": "D-006",
+      "gate": "inference",
+      "status": "active",
+      "confirmed_at": "2026-12-22T01:56:07.150663+00:00"
+    },
+    {
+      "ref": "D-007",
+      "gate": "release",
+      "status": "active",
+      "confirmed_at": "2026-12-22T01:56:07.250201+00:00"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "RV-001",
+      "sequence": 1,
+      "outcome": "passed",
+      "status": "completed",
+      "snapshot_sha256": "afd82c05c553c0d6bff8fb74f1fd6451f52661b98f162443a4ad8d1c2eab2884"
+    }
+  ],
+  "revisions": [],
+  "limitations": [],
+  "documents": [
+    {
+      "ref": "AR-004",
+      "kind": "research_design_docx",
+      "path": "deliverables/research-design.docx",
+      "sha256": "975ada1b63b7d16db37afcca87f566b95cc126dfb8a40f3c0f5dcec2f11091d5",
+      "bytes": 23543,
+      "validation": {
+        "size": 23543,
+        "media_count": 0,
+        "math_count": 0,
+        "table_count": 0,
+        "text_characters": 299,
+        "header_characters": 0,
+        "document_xml_bytes": 4639,
+        "toc_field": false,
+        "rehearsal_marked": false,
+        "has_styles": true,
+        "defined_styles": 206,
+        "undefined_styles": [],
+        "has_footer": true,
+        "renderer": "pandoc",
+        "pandoc_version": "pandoc 3.10",
+        "profile": "academic",
+        "kind": "research-design",
+        "math_count_expected": 0,
+        "image_count_expected": 0,
+        "toc_requested": false
+      }
+    },
+    {
+      "ref": "AR-008",
+      "kind": "questionnaire_docx",
+      "path": "deliverables/questionnaire.docx",
+      "sha256": "e8416d28caf5af984258b4c85631758f9cb597902a6d64a7229325af81684fd0",
+      "bytes": 38347,
+      "validation": {
+        "size": 38347,
+        "media_count": 0,
+        "math_count": 0,
+        "table_count": 4,
+        "text_characters": 700,
+        "header_characters": 0,
+        "document_xml_bytes": 22951,
+        "toc_field": false,
+        "rehearsal_marked": false,
+        "has_styles": true,
+        "defined_styles": 172,
+        "undefined_styles": [],
+        "has_footer": true,
+        "renderer": "python-docx",
+        "python_docx_version": "1.2.0",
+        "item_count": 8,
+        "variable_count": 17,
+        "profile": "academic",
+        "kind": "questionnaire"
+      }
+    },
+    {
+      "ref": "AR-011",
+      "kind": "sampling_fieldwork_docx",
+      "path": "deliverables/sampling-fieldwork-plan.docx",
+      "sha256": "9fcdf1a2fe084c393ddf626da2fd93fdd2c5b51f5b72e71e2d01a3826f403664",
+      "bytes": 24288,
+      "validation": {
+        "size": 24288,
+        "media_count": 0,
+        "math_count": 0,
+        "table_count": 1,
+        "text_characters": 406,
+        "header_characters": 0,
+        "document_xml_bytes": 9898,
+        "toc_field": false,
+        "rehearsal_marked": false,
+        "has_styles": true,
+        "defined_styles": 205,
+        "undefined_styles": [],
+        "has_footer": true,
+        "renderer": "pandoc",
+        "pandoc_version": "pandoc 3.10",
+        "profile": "academic",
+        "kind": "sampling-fieldwork",
+        "math_count_expected": 0,
+        "image_count_expected": 0,
+        "toc_requested": false
+      }
+    },
+    {
+      "ref": "AR-016",
+      "kind": "report_docx",
+      "path": "deliverables/report-simulated.docx",
+      "sha256": "8341d55b3f7e8d4e924294791342e79378d49859a80cb875408281bc91c61ad6",
+      "bytes": 27414,
+      "validation": {
+        "size": 27414,
+        "media_count": 0,
+        "math_count": 0,
+        "table_count": 7,
+        "text_characters": 1944,
+        "header_characters": 7,
+        "document_xml_bytes": 50832,
+        "toc_field": false,
+        "rehearsal_marked": true,
+        "has_styles": true,
+        "defined_styles": 206,
+        "undefined_styles": [],
+        "has_footer": true,
+        "renderer": "pandoc",
+        "pandoc_version": "pandoc 3.10",
+        "profile": "academic",
+        "kind": "report",
+        "math_count_expected": 0,
+        "image_count_expected": 0,
+        "toc_requested": false,
+        "report_model_id": "AR-014",
+        "report_source_id": "AR-015",
+        "report_snapshot_sha256": "c39f13cc20b76f56ff2caa5bfeaa305bf17ce712d5dd3168ec94c3962a812b84",
+        "release_class": "rehearsal",
+        "data_origin": "simulated"
+      }
+    }
+  ],
+  "layout_reports": [
+    {
+      "ref": "AR-006",
+      "path": "artifacts/AR-006-layout_report.json",
+      "sha256": "86629d4fe45257c18d771974e17d11d688474c545b287c3924fd9b32bced3c75",
+      "status": "succeeded",
+      "passed": true,
+      "target_ref": "AR-004",
+      "target_sha256": "975ada1b63b7d16db37afcca87f566b95cc126dfb8a40f3c0f5dcec2f11091d5",
+      "tools": {
+        "libreoffice": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+        "pymupdf": "1.27.2.3"
+      }
+    },
+    {
+      "ref": "AR-009",
+      "path": "artifacts/AR-009-layout_report.json",
+      "sha256": "185aafd644da9fc2e0102be36e74506a2af33803731cf98d6a5ff5fa2e5bd461",
+      "status": "succeeded",
+      "passed": true,
+      "target_ref": "AR-008",
+      "target_sha256": "e8416d28caf5af984258b4c85631758f9cb597902a6d64a7229325af81684fd0",
+      "tools": {
+        "libreoffice": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+        "pymupdf": "1.27.2.3"
+      }
+    },
+    {
+      "ref": "AR-012",
+      "path": "artifacts/AR-012-layout_report.json",
+      "sha256": "df6bd1f67d559324ce519663aa3b7aa4e7ffe6029abf43d0d96345653bbf8918",
+      "status": "succeeded",
+      "passed": true,
+      "target_ref": "AR-011",
+      "target_sha256": "9fcdf1a2fe084c393ddf626da2fd93fdd2c5b51f5b72e71e2d01a3826f403664",
+      "tools": {
+        "libreoffice": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+        "pymupdf": "1.27.2.3"
+      }
+    },
+    {
+      "ref": "AR-017",
+      "path": "artifacts/AR-017-layout_report.json",
+      "sha256": "71efa9714aa5e76aa5ddae3436921f793fe50314225dcf0cdb85789a980a20fd",
+      "status": "succeeded",
+      "passed": true,
+      "target_ref": "AR-016",
+      "target_sha256": "8341d55b3f7e8d4e924294791342e79378d49859a80cb875408281bc91c61ad6",
+      "tools": {
+        "libreoffice": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+        "pymupdf": "1.27.2.3"
+      }
+    }
+  ],
+  "software": {
+    "runtime_version": "2.1.0",
+    "python": "3.14.6",
+    "platform": "win32",
+    "pandoc": "pandoc 3.10",
+    "python_docx": "1.2.0"
+  }
+}

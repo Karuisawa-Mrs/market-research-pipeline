@@ -1,0 +1,238 @@
+{
+  "schema_version": "2.0",
+  "status": "confirmed",
+  "title": "区域香料产业中小企业 AI 工具使用情况调查问卷",
+  "version": "2.0-fixture",
+  "language": "zh-CN",
+  "introduction": [
+    "本问卷仅用于市场调查管线的模拟演练，尚未开展真实企业调查。",
+    "模拟数据不代表任何真实企业，不得用于现实经营、市场评价或政策判断。"
+  ],
+  "sections": [
+    {
+      "id": "profile",
+      "title": "一、企业基本情况",
+      "items": [
+        {
+          "id": "Q1",
+          "variable": "enterprise_size",
+          "text": "贵企业当前规模属于哪一类？",
+          "response_type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "value": "micro",
+              "label": "微型企业"
+            },
+            {
+              "value": "small",
+              "label": "小型企业"
+            },
+            {
+              "value": "medium",
+              "label": "中型企业"
+            }
+          ]
+        },
+        {
+          "id": "Q2",
+          "variable": "employee_count",
+          "text": "贵企业目前约有多少名员工？",
+          "response_type": "numeric",
+          "required": true,
+          "numeric": {
+            "minimum": 5,
+            "maximum": 250,
+            "integer": true,
+            "unit": "人"
+          }
+        },
+        {
+          "id": "Q3",
+          "variable": "business_stage",
+          "text": "贵企业主要处于香料产业链的哪个环节？",
+          "response_type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "value": "processing",
+              "label": "生产加工"
+            },
+            {
+              "value": "trading",
+              "label": "贸易流通"
+            },
+            {
+              "value": "export",
+              "label": "出口业务"
+            }
+          ]
+        },
+        {
+          "id": "Q4",
+          "variable": "uses_ai",
+          "text": "贵企业当前是否在经营活动中使用 AI 工具？",
+          "response_type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "value": 0,
+              "label": "否"
+            },
+            {
+              "value": 1,
+              "label": "是"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perceptions",
+      "title": "二、对 AI 工具的评价",
+      "description": "请根据实际理解选择最符合您看法的选项。",
+      "page_break_before": true,
+      "items": [
+        {
+          "id": "Q5",
+          "text": "以下说法在多大程度上符合您对 AI 工具价值的判断？",
+          "response_type": "matrix",
+          "required": true,
+          "scale": {
+            "minimum": 1,
+            "maximum": 5,
+            "minimum_label": "非常不同意",
+            "maximum_label": "非常同意"
+          },
+          "construct": "perceived_value",
+          "matrix_rows": [
+            {
+              "id": "Q5a",
+              "variable": "value_1",
+              "label": "AI 工具有助于提高工作效率。"
+            },
+            {
+              "id": "Q5b",
+              "variable": "value_2",
+              "label": "AI 工具有助于改善经营决策。"
+            },
+            {
+              "id": "Q5c",
+              "variable": "value_3",
+              "label": "AI 工具能为企业创造实际价值。"
+            }
+          ]
+        },
+        {
+          "id": "Q6",
+          "text": "以下说法在多大程度上符合您对 AI 工具易用性的判断？",
+          "response_type": "matrix",
+          "required": true,
+          "scale": {
+            "minimum": 1,
+            "maximum": 5,
+            "minimum_label": "非常不同意",
+            "maximum_label": "非常同意"
+          },
+          "construct": "ease_of_use",
+          "matrix_rows": [
+            {
+              "id": "Q6a",
+              "variable": "ease_1",
+              "label": "学习使用 AI 工具对本企业而言较容易。"
+            },
+            {
+              "id": "Q6b",
+              "variable": "ease_2",
+              "label": "员工能够理解 AI 工具的操作方式。"
+            },
+            {
+              "id": "Q6c",
+              "variable": "ease_3",
+              "label": "AI 工具能够融入现有工作流程。"
+            }
+          ]
+        },
+        {
+          "id": "Q7",
+          "text": "以下因素在多大程度上构成企业采用 AI 工具的障碍？",
+          "response_type": "matrix",
+          "required": true,
+          "scale": {
+            "minimum": 1,
+            "maximum": 5,
+            "minimum_label": "完全不是障碍",
+            "maximum_label": "非常严重"
+          },
+          "construct": "barrier_score",
+          "matrix_rows": [
+            {
+              "id": "Q7a",
+              "variable": "barrier_1",
+              "label": "采购或订阅成本。"
+            },
+            {
+              "id": "Q7b",
+              "variable": "barrier_2",
+              "label": "缺乏相关人才与培训。"
+            },
+            {
+              "id": "Q7c",
+              "variable": "barrier_3",
+              "label": "数据安全和业务风险。"
+            }
+          ]
+        },
+        {
+          "id": "Q8",
+          "variable": "adoption_intent",
+          "text": "未来一年内，贵企业采用或扩大使用 AI 工具的意愿如何？",
+          "response_type": "likert",
+          "required": true,
+          "scale": {
+            "minimum": 1,
+            "maximum": 5,
+            "minimum_label": "完全没有意愿",
+            "maximum_label": "意愿非常强"
+          }
+        }
+      ]
+    }
+  ],
+  "scoring": [
+    {
+      "variable": "perceived_value",
+      "method": "mean",
+      "source_variables": [
+        "value_1",
+        "value_2",
+        "value_3"
+      ],
+      "minimum_answered": 2
+    },
+    {
+      "variable": "ease_of_use",
+      "method": "mean",
+      "source_variables": [
+        "ease_1",
+        "ease_2",
+        "ease_3"
+      ],
+      "minimum_answered": 2
+    },
+    {
+      "variable": "barrier_score",
+      "method": "mean",
+      "source_variables": [
+        "barrier_1",
+        "barrier_2",
+        "barrier_3"
+      ],
+      "minimum_answered": 2
+    }
+  ],
+  "closing": [
+    "感谢您的参与。正式调查前仍需完成认知访谈和小规模预调查。"
+  ],
+  "confirmed_at": "2026-12-19T00:00:00+00:00"
+}
