@@ -4,7 +4,7 @@
 
 Market Research Pipeline is a collaboration protocol for AI agents and a local runtime, `mrp`, for market and social survey work. It connects research purpose, questionnaire and sampling design, real or explicitly simulated data, statistical analysis, classical forecasting, substantive review, and reproducible DOCX delivery in one auditable evidence chain.
 
-Current public release: **v2.1.1**, licensed under the [Apache License 2.0](LICENSE); attribution notices are in [NOTICE](NOTICE).
+Current public release: **v2.1.2**, licensed under the [Apache License 2.0](LICENSE); attribution notices are in [NOTICE](NOTICE).
 
 This page is an English overview. The detailed protocol, host guides, and most reference material are currently written in Chinese.
 
@@ -27,14 +27,14 @@ It is not an autonomous research system, a general-purpose machine-learning plat
 
 ## Install
 
-Public artifacts are attached to [GitHub Releases](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest): wheel `market_research_pipeline-2.1.1-py3-none-any.whl`, source archive `market_research_pipeline-2.1.1.tar.gz`, skill bundle `market-research-pipeline-2.1.1.zip`, checksums, and an SBOM. Verify the downloaded files against the published checksums.
+Public artifacts are attached to [GitHub Releases](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest): wheel `market_research_pipeline-2.1.2-py3-none-any.whl`, source archive `market_research_pipeline-2.1.2.tar.gz`, skill bundle `market-research-pipeline-2.1.2.zip`, checksums, and an SBOM. Verify the downloaded files against the published checksums.
 
 The recommended isolated CLI installation from the release wheel is:
 
 ```powershell
 python -m venv .venv-mrp
 .\.venv-mrp\Scripts\Activate.ps1        # Linux/macOS: source .venv-mrp/bin/activate
-python -m pip install "<download-directory>/market_research_pipeline-2.1.1-py3-none-any.whl[layout]"
+python -m pip install "<download-directory>/market_research_pipeline-2.1.2-py3-none-any.whl[layout]"
 mrp --version
 mrp doctor --format json
 ```
@@ -42,7 +42,7 @@ mrp doctor --format json
 Or keep the CLI in its own `pipx` environment:
 
 ```powershell
-pipx install "<download-directory>/market_research_pipeline-2.1.1-py3-none-any.whl"
+pipx install "<download-directory>/market_research_pipeline-2.1.2-py3-none-any.whl"
 pipx inject market-research-pipeline "PyMuPDF>=1.24"
 ```
 
@@ -50,7 +50,7 @@ pipx inject market-research-pipeline "PyMuPDF>=1.24"
 
 The official PyPI distribution name is `market-research-pipeline`; available versions are shown on the [PyPI project page](https://pypi.org/project/market-research-pipeline/). After publication, use `pipx install "market-research-pipeline[layout]"` or install it into an activated isolated venv. You can also install the verified release wheel directly, as shown above.
 
-For host agents, download and extract the skill bundle `market-research-pipeline-2.1.1.zip`. It contains `SKILL.md`, `README.md`, `README.en.md`, `CHANGELOG.md`, `LICENSE`, `NOTICE`, `references/`, `scripts/mrp.py`, `src/mrp/`, and a `bundle-manifest.json`. It does **not** vendor third-party Python packages or system renderers. Codex and OpenCode are the documented target hosts; revalidation of those hosts on v2.1.1 is pending, and other hosts including DSH and Claude Code are unverified. See the [dependency and installation guide](docs/hosts/install-and-dependencies.md), [Codex guide](docs/hosts/codex.md), and [OpenCode guide](docs/hosts/opencode.md) for exact directories, environment setup, and limitations.
+For host agents, download and extract the skill bundle `market-research-pipeline-2.1.2.zip`. It contains `SKILL.md`, `README.md`, `README.en.md`, `CHANGELOG.md`, `LICENSE`, `NOTICE`, `references/`, `scripts/mrp.py`, `src/mrp/`, and a `bundle-manifest.json`. It does **not** vendor third-party Python packages or system renderers. Codex and OpenCode are the documented target hosts; revalidation of those hosts on v2.1.2 is pending, and other hosts including DSH and Claude Code are unverified. See the [dependency and installation guide](docs/hosts/install-and-dependencies.md), [Codex guide](docs/hosts/codex.md), and [OpenCode guide](docs/hosts/opencode.md) for exact directories, environment setup, and limitations.
 
 Contributors can install from a checkout with `python -m pip install -e ".[dev,layout]"`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 

@@ -4,7 +4,7 @@
 
 Market Research Pipeline 是面向 AI Agent 的市场／社会调查协作协议与本地运行时 `mrp`。它把研究目的、问卷与抽样设计、真实或显式模拟的数据、统计分析、经典预测、评审和 DOCX 交付组织成可核验的证据链，而不只是生成一段读起来合理的报告。
 
-当前公开版本：**v2.1.1**。许可证为 [Apache License 2.0](LICENSE)，相关声明见 [NOTICE](NOTICE)。
+当前公开版本：**v2.1.2**。许可证为 [Apache License 2.0](LICENSE)，相关声明见 [NOTICE](NOTICE)。
 
 ## 适合谁，不适合谁
 
@@ -33,7 +33,7 @@ Market Research Pipeline 是面向 AI Agent 的市场／社会调查协作协议
 
 ## 安装与运行环境
 
-公开构建产物发布在 [GitHub Releases](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest)：wheel `market_research_pipeline-2.1.1-py3-none-any.whl`、源码包 `market_research_pipeline-2.1.1.tar.gz`、技能 bundle `market-research-pipeline-2.1.1.zip`，以及校验和与 SBOM。下载后请先核对校验和，不要把不明来源的同名包当作本发布物。
+公开构建产物发布在 [GitHub Releases](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest)：wheel `market_research_pipeline-2.1.2-py3-none-any.whl`、源码包 `market_research_pipeline-2.1.2.tar.gz`、技能 bundle `market-research-pipeline-2.1.2.zip`，以及校验和与 SBOM。下载后请先核对校验和，不要把不明来源的同名包当作本发布物。
 
 完整的依赖矩阵、校验方式和宿主准备步骤见 [安装与依赖说明](docs/hosts/install-and-dependencies.md)。
 
@@ -45,7 +45,7 @@ Market Research Pipeline 是面向 AI Agent 的市场／社会调查协作协议
 # 在希望放置虚拟环境的目录执行；下面的路径换成实际下载位置
 python -m venv .venv-mrp
 .\.venv-mrp\Scripts\Activate.ps1        # Linux/macOS: source .venv-mrp/bin/activate
-python -m pip install "<下载目录>/market_research_pipeline-2.1.1-py3-none-any.whl[layout]"
+python -m pip install "<下载目录>/market_research_pipeline-2.1.2-py3-none-any.whl[layout]"
 mrp --version
 mrp doctor --format json
 ```
@@ -53,7 +53,7 @@ mrp doctor --format json
 或者用 `pipx` 给 CLI 单独的隔离环境：
 
 ```powershell
-pipx install "<下载目录>/market_research_pipeline-2.1.1-py3-none-any.whl"
+pipx install "<下载目录>/market_research_pipeline-2.1.2-py3-none-any.whl"
 pipx inject market-research-pipeline "PyMuPDF>=1.24"
 mrp --version
 ```
@@ -71,15 +71,15 @@ pipx install "market-research-pipeline[layout]"
 
 ### 宿主技能 bundle
 
-从同一 Release 下载 `market-research-pipeline-2.1.1.zip`，核对校验和后解压。压缩包根目录为 `market-research-pipeline/`，包含 `SKILL.md`、`README.md`、`README.en.md`、`CHANGELOG.md`、`LICENSE`、`NOTICE`、`references/`、`scripts/mrp.py`、`src/mrp/` 与 `bundle-manifest.json`。bundle 让宿主 Agent 读取协议并调用随包入口，但**不自带** Python 第三方依赖、Pandoc、LibreOffice 或字体，也不等于把 CLI 安装进系统 PATH。
+从同一 Release 下载 `market-research-pipeline-2.1.2.zip`，核对校验和后解压。压缩包根目录为 `market-research-pipeline/`，包含 `SKILL.md`、`README.md`、`README.en.md`、`CHANGELOG.md`、`LICENSE`、`NOTICE`、`references/`、`scripts/mrp.py`、`src/mrp/` 与 `bundle-manifest.json`。bundle 让宿主 Agent 读取协议并调用随包入口，但**不自带** Python 第三方依赖、Pandoc、LibreOffice 或字体，也不等于把 CLI 安装进系统 PATH。
 
-当前公开文档只面向 **Codex** 与 **OpenCode** 两个目标宿主；v2.1.1 尚未完成宿主端重新验证，DSH、Claude Code 及其他宿主均未验证。安装目录、依赖环境和调用示例见 [Codex 指南](docs/hosts/codex.md) 与 [OpenCode 指南](docs/hosts/opencode.md)。
+当前公开文档只面向 **Codex** 与 **OpenCode** 两个目标宿主；v2.1.2 尚未完成宿主端重新验证，DSH、Claude Code 及其他宿主均未验证。安装目录、依赖环境和调用示例见 [Codex 指南](docs/hosts/codex.md) 与 [OpenCode 指南](docs/hosts/opencode.md)。
 
 ### 从源码构建（贡献者）
 
 ```powershell
 python -m pip install -e ".[dev,layout]"
-python -B scripts/build_skill_bundle.py --output dist/market-research-pipeline --archive dist/market-research-pipeline-2.1.1.zip
+python -B scripts/build_skill_bundle.py --output dist/market-research-pipeline --archive dist/market-research-pipeline-2.1.2.zip
 ```
 
 开发环境、测试分层、提交与 DCO 要求见 [CONTRIBUTING.md](CONTRIBUTING.md)。普通用户无需从源码构建。

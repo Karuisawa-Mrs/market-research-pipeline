@@ -2,9 +2,18 @@
 
 本文件记录面向使用者和贡献者的公开变更。版本号以运行时源码中的 `__version__` 为准；尚未发布的改动不应写成已交付能力。历史开发记录不在此重复，用户文档以当前 [README](README.md) 和 [SKILL.md](SKILL.md) 为准。
 
-## [2.1.1] - 2026-12-22
+## [2.1.2] - 2026-12-23
 
-这是一个发布工程与跨平台渲染修复补丁，不改变统计方法、Schema 或确认协议。`v2.1.0` 的首次公开发布尝试未完成；`v2.1.1` 是首个完成公开发布的版本。
+首个完成公开发布的版本。`v2.1.0` 与 `v2.1.1` 的首次发布尝试均未完成，没有向 PyPI 或 GitHub Releases 发布任何资产；本补丁不改变统计方法、Schema 或确认协议。
+
+### Fixed
+
+- **SBOM 证明格式**：`cyclonedx-py --output-reproducible` 会移除 CycloneDX 必需的 `serialNumber`，导致 `actions/attest` 以 `Unsupported SBOM format` 拒绝 SBOM 证明，并跳过全部发布作业。现在生成带 `serialNumber` 的标准 CycloneDX JSON，使构建来源证明、SBOM 证明与后续 PyPI／GitHub Release 发布能够继续。
+- **版本与文档**：版本与引用信息统一为 `2.1.2`；Codex／OpenCode 的宿主重测仍不执行，继续标为未验证。
+
+## [2.1.1] - 2026-12-22（未发布）
+
+发布工程与跨平台渲染修复补丁；`attest` 作业因 SBOM 缺少 `serialNumber` 失败，PyPI 与 GitHub Release 作业被跳过，没有完成公开发布。
 
 ### Fixed
 

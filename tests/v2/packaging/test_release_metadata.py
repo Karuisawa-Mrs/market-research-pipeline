@@ -11,7 +11,7 @@ from tests.v2.packaging.wheel_smoke import SOURCE_VERSION
 
 class ReleaseMetadataTests(unittest.TestCase):
     def test_working_tree_declares_the_intended_public_version_once(self) -> None:
-        self.assertEqual(__version__, "2.1.1")
+        self.assertEqual(__version__, "2.1.2")
         self.assertEqual(SOURCE_VERSION, __version__)
         self.assertEqual(release_checks.declared_version(), __version__)
 
@@ -43,10 +43,10 @@ class ReleaseMetadataTests(unittest.TestCase):
                     release_checks.version_for_tag(tag)
 
     def test_stable_release_tag_matches_source_and_rc_requires_matching_prerelease(self) -> None:
-        result = release_checks.verify_release_tag("v2.1.1")
-        self.assertEqual(result, {"tag": "v2.1.1", "version": "2.1.1", "prerelease": False})
-        with self.assertRaisesRegex(ValueError, "maps to version 2.1.1rc1"):
-            release_checks.verify_release_tag("v2.1.1-rc.1")
+        result = release_checks.verify_release_tag("v2.1.2")
+        self.assertEqual(result, {"tag": "v2.1.2", "version": "2.1.2", "prerelease": False})
+        with self.assertRaisesRegex(ValueError, "maps to version 2.1.2rc1"):
+            release_checks.verify_release_tag("v2.1.2-rc.1")
         with self.assertRaisesRegex(ValueError, "maps to version 9.9.9"):
             release_checks.verify_release_tag("v9.9.9")
 

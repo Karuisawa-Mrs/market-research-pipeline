@@ -96,7 +96,6 @@ jobs:
             --mc-type application \
             --spec-version 1.6 \
             --output-format JSON \
-            --output-reproducible \
             --validate \
             --output-file "dist/sbom/market-research-pipeline-${VERSION}.cdx.json"
 

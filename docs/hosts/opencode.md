@@ -1,12 +1,12 @@
-# 在 OpenCode 中使用（v2.1.1）
+# 在 OpenCode 中使用（v2.1.2）
 
-> **支持状态：OpenCode 是公开文档面向的目标宿主之一；v2.1.1 的宿主端重新验证仍待完成。** 本页说明安装与预期用法，不表示当前发布已通过 OpenCode 加载或端到端实测。CLI 自检通过也不能替代宿主验收。其他宿主（包括 DSH、Claude Code）未验证。
+> **支持状态：OpenCode 是公开文档面向的目标宿主之一；v2.1.2 的宿主端重新验证仍待完成。** 本页说明安装与预期用法，不表示当前发布已通过 OpenCode 加载或端到端实测。CLI 自检通过也不能替代宿主验收。其他宿主（包括 DSH、Claude Code）未验证。
 
 ## 安装
 
-从 [v2.1.1 Release](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest) 下载 `market-research-pipeline-2.1.1.zip`，用 Release 页提供的校验和核对文件。压缩包根目录为 `market-research-pipeline/`，包含 `SKILL.md`、`README.md`、`README.en.md`、`CHANGELOG.md`、`LICENSE`、`NOTICE`、`references/`、`scripts/mrp.py`、`src/mrp/` 与 `bundle-manifest.json`。
+从 [v2.1.2 Release](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest) 下载 `market-research-pipeline-2.1.2.zip`，用 Release 页提供的校验和核对文件。压缩包根目录为 `market-research-pipeline/`，包含 `SKILL.md`、`README.md`、`README.en.md`、`CHANGELOG.md`、`LICENSE`、`NOTICE`、`references/`、`scripts/mrp.py`、`src/mrp/` 与 `bundle-manifest.json`。
 
-1. 准备运行时环境。bundle 不自带第三方 Python 包或渲染器；按 [安装与依赖说明](install-and-dependencies.md) 创建隔离 venv 并安装 Release wheel 的 `[layout]` 依赖，或安装等价的 pipx 环境。确认所用解释器来自该隔离环境（其 `mrp --version` 为 2.1.1），依赖是否齐全再由 `doctor` 检查。
+1. 准备运行时环境。bundle 不自带第三方 Python 包或渲染器；按 [安装与依赖说明](install-and-dependencies.md) 创建隔离 venv 并安装 Release wheel 的 `[layout]` 依赖，或安装等价的 pipx 环境。确认所用解释器来自该隔离环境（其 `mrp --version` 为 2.1.2），依赖是否齐全再由 `doctor` 检查。
 2. 把整个 bundle 解压到 OpenCode 能发现的技能目录。优先用户级；也可以按宿主规则放到项目级 `.opencode/skills/market-research-pipeline`。具体发现规则以所用 OpenCode 版本为准。
 
 Windows PowerShell（用户级）：
@@ -14,14 +14,14 @@ Windows PowerShell（用户级）：
 ```powershell
 $skills = "$env:USERPROFILE\.config\opencode\skills"
 New-Item -ItemType Directory -Force -Path $skills | Out-Null
-Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\market-research-pipeline-2.1.1.zip" -DestinationPath $skills
+Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\market-research-pipeline-2.1.2.zip" -DestinationPath $skills
 ```
 
 Linux／macOS（用户级）：
 
 ```bash
 mkdir -p ~/.config/opencode/skills
-unzip ~/Downloads/market-research-pipeline-2.1.1.zip -d ~/.config/opencode/skills
+unzip ~/Downloads/market-research-pipeline-2.1.2.zip -d ~/.config/opencode/skills
 ```
 
 解压后技能目录应为 `%USERPROFILE%\.config\opencode\skills\market-research-pipeline`（Linux／macOS 为 `~/.config/opencode/skills/market-research-pipeline`），其下直接有 `SKILL.md` 与 `bundle-manifest.json`。项目级安装则位于项目根下 `.opencode/skills/market-research-pipeline`。如果多个已发现目录有同名技能，先确认实际加载位置；升级时整目录替换并保留自己的备份，不要让旧副本混用。不要使用旧入口 `mrp_core`、旧 `interact` 子命令或 v1 打包目录结构。

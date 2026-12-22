@@ -1,12 +1,12 @@
-# 在 Codex 中使用（v2.1.1）
+# 在 Codex 中使用（v2.1.2）
 
-> **支持状态：Codex 是公开文档面向的目标宿主之一；v2.1.1 的宿主端重新验证仍待完成。** 本页说明安装与预期用法，不表示当前发布已通过 Codex 加载或端到端实测。CLI 自检通过也不能替代宿主验收。其他宿主（包括 DSH、Claude Code）未验证。
+> **支持状态：Codex 是公开文档面向的目标宿主之一；v2.1.2 的宿主端重新验证仍待完成。** 本页说明安装与预期用法，不表示当前发布已通过 Codex 加载或端到端实测。CLI 自检通过也不能替代宿主验收。其他宿主（包括 DSH、Claude Code）未验证。
 
 ## 安装
 
-从 [v2.1.1 Release](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest) 下载 `market-research-pipeline-2.1.1.zip`，用 Release 页提供的校验和核对文件。压缩包根目录为 `market-research-pipeline/`，包含 `SKILL.md`、`README.md`、`README.en.md`、`CHANGELOG.md`、`LICENSE`、`NOTICE`、`references/`、`scripts/mrp.py`、`src/mrp/` 与 `bundle-manifest.json`。
+从 [v2.1.2 Release](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest) 下载 `market-research-pipeline-2.1.2.zip`，用 Release 页提供的校验和核对文件。压缩包根目录为 `market-research-pipeline/`，包含 `SKILL.md`、`README.md`、`README.en.md`、`CHANGELOG.md`、`LICENSE`、`NOTICE`、`references/`、`scripts/mrp.py`、`src/mrp/` 与 `bundle-manifest.json`。
 
-1. 准备运行时环境。bundle 不自带第三方 Python 包或渲染器；按 [安装与依赖说明](install-and-dependencies.md) 创建隔离 venv 并安装 Release wheel 的 `[layout]` 依赖，或安装等价的 pipx 环境。确认所用解释器来自该隔离环境（其 `mrp --version` 为 2.1.1），依赖是否齐全再由 `doctor` 检查。
+1. 准备运行时环境。bundle 不自带第三方 Python 包或渲染器；按 [安装与依赖说明](install-and-dependencies.md) 创建隔离 venv 并安装 Release wheel 的 `[layout]` 依赖，或安装等价的 pipx 环境。确认所用解释器来自该隔离环境（其 `mrp --version` 为 2.1.2），依赖是否齐全再由 `doctor` 检查。
 2. 将整个 bundle 解压到 Codex 能发现的用户级技能目录。常见位置如下，具体以所用 Codex 版本的技能发现规则为准：
 
 Windows PowerShell：
@@ -14,14 +14,14 @@ Windows PowerShell：
 ```powershell
 $skills = "$env:USERPROFILE\.codex\skills"
 New-Item -ItemType Directory -Force -Path $skills | Out-Null
-Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\market-research-pipeline-2.1.1.zip" -DestinationPath $skills
+Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\market-research-pipeline-2.1.2.zip" -DestinationPath $skills
 ```
 
 Linux／macOS：
 
 ```bash
 mkdir -p ~/.codex/skills
-unzip ~/Downloads/market-research-pipeline-2.1.1.zip -d ~/.codex/skills
+unzip ~/Downloads/market-research-pipeline-2.1.2.zip -d ~/.codex/skills
 ```
 
 解压后技能目录应为 `%USERPROFILE%\.codex\skills\market-research-pipeline`（Linux／macOS 为 `~/.codex/skills/market-research-pipeline`），其下直接有 `SKILL.md` 与 `bundle-manifest.json`。如果本机已有旧版同名技能，先核对实际加载位置；升级时整目录替换并保留自己的备份，不要让两个副本混用。不要把 v1 的整目录脚本、顶层 `schemas/`／`assets/` 或旧入口当成当前 bundle。

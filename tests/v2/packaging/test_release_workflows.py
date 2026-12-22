@@ -170,7 +170,9 @@ class ReleaseWorkflowTests(unittest.TestCase):
         self.assertIn('python -m venv "$RUNNER_TEMP/mrp-sbom-venv"', build_commands)
         self.assertIn('"$SBOM_PYTHON" -m pip install --disable-pip-version-check --no-input dist/python/*.whl', build_commands)
         self.assertIn('python -m cyclonedx_py environment "$SBOM_PYTHON"', build_commands)
-        self.assertIn("--output-reproducible", build_commands)
+        # cyclonedx-py's reproducible mode drops serialNumber, but actions/attest
+        # requires bomFormat + serialNumber + specVersion for CycloneDX JSON.
+        self.assertNotIn("--output-reproducible", build_commands)
         self.assertIn("--validate", build_commands)
         self.assertIn('--output-file "dist/sbom/market-research-pipeline-${VERSION}.cdx.json"', build_commands)
         release_job = self.jobs["publish-github-release"]
