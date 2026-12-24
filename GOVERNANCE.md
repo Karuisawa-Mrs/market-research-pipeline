@@ -1,6 +1,6 @@
 # Governance
 
-Market Research Pipeline is a lightweight, maintainer-led open-source project. This document records who is responsible for it, how decisions are made, and which compatibility promises accompany releases. It describes the project as it operates for the public 2.x line and is updated as the project grows.
+Market Research Pipeline is a lightweight, maintainer-led open-source project. This document records who is responsible for it, how decisions are made, and which compatibility promises accompany releases. It describes how the project operates on the public 2.x line, currently released as **2.1.2**, and is updated as the project grows.
 
 ## Maintainer and contributors
 

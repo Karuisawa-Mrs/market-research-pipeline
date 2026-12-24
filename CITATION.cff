@@ -8,7 +8,7 @@ version: "2.1.2"
 license: "Apache-2.0"
 repository-code: "https://github.com/Karuisawa-Mrs/market-research-pipeline"
 url: "https://github.com/Karuisawa-Mrs/market-research-pipeline"
-abstract: "Market Research Pipeline is a local command-line skill and Python runtime for market and social research workflows, including research design, questionnaires, sampling, data quality, statistical analysis, classical forecasting, review, and reproducible DOCX reporting."
+abstract: "Market Research Pipeline is an open-source Apache-2.0 collaboration protocol and local Python runtime for market and social survey research. It links research purpose, questionnaire and sampling design, real or explicitly simulated data, statistical analysis, classical forecasting, evidence-bound review, and reproducible DOCX reporting. Runtime-generated facts and hashes make each result traceable; research judgment and accountability remain with the researcher."
 keywords:
   - market research
   - survey methodology

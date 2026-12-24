@@ -1,109 +1,155 @@
+<div align="center">
+
 # market-research-pipeline
 
-**English overview** | [简体中文完整说明](README.md)
+**Market research your AI can show its work on.**
 
-Market Research Pipeline is a collaboration protocol for AI agents and a local runtime, `mrp`, for market and social survey work. It connects research purpose, questionnaire and sampling design, real or explicitly simulated data, statistical analysis, classical forecasting, substantive review, and reproducible DOCX delivery in one auditable evidence chain.
+A survey workflow for AI agents, from research design to reproducible DOCX.
 
-Current public release: **v2.1.2**, licensed under the [Apache License 2.0](LICENSE); attribution notices are in [NOTICE](NOTICE).
+[![CI](https://github.com/Karuisawa-Mrs/market-research-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/Karuisawa-Mrs/market-research-pipeline/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/market-research-pipeline.svg)](https://pypi.org/project/market-research-pipeline/)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB.svg)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-This page is an English overview. The detailed protocol, host guides, and most reference material are currently written in Chinese.
+[See real output](#see-what-you-get) · [Quick start](#five-minute-start) · [中文完整说明](README.md)
 
-## Who it is for
+</div>
 
-It is for researchers, consultants, analysts, and educators who want an AI agent to help with survey design, analysis of real survey data, market forecasting, or evidence-backed reports. The human and agent remain responsible for research judgment and conclusions. The runtime performs deterministic validation, computation, registration, provenance checks, report composition, and layout acceptance.
+AI can write a very convincing market report. It can also invent the numbers behind it. Market Research Pipeline (`mrp`) gives agents a structured way to do market and social survey work, and gives you a local runtime that checks what they actually did.
 
-It is not an autonomous research system, a general-purpose machine-learning platform, an arbitrary Word formatter, or a way to present synthetic results as real market evidence.
+It is two things: a collaboration protocol for AI agents in [SKILL.md](SKILL.md), and a deterministic command-line runtime, `mrp`. **The agent clarifies the problem with you, drafts decisions and explains results. The runtime validates, computes, records provenance, composes reports and checks deliverables.**
 
-## Boundaries first
+You still own the research judgment. The runtime will not tell you whether your questionnaire is valid, your sample is representative or your conclusion is justified.
 
-- **Simulated means rehearsal.** Synthetic data is generated under a confirmed plan and marked row by row. Its release class stays `rehearsal`, its report is `report-simulated.docx`, and even a `finalized` rehearsal project is not evidence about real firms, consumers, sales, or markets.
-- **Verifiable records are not proof of good research.** Hashes, dependency checks, confirmed plans, result status, report-number provenance, and layout reports are machine-checkable. Questionnaire validity, sampling defensibility, model assumptions, causal claims, reviewer independence, and honest interpretation remain human and professional responsibilities.
-- **Confirmation is a protocol, not verified consent.** An agent may record a decision, plan confirmation, skipped unknown, accepted limitation, or release only after the user explicitly agrees. The runtime records `confirmed_by` and `confirmed_at`; it cannot verify that consent occurred. A record must never be used to justify assuming consent.
-- **The method set is bounded.** The runtime covers registered descriptive and weighted summaries, group comparisons and nonparametric tests, chi-square association, correlation, linear and logistic regression, reliability, factor analysis, clustering, and 11 classical forecasting methods. It does not offer SEM, conjoint analysis, causal identification, automatic multiplicity correction, or general machine learning. A judgmental forecast must state its values and basis and is not a statistical interval.
-- **Rendering has real dependencies and safety limits.** Python ≥ 3.11 is required. DOCX rendering and page-level layout checks additionally use Pandoc, LibreOffice, PyMuPDF, and suitable CJK fonts. Without release-validation dependencies some draft work may remain possible, but `layout-check` and `finalize` cannot pass. Run `mrp doctor` for the actual environment. Markdown is inspected before it reaches Pandoc: only allowed raster images are embedded as self-contained data, active raw content is refused or removed, hyperlinks are restricted to safe web/mail schemes, and input, image, process-output, and runtime sizes are bounded. Pandoc normally runs with `--sandbox`. If a distribution build cannot load its external `reference.docx` or other DOCX data files under that flag, only the explicit `Could not find data file` diagnostic triggers a retry of the already-sanitized JSON syntax tree without the flag; raw Markdown is never passed to the fallback. DOCX packages are validated before LibreOffice is invoked with isolation and limits. These are application-level controls, not an operating-system sandbox, and this is not a general-purpose converter for arbitrary Markdown or DOCX.
+## Why not just prompt an AI?
 
-- **Data profiles default to less exposure, and CSV output deliberately changes some text.** Profiles from `mrp inspect` and `mrp quality` withhold raw sample values by default and keep structure, types, missingness, cardinality, and numeric summaries. Only the explicit `--include-value-previews` option writes the first few non-null values per column into the profile and command output; those values may contain PII or other sensitive data, so use the option only for authorized, trusted material and protect the resulting artifacts accordingly. CSV exports prefix text that a spreadsheet could interpret as a formula with an ASCII apostrophe `'`; numeric values retain their original value and precision. The neutralized cleaned CSV is itself the registered downstream input, so affected text keeps that leading apostrophe when reloaded for analysis or reporting. The original parent remains raw and unchanged; this is not a byte-for-byte lossless round-trip.
-- **Derived columns are not arbitrary code.** `derive` accepts only a restricted arithmetic, comparison, and boolean grammar over explicit column names, supported literals, and whitelisted operations; strings are limited to `==` and `!=` comparisons. Function calls, attribute access, indexing, chained comparisons, and other out-of-scope syntax are rejected with exit code 2 before evaluation. It is not a general expression-evaluation interface or a way around the supported method set.
+| A prompt alone | Market Research Pipeline |
+| --- | --- |
+| The model writes numbers directly into prose, with no reliable trail | Values, tables, sources and limitations in a report come from valid runtime artifacts; the agent writes interpretation only |
+| With no data, the model tends to produce a plausible answer anyway | Real and simulated data live on separate tracks; synthetic reports stay labeled as rehearsal even after finalization |
+| Plans change silently and old and new results get mixed | Plans are validated, confirmed, versioned and executed; changing an input or plan invalidates downstream results and reviews |
+| Review is a formality, and fixes are hard to verify | Reviews bind to an artifact snapshot; blockers need evidence-backed revisions or explicitly accepted limitations |
+| Exporting a Word file is the finish line | The runtime renders DOCX, checks every page's layout, closes the manifest, and only then permits finalization |
 
-## Install
+## What you can do with it
 
-Public artifacts are attached to [GitHub Releases](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest): wheel `market_research_pipeline-2.1.2-py3-none-any.whl`, source archive `market_research_pipeline-2.1.2.tar.gz`, skill bundle `market-research-pipeline-2.1.2.zip`, checksums, and an SBOM. Verify the downloaded files against the published checksums.
+- **Design a survey from scratch.** Turn a decision into research questions, questionnaire items, sampling and fieldwork plans, delivered as separate DOCX files.
+- **Analyze survey data you already have.** Register CSV, XLSX or SAV files, inspect quality, confirm cleaning rules, run descriptive, reliability, regression and group-comparison methods, then deliver a sourced report.
+- **Forecast a market series.** Backtest baselines against exponential smoothing, ARIMA, SARIMA and dynamic regression, and deliver forecasts with intervals.
+- **Rehearse when you have no real data.** Run the full design-to-delivery workflow on explicitly synthetic data, with rehearsal status preserved throughout.
 
-The recommended isolated CLI installation from the release wheel is:
+For example, ask your agent:
 
-```powershell
-python -m venv .venv-mrp
-.\.venv-mrp\Scripts\Activate.ps1        # Linux/macOS: source .venv-mrp/bin/activate
-python -m pip install "<download-directory>/market_research_pipeline-2.1.2-py3-none-any.whl[layout]"
-mrp --version
+> I want to understand what keeps small manufacturers here from adopting AI tools. First help me define the decision this study should support, then work through the questionnaire, sampling and fieldwork plan with me.
+
+> Here are 420 de-identified, authorized survey responses. Check the data first, discuss cleaning and analysis choices with me, and only compute and write the sourced report after I confirm.
+
+> Backtest several forecasting methods on the last 48 months of store sales, forecast the next 6 months, and explain what the results can and cannot support.
+
+## See what you get
+
+<p align="center">
+  <img src="docs/assets/synthetic-report-preview.png" width="620" alt="First page of an mrp synthetic survey rehearsal report, visibly labeled as a simulation in the header and body">
+</p>
+
+This is the first page of a synthetic survey report actually generated and finalized by `mrp fixture --kind survey` with the current `2.1.2` runtime. Every respondent and finding is synthetic; it demonstrates the deliverable, not a market result.
+
+The repository keeps both the [survey rehearsal report](examples/fixtures/regional-spice-ai/deliverables/report-simulated.docx) and the [forecasting rehearsal report](examples/fixtures/spice-sales/deliverables/report-simulated.docx). Inputs, plans, results, reviews and layout reports for both are in [examples/](examples/README.md).
+
+## Five-minute start
+
+**Prerequisites.** Python 3.11 or newer, Pandoc, LibreOffice and fonts with CJK coverage. On Windows, install [Pandoc](https://pandoc.org/installing.html) and [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/) and make sure both are on `PATH`.
+
+```bash
+# Ubuntu / Debian
+sudo apt-get update
+sudo apt-get install -y pandoc libreoffice fonts-noto-cjk
+
+# Install the CLI and page-layout validation dependencies in an isolated environment
+pipx install "market-research-pipeline[layout]"
 mrp doctor --format json
 ```
 
-Or keep the CLI in its own `pipx` environment:
+When both `draft_ready` and `release_ready` are `true`, the computation, rendering and layout toolchain is ready. Other installation options and troubleshooting are in the [installation guide](docs/hosts/install-and-dependencies.md).
+
+> The optional `[layout]` extra installs PyMuPDF, which is licensed under GNU AGPL-3.0 or an Artifex commercial license, not this project's Apache-2.0. The project does not bundle or redistribute PyMuPDF. If those terms do not work for you, omit `[layout]` and use computation or draft features that do not need it. See [NOTICE](NOTICE).
+
+**Run a complete rehearsal.** These commands read none of your data and need no API key. They call the real engine to produce a finalized synthetic survey project:
 
 ```powershell
-pipx install "<download-directory>/market_research_pipeline-2.1.2-py3-none-any.whl"
-pipx inject market-research-pipeline "PyMuPDF>=1.24"
-```
-
-**License note:** the optional `[layout]` extra installs PyMuPDF, which is dual-licensed under GNU AGPL-3.0 or an Artifex commercial license, not this project's Apache-2.0. The project does not bundle or redistribute PyMuPDF; installing it and complying with its terms are your choice. See [NOTICE](NOTICE). If that optional dependency's terms are unacceptable, do not install `[layout]` or inject PyMuPDF, and use only the draft/computation features that do not require it.
-
-The official PyPI distribution name is `market-research-pipeline`; available versions are shown on the [PyPI project page](https://pypi.org/project/market-research-pipeline/). After publication, use `pipx install "market-research-pipeline[layout]"` or install it into an activated isolated venv. You can also install the verified release wheel directly, as shown above.
-
-For host agents, download and extract the skill bundle `market-research-pipeline-2.1.2.zip`. It contains `SKILL.md`, `README.md`, `README.en.md`, `CHANGELOG.md`, `LICENSE`, `NOTICE`, `references/`, `scripts/mrp.py`, `src/mrp/`, and a `bundle-manifest.json`. It does **not** vendor third-party Python packages or system renderers. Codex and OpenCode are the documented target hosts; revalidation of those hosts on v2.1.2 is pending, and other hosts including DSH and Claude Code are unverified. See the [dependency and installation guide](docs/hosts/install-and-dependencies.md), [Codex guide](docs/hosts/codex.md), and [OpenCode guide](docs/hosts/opencode.md) for exact directories, environment setup, and limitations.
-
-Contributors can install from a checkout with `python -m pip install -e ".[dev,layout]"`; see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Try the synthetic demo first
-
-This creates a complete, finalized rehearsal project through the real engine. It uses fabricated inputs only, needs no project draft files, and lets you check that the installation and renderers work.
-
-```powershell
-mrp doctor --format json
 mrp fixture --kind survey --dir runs/demo-survey
 mrp validate --dir runs/demo-survey
 ```
 
-The destination must be new or empty. With the full rendering toolchain available, open `runs/demo-survey/deliverables/report-simulated.docx` and the accompanying research-design, questionnaire, and sampling/fieldwork DOCX files. For a synthetic monthly forecasting rehearsal, run `mrp fixture --kind forecast --dir runs/demo-forecast`. Everything produced is synthetic and must not be cited as real-world evidence. See [examples/README.md](examples/README.md) for details.
+The target directory must be new or empty. Open `runs/demo-survey/deliverables/report-simulated.docx`; the same folder also holds research-design, questionnaire and sampling/fieldwork DOCX files. For a monthly forecasting rehearsal:
 
-## A real-data walkthrough
+```powershell
+mrp fixture --kind forecast --dir runs/demo-forecast
+mrp validate --dir runs/demo-forecast
+```
 
-The complete Chinese [README](README.md) provides copyable JSON drafts for a short real-origin survey walkthrough using `--mode analyze`. Its workflow is:
+Both fixtures use explicit synthetic data for teaching, method pretesting and acceptance only. More in [examples](examples/README.md).
 
-1. Run `mrp doctor --dir <project>` and `mrp init --dir <project> --title "<title>" --mode analyze --profile professional`.
-2. Draft a `purpose` decision describing the real decision use and scope. The user reviews and explicitly confirms it; only then run `mrp gate confirm ... --gate purpose`.
-3. Draft and discuss the `design` decision. Confirm it only after explicit user approval.
-4. Register an authorized, de-identified real survey file with `mrp inspect --origin real`. This flag is a source declaration, not proof of truthfulness, representativeness, or ethical compliance. The profile withholds raw sample values by default; only add `--include-value-previews` (also available on `mrp quality`) for trusted material when the authorized review genuinely requires seeing sample values, because the resulting artifacts may contain PII. Confirm the data decision and bind the input to the analysis track.
-5. Submit an analysis plan. Submission validates it and registers it as `proposed`; it does not authorize execution. The copyable draft uses clearly inert `status: "draft"` and `confirmed_at: "PENDING-USER-CONFIRMATION"` placeholders because the schema requires a string. Only an explicit user decision followed by `mrp plan confirm` binds the confirmation record.
-6. After user confirmation, run the confirmed plan with `mrp analyze`. Results remain subject to substantive review, report composition, layout checks, release confirmation, and finalization; later confirmations are never inferred from earlier ones.
+## Starting a real project
 
-The draft examples omit confirmation names and timestamps deliberately. A confirmation file must never pre-authorize a user's decision, and an agent must not run the confirmation command on the user's behalf before actual approval.
+Load the skill bundle in an agent and describe your task in natural language. The agent will clarify the decision with you before proposing plans, and will not fabricate data to fill a gap.
 
-## What the runtime organizes
+Or start from existing survey data yourself:
 
-- Six decision gates: `purpose`, `design`, `data`, `method`, `inference`, and `release`. Changed decisions are appended with a replacement link rather than overwriting history.
-- Six versioned plan types: questionnaire, sampling, simulation, quality, analysis, and forecast. Only confirmed, unmodified, non-stale plans bound to a valid decision may execute.
-- Separate real and simulated tracks with input hashes, row markers, simulation audits, and derivation lineage.
-- Risk-adjusted substantive review tied to artifact snapshots; changing a reviewed artifact invalidates the old review.
-- Runtime-authored report facts and tables. Agents write interpretation plus restricted tokens; the runtime checks numeric provenance, disclosures, and sources. v2 emits figure-descriptor text blocks and does not generate embedded raster figures.
-- Hash-bound DOCX layout reports and an atomic finalization gate that closes the manifest only with zero blockers.
+```powershell
+mrp init --dir runs/my-survey --title "My survey" --mode analyze --profile professional
+mrp resume --dir runs/my-survey
+```
 
-## Documentation and community
+Work moves through six decision gates: **purpose → design → data → method → inference → release**. `mrp resume` shows which gate is waiting and what to prepare next. Drafts belong to you and the agent; decisions and plans become active only after explicit user confirmation. Execution commands accept only confirmed plans that are still valid.
 
-| Topic | Entry point |
+The [real-data walkthrough](docs/walkthrough.md) gives copyable JSON drafts and every command from registration to finalization (in Chinese). The full agent protocol is [SKILL.md](SKILL.md).
+
+## What is inside
+
+| Area | Capabilities |
 | --- | --- |
-| Installation, dependencies, release assets, and host environment | [Installation and dependencies](docs/hosts/install-and-dependencies.md) |
-| Target host guides | [Codex](docs/hosts/codex.md), [OpenCode](docs/hosts/opencode.md) |
-| Agent protocol, CLI surface, and exit codes | [SKILL.md](SKILL.md) |
-| Method references | [references/](references/) |
-| Synthetic rehearsal examples | [examples/README.md](examples/README.md) |
-| Release history | [CHANGELOG.md](CHANGELOG.md) |
-| Contributing, support, and issue reports | [CONTRIBUTING.md](CONTRIBUTING.md), [SUPPORT.md](SUPPORT.md), [issue templates](.github/ISSUE_TEMPLATE/) |
-| Governance and compatibility | [GOVERNANCE.md](GOVERNANCE.md) |
-| Private vulnerability reporting and threat model | [SECURITY.md](SECURITY.md) |
-| Code of conduct | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
-| Citation metadata | [CITATION.cff](CITATION.cff) |
+| Survey design | Decision-purpose clarification, questionnaire items scoring and routing, sampling and quotas, fieldwork plans |
+| Data preparation | CSV, XLSX and optional SAV via `pyreadstat`; profiles that hide raw values by default; data dictionaries; deduplication, missing-value handling, imputation, range checks, reverse scoring and constrained derivation with full lineage |
+| Analysis and forecasting | 15 survey analysis methods and 11 classical forecasting methods, with explicit succeeded, partial and failed result states |
+| Review and delivery | Snapshot-bound substantive review, revisions and accepted limitations, report composition, DOCX rendering, per-page layout checks, hash-bound manifests and atomic finalization |
 
-Development design drafts, provenance ledgers, refactoring reports, and delivery archives, where present, are not the current user protocol and create no additional functionality or compatibility promise. The current public contract is described by this README, [SKILL.md](SKILL.md), `references/`, the packaged schemas, and release notes.
+**Analysis methods:** descriptive statistics, weighted estimates, independent and paired t-tests, Mann-Whitney U, Wilcoxon signed-rank, one-way ANOVA, Kruskal-Wallis, chi-square, correlation, linear regression, logistic regression, reliability, factor analysis and K-means clustering.
 
-Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Never post real survey responses, personal data, credentials, or unredacted logs in a public issue.
+**Forecasting methods:** judgmental, naive, seasonal naive, drift, moving average, simple exponential smoothing, Holt, Holt-Winters, ARIMA, SARIMA and dynamic regression. Backtests and final fits use the same specification. A judgmental forecast must state its values and basis and is not presented as a statistical model.
+
+## Honest boundaries
+
+- **Simulation is never evidence.** A finalized rehearsal remains class `rehearsal` and cannot support real market conclusions.
+- **Verifiable records do not make research correct.** The runtime checks hashes, dependencies, computed outputs and report provenance. Research design, sampling, model assumptions, causal interpretation and reviewer independence remain human and professional responsibilities.
+- **Confirmation is a protocol, not verified consent.** The runtime records who confirmed what and when, but cannot verify that a conversation took place. An agent must never treat a record as standing authorization.
+- **It is not every research tool.** No SEM, conjoint analysis, causal identification, automatic multiplicity correction or general machine learning. It is not a general Word formatter. v2 reports emit figure descriptors as text, not embedded raster images.
+- **Local by design, no telemetry.** `mrp` needs no API key, calls no LLM, makes no network requests, and writes only to your project directory and system temporary files. Installing dependencies needs network access. The agent host you use has its own permissions and network policy; decide accordingly before giving it sensitive data.
+
+See [scope, quality and security boundaries](docs/limits.md) for privacy, rendering safety and deployment details.
+
+## Documentation
+
+| Topic | Start here |
+| --- | --- |
+| Installation, dependencies and troubleshooting | [Installation and host environment](docs/hosts/install-and-dependencies.md) |
+| Copyable workflow from a real survey CSV to a report | [Real-data walkthrough](docs/walkthrough.md) |
+| Agent protocol, full CLI surface, schemas and exit codes | [SKILL.md](SKILL.md) |
+| Questionnaire, sampling, quality, analysis, forecasting, review and ethics references | [references/](references/) |
+| Loading in Codex or OpenCode | [Codex guide](docs/hosts/codex.md) · [OpenCode guide](docs/hosts/opencode.md) |
+| Synthetic example projects | [Examples](examples/README.md) |
+| Capability, privacy and security boundaries | [Limits](docs/limits.md) |
+| Changes | [CHANGELOG.md](CHANGELOG.md) |
+
+The agent protocol, host guides and most reference material are currently written in Chinese. Codex and OpenCode are the two documented target hosts; revalidation of both on the current release is still pending, and other hosts are unverified.
+
+## Contributing
+
+- Code and documentation are licensed under [Apache License 2.0](LICENSE); redistribution must follow [NOTICE](NOTICE).
+- Issues, documentation, tests and review of statistical or forecasting methods are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Commits use Developer Certificate of Origin sign-off; no CLA is required.
+- Usage questions and public bug reports go through [SUPPORT.md](SUPPORT.md). Never post real survey responses, personal data or credentials.
+- Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [GOVERNANCE.md](GOVERNANCE.md).
+
+Released versions and downloadable assets are listed on [PyPI](https://pypi.org/project/market-research-pipeline/) and [GitHub Releases](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest). Run `mrp --version` to check what you installed.
+
+If this helps you ship research with fewer invented numbers, consider starring the repository or sharing what you built with it.
