@@ -1,13 +1,21 @@
-# 在 OpenCode 中使用（v2.1.2）
+# 在 OpenCode 中使用
 
-> **支持状态：OpenCode 是公开文档面向的目标宿主之一；v2.1.2 的宿主端重新验证仍待完成。** 本页说明安装与预期用法，不表示当前发布已通过 OpenCode 加载或端到端实测。CLI 自检通过也不能替代宿主验收。其他宿主（包括 DSH、Claude Code）未验证。
+> **支持状态：** OpenCode 是公开文档覆盖的目标宿主之一。CLI、技能包和结构自检可以独立验证，但当前发行的 OpenCode 宿主端加载与端到端重测仍待完成；本页是安装与预期用法，不代表已通过宿主验收。其他宿主（包括 DSH、Claude Code）未验证。
 
-## 安装
+## 1. 先准备运行时
 
-从 [v2.1.2 Release](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest) 下载 `market-research-pipeline-2.1.2.zip`，用 Release 页提供的校验和核对文件。压缩包根目录为 `market-research-pipeline/`，包含 `SKILL.md`、`README.md`、`README.en.md`、`CHANGELOG.md`、`LICENSE`、`NOTICE`、`references/`、`scripts/mrp.py`、`src/mrp/` 与 `bundle-manifest.json`。
+`mrp` 负责真正的计算、登记和渲染，OpenCode 只加载技能说明并调用它。最小安装：
 
-1. 准备运行时环境。bundle 不自带第三方 Python 包或渲染器；按 [安装与依赖说明](install-and-dependencies.md) 创建隔离 venv 并安装 Release wheel 的 `[layout]` 依赖，或安装等价的 pipx 环境。确认所用解释器来自该隔离环境（其 `mrp --version` 为 2.1.2），依赖是否齐全再由 `doctor` 检查。
-2. 把整个 bundle 解压到 OpenCode 能发现的技能目录。优先用户级；也可以按宿主规则放到项目级 `.opencode/skills/market-research-pipeline`。具体发现规则以所用 OpenCode 版本为准。
+```powershell
+pipx install "market-research-pipeline[layout]"
+mrp doctor --format json
+```
+
+Pandoc、LibreOffice 与中文字体的准备方式见[安装与宿主环境](install-and-dependencies.md)。`doctor` 至少应让 `draft_ready` 为 `true`；要做布局验收与定稿，还需要 `release_ready` 为 `true`。
+
+## 2. 安装技能包
+
+从 [GitHub Releases](https://github.com/Karuisawa-Mrs/market-research-pipeline/releases/latest) 下载技能包 ZIP 与 `SHA256SUMS`，核对后解压到 OpenCode 能发现的技能目录。下面以 `2.1.2` 为例，实际文件名换成你下载的版本即可。
 
 Windows PowerShell（用户级）：
 
@@ -24,39 +32,40 @@ mkdir -p ~/.config/opencode/skills
 unzip ~/Downloads/market-research-pipeline-2.1.2.zip -d ~/.config/opencode/skills
 ```
 
-解压后技能目录应为 `%USERPROFILE%\.config\opencode\skills\market-research-pipeline`（Linux／macOS 为 `~/.config/opencode/skills/market-research-pipeline`），其下直接有 `SKILL.md` 与 `bundle-manifest.json`。项目级安装则位于项目根下 `.opencode/skills/market-research-pipeline`。如果多个已发现目录有同名技能，先确认实际加载位置；升级时整目录替换并保留自己的备份，不要让旧副本混用。不要使用旧入口 `mrp_core`、旧 `interact` 子命令或 v1 打包目录结构。
+用户级技能目录应为 `~/.config/opencode/skills/market-research-pipeline/`（Windows 下在 `%USERPROFILE%` 之下），其下直接有 `SKILL.md` 与 `bundle-manifest.json`。项目级安装可放到项目根下的 `.opencode/skills/market-research-pipeline/`。具体发现规则以所用 OpenCode 版本为准；升级时替换整个同名目录并保留备份，避免多个副本混用。
 
-3. 用准备好的隔离环境解释器自检。激活 venv 后，Windows 用户级示例：
+bundle 不包含第三方 Python 包或系统渲染器。请用装有 `[layout]` 依赖的虚拟环境解释器自检。Windows 用户级安装示例：
 
 ```powershell
-python -B "$env:USERPROFILE\.config\opencode\skills\market-research-pipeline\scripts\mrp.py" validate --skill-dir "$env:USERPROFILE\.config\opencode\skills\market-research-pipeline"
-python -B "$env:USERPROFILE\.config\opencode\skills\market-research-pipeline\scripts\mrp.py" doctor --format json
+$skill = "$env:USERPROFILE\.config\opencode\skills\market-research-pipeline"
+python -B "$skill\scripts\mrp.py" validate --skill-dir "$skill"
+python -B "$skill\scripts\mrp.py" doctor --format json
 ```
 
-其他安装位置请替换路径；Linux／macOS 用同一个 venv 的 `python` 调用相应 `scripts/mrp.py`。如果宿主进程不继承激活环境，请使用该 venv 解释器的绝对路径，或确保宿主所用 PATH 中的 `mrp` 来自正确安装的隔离环境。`validate --skill-dir` 返回 `status:"ok"` 只说明包结构与资源自洽；它不执行 OpenCode 加载验证。
+其他安装位置替换路径即可；Linux／macOS 用同一 venv 的 `python` 调用相应 `scripts/mrp.py`。若 OpenCode 不继承已激活环境，给它 venv 中 Python 的绝对路径，或确保其 `PATH` 里的 `mrp` 来自正确环境。`validate --skill-dir` 返回 `status:"ok"` 只说明包结构自洽，不执行 OpenCode 加载验证。
 
-## 调用
+## 3. 开始一次调查
 
-在 OpenCode 中让宿主使用 `market-research-pipeline` 技能，并用自然语言给出任务，例如：
+在 OpenCode 中让宿主使用 `market-research-pipeline` 技能，再用自然语言描述真实任务。可以从研究主题开始：
 
 ```text
-$market-research-pipeline 我只有主题：本市中小制造企业对数字化工具的使用与障碍。请先明确研究和决策边界，再带我完成设计、问卷与抽样方案；没有真实数据时不要编造，可说明独立的模拟演练路径。
+使用 market-research-pipeline 技能。我想研究本市中小制造企业对数字化工具的使用与障碍。请先和我确认这次研究要支持什么决定、结论不能说到哪里，再带我完成研究设计、问卷和抽样方案。没有真实数据时不要编造，可以先说明模拟演练路径。
 ```
+
+也可以带着数据中途接入：
 
 ```text
-$market-research-pipeline 这是已获授权并脱敏的 420 份已回收企业问卷 CSV。请先和我确认来源、用途与数据边界，登记数据并检查质量，再讨论清洗、分析与推断范围。每一步确认前先给我审阅草稿；得到我明确同意后才登记，不做超出数据的结论。
+使用 market-research-pipeline 技能。这是已获授权并脱敏的 420 份企业问卷 CSV。请先登记并检查数据，和我讨论清洗规则、分析方法和推断边界；每份决定先给我看草稿，得到我明确同意后再登记，最后交付有来源的报告。
 ```
 
-技能面向**市场／社会调查及其分析预测**。一般 Word 排版、非市场报告评审、通用预测或机器学习竞赛不属于本协议。研究澄清围绕会改变决定的关键未知项进行，没有固定访谈轮数，也没有固定两轮评审；不要向用户承诺必须回答几轮。
+它会先恢复项目状态或建立新项目，围绕真正会改变决定的问题与你澄清，再把决定和计划写进草稿。你确认的范围只覆盖当时展示过的内容；执行后的推断边界、接受的限制和发布决定需要分别确认。
 
-## 运行时与状态纪律
+## 4. 使用时需要知道的几件事
 
-- 加载后使用该技能目录下的 `scripts/mrp.py`，或使用已安装到隔离环境的 `mrp`。不要假定用户项目目录内有运行时脚本。`mrp2` 只是安装后的过渡兼容入口。
-- 每个项目命令显式传 `--dir <项目目录>`，不是状态文件路径。初始化用 `mrp init`，恢复用 `mrp resume --dir <project>`；写操作只经 `mrp` 命令，不手写或修改受管项目状态、计划、输入、结果、评审文件或 DOCX。Agent 只写草稿，再由 `gate confirm`、`plan submit`／`plan confirm`、`unknown open/answer/waive`、`review submit/revise/recheck`、`report compose` 等进入受管区。
-- 命令 stdout 是单个 JSON 信封；失败读 `error.code/object/reason/fix/next_command/details`，按退出码区分输入错误（2）、状态／证据冲突（3）、执行部分或失败（4）、验收失败（5）、依赖或环境失败（6）。按错误建议修正来源、草稿或环境，不要手改状态绕过。
-- **先确认后登记。** 只有用户明确同意后才写入决策确认、计划确认、未知项跳过、accepted limitation 与发布定稿。决策文件不要预填确认人或时间；`mrp plan submit` 只登记为 `proposed`，不等于用户批准；只有实际确认后运行的 `mrp plan confirm` 才绑定确认记录。运行时不能验证对话中确实发生过同意。
-- **真实与模拟分轨。** `mrp inspect --origin real|simulated|unknown` 要求调用者如实声明来源；`real` 不是运行时对真实性或代表性的认证。没有真实数据时先说明限制，只有用户同意才走独立模拟演练：确认问卷、抽样和模拟计划后由 `mrp simulate` 生成带逐行标记与审计的数据。`release_class` 保持 `rehearsal`、报告为 `report-simulated.docx`，不得写成真实市场发现。外部自带 simulated 标记但没有审计的数据只能查看，不能进入分析轨。
-- **报告事实由运行时组合。** Agent 写研究解释与带受限 token 的 `narrative.md`，不手写数字、估计、区间、表格或来源；经 `mrp report compose`、`report check`、`render`、`layout-check`、`finalize` 形成可复现 DOCX 与 manifest。用户确认 release 后才请求定稿。
-- 研究质量、抽样与模型前提、审核独立性和限制的诚实性由人和评审方负责。运行时只记录决定、计算与验收事实；不要把 `finalized`、哈希一致或退出码 0 说成对真实性的独立认证。
+- **技能是协议，运行时是 `mrp`。** 加载后通常由技能自动调用 `mrp`；也可在项目目录里用 `mrp resume --dir <project>` 查看当前阻塞与下一步。`mrp2` 是兼容入口，新脚本请用 `mrp`。
+- **受管文件不要手改。** 你和 Agent 只改 `drafts/`。登记确认、提交或确认计划、清洗、执行、评审与定稿都经运行时写入，失败时按返回的 `fix` 和 `next_actions` 处理。
+- **数值和来源由运行时生成。** Agent 写解释与 `[[v:…]]` 等受控 token，不手抄结果，也不直接生成最终 DOCX。
+- **模拟永远是演练。** 没有真实数据时，只有你明确同意才走显式模拟；数据逐行标记，报告文件名带 `-simulated`，即使定稿也不能当真实发现。
+- **运行时不需要模型 API Key。** `mrp` 本地执行，不访问网络、不调用 LLM、不收集遥测；你的数据由 OpenCode 宿主及本地项目目录管理，宿主自身如何联网取决于其配置与政策。
 
-本技能不需要插件、钩子、联网服务或平台专用斜杠命令；运行时无网络访问、不调用 LLM。依赖与故障排查见 [安装与依赖说明](install-and-dependencies.md)。整体入口见 [README](../../README.md)，完整操作协议见 [SKILL.md](../../SKILL.md)。
+完整操作契约见 [SKILL.md](../../SKILL.md)，数据与安全边界见[能力、质量与安全边界](../limits.md)。遇到问题时，先读命令返回的 JSON 错误，再运行 `mrp resume --dir <project>` 或 `mrp doctor`。

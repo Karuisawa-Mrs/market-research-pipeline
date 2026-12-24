@@ -1,6 +1,6 @@
 # Contributor Covenant Code of Conduct
 
-> **Enforcement status — launch gate.** The project has not yet published a dedicated, monitored private GitHub channel for conduct reports. The maintainers must configure such a channel, name who monitors it, and replace this notice and the reporting instructions in the Enforcement section before the Code is operational for reports or public launch. Until then, do not send conduct reports through a public issue, discussion, or the security vulnerability form; those are not conduct-reporting channels. The behavioral expectations below apply to project participation, but no reporting or enforcement service is claimed until the private channel is active.
+> **Reporting status.** The behavioral expectations below apply to all project participation. The project does not currently operate a dedicated, monitored private channel for conduct reports, so no reporting or enforcement service is claimed. Do not send conduct reports through a public issue, discussion or the security vulnerability form. When a private channel is established, its exact reporting method will be published here.
 
 ## Our Pledge
 
@@ -38,9 +38,9 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior should be reported through the project's dedicated, monitored private GitHub conduct-reporting channel. **That channel has not yet been configured or published.** Before launch, the maintainers must establish it, ensure it is monitored, and document the exact private GitHub reporting method here. Do not publish reports or another person's private information in an issue; do not use the security vulnerability form for conduct reports. Until the channel is published, this reporting and enforcement section is inactive.
+At present there is no dedicated, monitored private reporting channel for conduct concerns. The project therefore does not claim a live reporting or enforcement service and cannot promise a response or outcome. Do not publish a report or another person's private information in an issue or discussion, and do not use the security vulnerability form for conduct reports.
 
-When the channel is active, all complaints will be reviewed and investigated promptly and fairly. All community leaders are obligated to respect the privacy and security of the reporter of any incident. Enforcement decisions will be made by the maintainers listed in [GOVERNANCE.md](GOVERNANCE.md).
+If a monitored private channel is established, the maintainer listed in [GOVERNANCE.md](GOVERNANCE.md) will publish the exact method here and will review reports as promptly and fairly as practicable. Community leaders must respect the privacy and security of reporters and affected people. Enforcement decisions remain with the maintainer.
 
 ## Enforcement Guidelines
 

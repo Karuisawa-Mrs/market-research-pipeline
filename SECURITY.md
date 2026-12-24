@@ -1,12 +1,13 @@
 # Security Policy
 
-Market Research Pipeline is research and reporting software. It helps organize, compute, and check a workflow; it is not a security sandbox, and it is not represented as independently audited or certified.
+Market Research Pipeline is research and reporting software. It helps organize, compute, and check a workflow; it is not a security sandbox and has not been independently audited or certified. The user-facing summary of its research and privacy limits is in [docs/limits.md](docs/limits.md); this page covers security reporting and the threat model.
 
 ## Supported versions
 
 | Version | Security support |
 | --- | --- |
-| 2.x | Supported on a best-effort basis. Fixes are prepared for the latest 2.x release; backports to earlier releases are made only when practical. |
+| 2.1.x (current public release: **2.1.2**) | Supported on a best-effort basis. Fixes target the latest release; backports to earlier versions happen only when practical. |
+| Other 2.x releases | No guaranteed fixes. Upgrade to the latest 2.1.x release before reporting. |
 | Earlier than 2.0 | Not supported. |
 
 There is no guaranteed response, fix, or release deadline. Security fixes may ship as a patch release or be accompanied by a GitHub security advisory.
